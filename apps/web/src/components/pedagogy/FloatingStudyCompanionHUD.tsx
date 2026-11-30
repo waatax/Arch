@@ -192,15 +192,15 @@ export default function FloatingStudyCompanionHUD({
   return (
     <aside
       aria-label="學習專注工具箱與導覽"
-      className="fixed bottom-16 right-4 z-40 flex flex-col items-end gap-2.5 sm:bottom-20 sm:right-6"
+      className="relative flex min-w-0 flex-col items-end gap-2 print:hidden lg:fixed lg:bottom-20 lg:right-6 lg:z-40"
     >
       {/* ── 展開後的功能主面板 ── */}
       {isOpen && (
         <div
-          role="dialog"
-          aria-modal="true"
+          id="study-tools-panel"
+          role="region"
           aria-labelledby="hud-panel-title"
-          className="w-80 max-w-[calc(100vw-2rem)] rounded-3xl border border-slate-200/90 bg-white/95 p-5 shadow-2xl backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-900/95 animate-in fade-in zoom-in-95 duration-200"
+          className="w-80 max-w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-lg dark:border-slate-800 dark:bg-slate-900 lg:max-h-[calc(100dvh-9rem)] lg:max-w-[calc(100vw-2rem)]"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
@@ -537,12 +537,14 @@ export default function FloatingStudyCompanionHUD({
             setIsOpen(!isOpen);
             soundEngine.playClickBeep();
           }}
-          className={`flex items-center gap-2 rounded-full border px-4 py-2.5 shadow-lg backdrop-blur-md transition-all cursor-pointer hover:scale-105 ${
+          className={`flex min-h-11 items-center gap-2 rounded-full border px-4 py-2.5 shadow-sm backdrop-blur-md transition-all cursor-pointer hover:scale-105 lg:shadow-lg ${
             isOpen
               ? 'border-blue-500 bg-blue-600 text-white'
               : 'border-slate-200/90 bg-white/95 text-slate-800 dark:border-slate-800 dark:bg-slate-900/95 dark:text-white'
           }`}
           aria-label={isOpen ? '收合學習工具箱' : '展開學習專注工具箱'}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? 'study-tools-panel' : undefined}
         >
           {ambientSound !== 'none' ? (
             <Headphones className="size-4 animate-pulse text-blue-400" />
@@ -556,7 +558,7 @@ export default function FloatingStudyCompanionHUD({
             {scrollProgress}%
           </span>
 
-          <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className={`text-sm font-medium ${isOpen ? 'text-white' : 'text-slate-700 dark:text-slate-300'}`}>
             {isTimerRunning ? formatTimer(pomodoroSeconds) : '學習工具'}
           </span>
         </button>

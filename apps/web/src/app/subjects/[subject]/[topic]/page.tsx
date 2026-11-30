@@ -3,6 +3,9 @@ import TopicPageLayout, { type MappedExamQuestion } from '@/components/TopicPage
 import { allSubjects } from '@/data/subjects';
 import { getConceptVisuals } from '@/data/conceptVisuals';
 import { getTopicExamQuestions, getTopicTeachingCases } from '@/lib/pedagogy/canonicalExams';
+import { getScenario } from '@/data/scenarios';
+import ScenarioLesson from '@/components/scenarios/ScenarioLesson';
+import ScenarioChart from '@/components/scenarios/ScenarioChart';
 
 export function generateStaticParams() {
   return allSubjects.flatMap(s =>
@@ -33,6 +36,7 @@ export default async function TopicPage({ params }: { params: Promise<{ subject:
 
   const route = `/subjects/${subject.slug}/${topic.slug}`;
   const questions: MappedExamQuestion[] = getTopicExamQuestions(route);
+  const scenario = getScenario(subject.slug, topic.slug);
 
   return (
     <TopicPageLayout
@@ -42,6 +46,7 @@ export default async function TopicPage({ params }: { params: Promise<{ subject:
       mappedExamQuestions={questions}
       teachingEntries={getTopicTeachingCases(route)}
       conceptVisuals={getConceptVisuals(subject.slug, topic.slug)}
+      scenario={scenario && <ScenarioLesson subject={subject.slug} lesson={scenario} chart={<ScenarioChart subject={subject.slug} topic={topic.slug} />} />}
     />
   );
 }

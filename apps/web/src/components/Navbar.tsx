@@ -50,6 +50,18 @@ const navGroups: NavGroup[] = [
     icon: IconDraftingTools,
     items: [
       {
+        href: '/textbooks',
+        label: '教材版本與考試範圍',
+        desc: '核對出版社與冊次，找課綱章節並加入段考計畫',
+        icon: IconDraftingTools,
+      },
+      {
+        href: '/scenarios',
+        label: '情境解題與複習',
+        desc: '120 章應用案例、知識徽章與到期複習',
+        icon: IconFastFormula,
+      },
+      {
         href: '/exam-evidence',
         label: '歷屆題型與精講',
         desc: '111–115 真題回推知識、逐題解法、遷移練習與待補範圍',

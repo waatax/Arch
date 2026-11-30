@@ -368,7 +368,6 @@ const TCTE_115_SOURCE_PRO2: OfficialSource = {
 const TCTE_115_NOTES = [
   '大綱備註：表列考試大綱為考試命題範圍之例示，惟實際試題並不完全以此為限，仍可命擬相關之綜合性試題。',
   '大綱備註：試題測驗目標參考課程綱要之學習表現內涵。',
-  '跨學年度查核：依技專校院入學測驗中心公告，116 學年度 06 土木與建築群考試大綱與 115 學年度完全一致；116 學年度起實施考招自主選考新制（詳見 /exam-116）。',
 ];
 
 export const MECHANICS_OUTLINE_115: OfficialOutline = {
@@ -851,7 +850,7 @@ export const EXTENSIONS_GROUP_OUTLINE_108: OfficialOutline = {
   checkedAt: '2026-10-17',
   sources: [{
     label: '國家教育研究院｜十二年國民基本教育課程綱要 技術型高級中等學校群科課程綱要－土木與建築群（107 年 12 月）',
-    url: 'https://stv.naer.edu.tw/data/course_outline/710840385.odt',
+    url: 'https://stv.naer.edu.tw/data/course_outline/148098145.pdf',
     issuedAt: '107.12',
   }],
   units: [
@@ -861,18 +860,36 @@ export const EXTENSIONS_GROUP_OUTLINE_108: OfficialOutline = {
   ],
   notes: [
     '延伸主題對照到群科課綱的「科目層級」，細項以各校課程計畫為準；這些主題不屬於統測專業科目考試大綱。',
-    '同屬群科課綱的基礎工程力學、材料與試驗、測量實習、製圖實習，分別在各自的科目頁對照 115 統測考試大綱。',
+    '同屬群科課綱的基礎工程力學、材料與試驗、測量實習、製圖實習，分別在各自的科目頁對照 116 統測考試大綱。',
   ],
 };
 
+function currentExamOutline(previous: OfficialOutline, paper: string, difference: string): OfficialOutline {
+  const [original, ...otherSources] = previous.sources;
+  return {
+    ...previous,
+    shortLabel: '116 統測大綱',
+    academicYear: 116,
+    checkedAt: '2026-11-26',
+    sources: [{
+      label: `技專校院入學測驗中心｜116 學年度 ${previous.examName.replace('四技二專統一入學測驗 ', '')}`,
+      url: `https://www.tcte.edu.tw/doc/116Range_4y/116-4y-${paper}-range.pdf`,
+      issuedAt: '115.08.12',
+    }, original, ...otherSources],
+    notes: [difference, ...previous.notes],
+  };
+}
+
+const sameUnits = '逐項比對 115 與 116 學年度官方 PDF，條目內容沿用原編碼。';
+
 export const OFFICIAL_OUTLINES: Record<string, OfficialOutline> = {
-  mechanics: MECHANICS_OUTLINE_115,
-  materials: MATERIALS_OUTLINE_115,
-  surveying: SURVEYING_OUTLINE_115,
-  drafting: DRAFTING_OUTLINE_115,
-  chinese: CHINESE_OUTLINE_115,
-  english: ENGLISH_OUTLINE_115,
-  'math-c': MATH_C_OUTLINE_115,
+  mechanics: currentExamOutline(MECHANICS_OUTLINE_115, '06-1', sameUnits),
+  materials: currentExamOutline(MATERIALS_OUTLINE_115, '06-1', '116 年版將高分子材料的塗料條目自第 3 頁移至第 4 頁，條目內容沿用原編碼。'),
+  surveying: currentExamOutline(SURVEYING_OUTLINE_115, '06-2', sameUnits),
+  drafting: currentExamOutline(DRAFTING_OUTLINE_115, '06-2', sameUnits),
+  chinese: currentExamOutline(CHINESE_OUTLINE_115, '00-c', sameUnits),
+  english: currentExamOutline(ENGLISH_OUTLINE_115, '00-e', sameUnits),
+  'math-c': currentExamOutline(MATH_C_OUTLINE_115, '00-mc', '116 年版適用群類移除工程與管理類。土木與建築群仍適用數學 C，條目內容沿用原編碼。'),
   physics: PHYSICS_B_CURRICULUM_108,
   chemistry: CHEMISTRY_B_CURRICULUM_108,
   history: HISTORY_CURRICULUM_108,

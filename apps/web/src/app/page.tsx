@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Play } from 'lucide-react';
-import ExpertCouncilBanner from '@/components/pedagogy/ExpertCouncilBanner';
+import { ArrowRight, BookOpen, DraftingCompass, Gamepad2, Timer } from 'lucide-react';
 import AdaptiveDailyLoop from '@/components/pedagogy/AdaptiveDailyLoop';
 import TopicDiscoveryHub from '@/components/discovery/TopicDiscoveryHub';
 import PersonalStudyHub from '@/components/discovery/PersonalStudyHub';
@@ -135,43 +134,31 @@ const paths = [
 export default function Home() {
   return (
     <div className="v7-home pb-20 sm:pb-28 bg-[#fafaf9] dark:bg-slate-950">
-      {/* ── Hero Section ── */}
-      <section className="v7-hero relative overflow-hidden border-b border-slate-200/60 dark:border-slate-800/60 bg-gradient-to-b from-blue-50/30 to-transparent dark:from-blue-950/20">
+      <section className="v7-hero relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-teal-50/90 to-white dark:border-slate-800 dark:from-teal-950/50 dark:to-slate-950">
         <div className="v7-measure" aria-hidden="true" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:px-8">
-          <div className="relative z-10">
-            <div className="mb-6 flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[.16em]">
-              <span className="rounded-full bg-blue-600/90 px-3 py-1.5 text-white">ARCH V10.00</span>
-              <span className="text-slate-500 dark:text-slate-400">台灣高工建築科學習基地 · 信達雅建築素養</span>
-            </div>
-            <ExpertCouncilBanner compact className="mb-6" />
-            <h1 className="max-w-3xl font-serif text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[1.1] tracking-[-.03em] text-slate-800 dark:text-slate-100">
-              把建築學懂，<br /><span className="text-blue-700 dark:text-blue-400">把考前的每一步排好。</span>
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-9 pt-8 sm:gap-8 sm:px-6 sm:pb-14 sm:pt-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8">
+          <div className="relative z-10 min-w-0">
+            <p className="mb-3 text-sm font-bold text-teal-900 dark:text-teal-200">台灣高工建築科學習基地</p>
+            <h1 className="max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.9vw,4.75rem)] font-bold leading-[1.12] tracking-tight text-slate-950 dark:text-slate-100">
+              把建築學懂，<br /><span className="text-teal-800 dark:text-teal-300">考試就有方向。</span>
             </h1>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
-              從一個看得懂的圖解開始，再用小測驗找回信心。新增 30 個觀念短課，搭配教材範圍自選、段考計畫與錯題回想，陪你穩穩準備每次考試與統測。
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-700 dark:text-slate-300 sm:text-lg">
+              依老師公告找好段考範圍。看圖解、解情境題，再用歷屆卷練到能獨立作答。
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/study-studio" className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-blue-600 px-7 font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 hover:shadow-blue-600/30">
-                <Play className="size-4 fill-current" /> 考前建築所：開始今天的小任務
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href="/learn" className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border-2 border-b-4 border-emerald-600 bg-emerald-500 px-7 font-bold text-white transition hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2">
-                <span aria-hidden>🎮</span> 闖關學習：每天 5 分鐘
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-              {['免登入無壓力', '沒有擾人廣告', '錯題與進度自動保存', '信達雅專業圖解'].map((item) => (
-                <span key={item} className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="size-4 text-emerald-500" />
-                  {item}
-                </span>
-              ))}
-            </div>
+            <nav aria-label="開始學習" className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3">
+              {[
+                { href: '/textbooks', icon: BookOpen, title: '排這次考試', desc: '課本版本、段考範圍', primary: true },
+                { href: '/scenarios', icon: DraftingCompass, title: '練情境題', desc: '120 章挑戰與複習' },
+                { href: '/learn', icon: Gamepad2, title: '今天闖一關', desc: '依高一到高三進度' },
+                { href: '/practice', icon: Timer, title: '做歷屆統測', desc: '完整練習與錯題解析' },
+              ].map(({ href, icon: Icon, title, desc, primary }) => <Link key={href} href={href} className={`flex min-h-[76px] min-w-0 flex-col justify-center gap-1 rounded-xl border px-3 py-2.5 sm:px-4 ${primary ? 'border-teal-800 bg-teal-800 text-white hover:bg-teal-900' : 'border-slate-300 bg-white text-slate-900 hover:border-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400'}`}>
+                <span className="flex items-center gap-2 font-bold leading-tight"><Icon className="size-[18px] shrink-0" aria-hidden="true" />{title}</span>
+                <span className={`text-sm leading-tight ${primary ? 'text-teal-100' : 'text-slate-700 dark:text-slate-300'}`}>{desc}</span>
+              </Link>)}
+            </nav>
           </div>
 
-          <div className="study-studio relative mx-auto w-full max-w-lg !bg-transparent !pb-0 lg:max-w-none" aria-label="可操作的簡支梁學習實驗">
+          <div className="study-studio relative mx-auto w-full min-w-0 max-w-lg !bg-transparent !pb-0 lg:max-w-none" aria-label="可操作的簡支梁學習實驗">
             <BeamSandbox />
           </div>
         </div>

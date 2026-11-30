@@ -35,28 +35,35 @@ export const SOURCES: Source[] = [
   },
   {
     id: 'S3',
-    label: '115 學年度考試大綱：06 土木與建築群 專業科目（一）',
-    url: 'https://www.tcte.edu.tw/doc/115Range_4y/115-4y-06-1-range.pdf',
+    label: '116 學年度考試大綱：06 土木與建築群 專業科目（一）',
+    url: 'https://www.tcte.edu.tw/doc/116Range_4y/116-4y-06-1-range.pdf',
     publisher: '技專校院入學測驗中心',
-    note: '114.08.12 公告，共 4 頁',
-    checkedAt: '2026-08-10',
-    documentSha256: 'EC1A373623F18A6E9791FAF6280C6BCA16D1531642B89A1D23C81EE1C75B7097'
+    note: '115.08.12 公告，共 4 頁',
+    checkedAt: '2026-11-26',
+    documentSha256: 'B3856CE2B3DB80547EE6352CE9F5DC12FA652F0959F8B008D05130900C4E5D49'
   },
   {
     id: 'S4',
-    label: '115 學年度考試大綱：06 土木與建築群 專業科目（二）',
-    url: 'https://www.tcte.edu.tw/doc/115Range_4y/115-4y-06-2-range.pdf',
+    label: '116 學年度考試大綱：06 土木與建築群 專業科目（二）',
+    url: 'https://www.tcte.edu.tw/doc/116Range_4y/116-4y-06-2-range.pdf',
     publisher: '技專校院入學測驗中心',
-    note: '114.08.12 公告，共 4 頁',
-    checkedAt: '2026-08-10',
-    documentSha256: '8A70E2595B7D94FA5B55CF295D2B41003AB3ABD355D7F985E790118987CABACB'
+    note: '115.08.12 公告，共 4 頁',
+    checkedAt: '2026-11-26',
+    documentSha256: '1F5BEF44E569F990AC475D835325CBD2832FE8CBEC917655F58739F135C0E7AE'
   },
   {
     id: 'S5',
     label: '四技二專資訊（考試科目表、簡章、試題）',
     url: 'https://www.tcte.edu.tw/index.php?mod=TVETest/info4y',
     publisher: '技專校院入學測驗中心',
-    checkedAt: '2026-08-10'
+    checkedAt: '2026-11-26'
+  },
+  {
+    id: 'S6',
+    label: '116 學年度四技二專統一入學測驗簡章',
+    url: 'https://www.tcte.edu.tw/NetServer/RegVoice.php?v=4',
+    publisher: '技專校院入學測驗中心',
+    checkedAt: '2026-11-26'
   }
 ];
 
@@ -592,7 +599,8 @@ export const TIMELINE: TimelineItem[] = [
     status: 'confirmed',
     sourceId: 'S1'
   },
-  { date: '116 年 4 月底週末', event: '116 學年度統一入學測驗（暫定）', status: 'tentative', sourceId: 'S2' }
+  { date: '115 年 12 月 9 日 09:00 至 12 月 21 日 17:00', event: '116 學年度四技二專統測報名', status: 'confirmed', sourceId: 'S6' },
+  { date: '116 年 4 月 24 日至 25 日', event: '116 學年度四技二專統一入學測驗', status: 'confirmed', sourceId: 'S6' }
 ];
 
 /** 報名費用結構（依自主選考專區試算說明） */

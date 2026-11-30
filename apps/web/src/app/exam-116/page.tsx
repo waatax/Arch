@@ -360,9 +360,7 @@ export default function Exam116Page() {
         ))}
 
         <p className="text-xs text-slate-500 dark:text-slate-400 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-4">
-          官方備註：「表列考試大綱為考試命題範圍之例示，惟實際試題並不完全以此為限，仍可命擬相關之綜合性試題。」
-          「試題測驗目標參考課程綱要之學習表現內涵。」上表依 115 學年度考試大綱（114.08.12 公告）整理；
-          116 學年度考試大綱公告後必須重新核對。
+          本表已依 116 學年度官方考試大綱（115.08.12 公告）重新核對。專一、專二的條目內容沿用 115 年版。大綱列出命題範圍例示，實際試題也可跨章綜合應用。 <SourceTag id="S3" /> <SourceTag id="S4" />
         </p>
       </section>
 

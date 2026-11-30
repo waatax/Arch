@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Binoculars, BookOpenCheck, Building2, CircleCheckBig, Lightbulb, Route, School, SearchCheck, Sparkles, Flame, Check, Maximize2 } from 'lucide-react';
@@ -67,6 +67,7 @@ interface TopicPageLayoutProps {
   teachingEntries?: TeachingEntry[];
   /** 依觀念掛載的圖解／圖表（由 server page 從 data/conceptVisuals 取出，避免整包進 client bundle） */
   conceptVisuals?: ConceptVisual[];
+  scenario?: ReactNode;
 }
 
 export interface MappedExamQuestion {
@@ -91,7 +92,7 @@ export interface MappedExamQuestion {
   needsOriginal?: boolean;
 }
 
-export default function TopicPageLayout({ subject, topic, mappedExamQuestions, teachingEntries = [], conceptVisuals = [] }: TopicPageLayoutProps) {
+export default function TopicPageLayout({ subject, topic, mappedExamQuestions, teachingEntries = [], conceptVisuals = [], scenario }: TopicPageLayoutProps) {
   const visualsByConcept = groupVisualsByConcept(topic.concepts.map((concept) => concept.heading), conceptVisuals);
   const currentIndex = subject.topics.findIndex((item) => item.slug === topic.slug);
   const prevTopic = currentIndex > 0 ? subject.topics[currentIndex - 1] : null;
@@ -376,7 +377,7 @@ export default function TopicPageLayout({ subject, topic, mappedExamQuestions, t
       />
 
       {/* Floating Reader Controls (Positioned safely above mobile tab bar) */}
-      <div className="print:hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 flex items-center gap-2">
+      <div className={`print:hidden fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 items-center gap-2 ${isZenMode ? 'flex' : 'hidden lg:flex'}`}>
         {scrollProgress > 15 && (
           <button
             type="button"
@@ -429,25 +430,9 @@ export default function TopicPageLayout({ subject, topic, mappedExamQuestions, t
           <span className="font-bold text-slate-900 dark:text-white">第 {currentIndex + 1} 章</span>
         </nav>
 
-        {/* Floating / Sticky Learning HUD & Quick Chapter Switcher */}
-        <TopicQuickNavigator
-          subject={subject}
-          topic={topic}
-          currentIndex={currentIndex}
-          totalConcepts={topic.concepts.length}
-          completedConceptsCount={completedCount}
-          learningMode={learningMode}
-          setLearningMode={setLearningMode}
-          isZenMode={isZenMode}
-          setIsZenMode={setIsZenMode}
-          onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
-          onOpenMistakeNotebook={() => setIsMistakeNotebookOpen(true)}
-          formulaCount={topic.concepts.filter((c) => Boolean(c.formula)).length}
-        />
-
         {/* Title & Metadata Badges */}
         <div className="space-y-4">
-          <div className="print:hidden">
+          <div className="hidden sm:block print:hidden">
             <ExpertCouncilBanner topicTitle={topic.title} />
           </div>
           <div className="print:hidden flex flex-wrap items-center gap-2">
@@ -485,6 +470,33 @@ export default function TopicPageLayout({ subject, topic, mappedExamQuestions, t
               </p>
             </div>
           </div>
+          {scenario && <nav aria-label="章節快速閱讀" className="grid grid-cols-2 gap-2 text-center text-sm font-bold leading-5 print:hidden sm:grid-cols-4">
+            {[['#scenario', '情境解題'], ['#visual-learning-title', '教學圖解'], ['#stage-concepts', '核心觀念'], ['#stage-exam-practice', '考題練習']].map(([href, label]) => <a key={href} href={href} className={`grid min-h-11 place-items-center rounded-lg border px-2 py-2 ${href === '#scenario' ? 'border-teal-800 bg-teal-800 text-white hover:bg-teal-900' : 'border-slate-300 bg-white text-slate-800 hover:border-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'}`}>{label}</a>)}
+          </nav>}
+
+          <TopicQuickNavigator
+            subject={subject}
+            topic={topic}
+            currentIndex={currentIndex}
+            totalConcepts={topic.concepts.length}
+            completedConceptsCount={completedCount}
+            learningMode={learningMode}
+            setLearningMode={setLearningMode}
+            isZenMode={isZenMode}
+            setIsZenMode={setIsZenMode}
+            onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
+            onOpenMistakeNotebook={() => setIsMistakeNotebookOpen(true)}
+            formulaCount={topic.concepts.filter((c) => Boolean(c.formula)).length}
+          />
+          <FloatingStudyCompanionHUD
+            topicTitle={topic.title}
+            onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
+            onOpenRecallDrawer={() => setIsRecallDrawerOpen(true)}
+            speechText={speechSummaryText}
+            totalConcepts={topic.concepts.length}
+            completedConceptsCount={completedCount}
+            highlightedConceptsCount={highlightedCount}
+          />
 
           {/* V8 Big Data Exam Hit Rate Radar */}
           <div className="print:hidden">
@@ -562,6 +574,8 @@ export default function TopicPageLayout({ subject, topic, mappedExamQuestions, t
         </div>
 
         {/* === Stage 1: 直覺啟蒙與情境錨定 === */}
+        {scenario}
+
         <div id="stage-intuition" className="scroll-mt-24 space-y-3">
           <div className="flex items-center gap-3 px-1">
             <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
@@ -2520,8 +2534,7 @@ export default function TopicPageLayout({ subject, topic, mappedExamQuestions, t
       {/* === 跨學科星系關聯與接續推薦 (Cross-Disciplinary Connections) === */}
       <RelatedTopicConnections subject={subject} topic={topic} currentIndex={currentIndex} />
 
-      {/* === Fixed Bottom Floating Navigation Bar === */}
-      <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-lg sm:px-4 sm:py-3">
+      <footer className="rounded-xl border border-slate-200 bg-white px-2 py-2 print:hidden dark:border-slate-800 dark:bg-slate-900 sm:px-4 sm:py-3">
         <div className="mx-auto grid max-w-4xl grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
           {prevTopic ? (
             <Link
@@ -2698,16 +2711,6 @@ export default function TopicPageLayout({ subject, topic, mappedExamQuestions, t
         subject={subject}
       />
 
-      {/* Floating Smart Study Companion HUD (TOC Jump, Ambient Audio, Speech, Pomodoro, Back to top) */}
-      <FloatingStudyCompanionHUD
-        topicTitle={topic.title}
-        onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
-        onOpenRecallDrawer={() => setIsRecallDrawerOpen(true)}
-        speechText={speechSummaryText}
-        totalConcepts={topic.concepts.length}
-        completedConceptsCount={Object.values(completedConcepts).filter(Boolean).length}
-        highlightedConceptsCount={highlightedCount}
-      />
       </article>
     </div>
   );
