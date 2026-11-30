@@ -45,6 +45,7 @@ jobs:
           pnpm validate:exam-teaching
           pnpm validate:study-studio
           node scripts/validate-scenario-learning.mjs
+          node scripts/validate-recall-learning.mjs
           pnpm validate:visuals
           pnpm validate:v6
           pnpm validate:v7-teaching
@@ -56,6 +57,7 @@ jobs:
           pnpm validate:built-links
           node scripts/validate-study-studio.mjs --built
           node scripts/validate-scenario-learning.mjs --built
+          node scripts/validate-recall-learning.mjs --built
           node scripts/validate-exam-teaching.mjs --built
           node scripts/validate-term-handouts.mjs
           pnpm validate:reading-output

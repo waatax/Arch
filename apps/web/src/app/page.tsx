@@ -148,7 +148,7 @@ export default function Home() {
             <nav aria-label="開始學習" className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3">
               {[
                 { href: '/textbooks', icon: BookOpen, title: '排這次考試', desc: '課本版本、段考範圍', primary: true },
-                { href: '/scenarios', icon: DraftingCompass, title: '練情境題', desc: '120 章挑戰與複習' },
+                { href: '/recall', icon: DraftingCompass, title: '考前回想挑戰', desc: '從考程組題，找出弱點' },
                 { href: '/learn', icon: Gamepad2, title: '今天闖一關', desc: '依高一到高三進度' },
                 { href: '/practice', icon: Timer, title: '做歷屆統測', desc: '完整練習與錯題解析' },
               ].map(({ href, icon: Icon, title, desc, primary }) => <Link key={href} href={href} className={`flex min-h-[76px] min-w-0 flex-col justify-center gap-1 rounded-xl border px-3 py-2.5 sm:px-4 ${primary ? 'border-teal-800 bg-teal-800 text-white hover:bg-teal-900' : 'border-slate-300 bg-white text-slate-900 hover:border-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400'}`}>
@@ -156,6 +156,7 @@ export default function Home() {
                 <span className={`text-sm leading-tight ${primary ? 'text-teal-100' : 'text-slate-700 dark:text-slate-300'}`}>{desc}</span>
               </Link>)}
             </nav>
+            <Link href="/scenarios" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-200">先看章節的圖解與情境例題</Link>
           </div>
 
           <div className="study-studio relative mx-auto w-full min-w-0 max-w-lg !bg-transparent !pb-0 lg:max-w-none" aria-label="可操作的簡支梁學習實驗">

@@ -12,6 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/study-studio',
+    '/scenarios',
+    '/textbooks',
+    '/recall',
     '/exam-evidence',
     '/learn',
     '/learn/review',

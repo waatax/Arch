@@ -6,6 +6,7 @@ import { OFFICIAL_OUTLINES } from '@/data/curriculum/officialOutlines';
 import { getScenario } from '@/data/scenarios';
 import { NAER_TEXTBOOK_LIST, textbookEditions } from '@/data/textbookEditions';
 import { SUBJECT_LABELS } from '@/data/studyStudio/types';
+import { textbookLicenses } from '@/data/textbookLicenses';
 
 export const metadata: Metadata = {
   title: '教材版本與考試範圍｜108 課綱土木與建築群',
@@ -36,7 +37,7 @@ export default function TextbooksPage() {
       <p className="mt-3 max-w-2xl text-base leading-7 text-slate-200">帶著老師公告和課本目錄來。先核對版本、冊次，再用章名或課綱關鍵字找對應教學，勾選這次要讀的單元。</p>
       <p className="mt-3 text-sm leading-6 text-teal-100">{subjects.length} 科 · {editions} 筆審定用書選項 · 115 學年度第 1 學期清冊</p>
     </header>
-    <TextbookScope subjects={subjects} />
+    <TextbookScope subjects={subjects} licenses={textbookLicenses} />
     <aside className="mt-8 space-y-2 rounded-xl border border-slate-300 p-4 dark:border-slate-700" aria-label="課程與教材來源">
       <h2 className="text-lg font-bold">查核來源</h2>
       <p className="leading-7">冊次與出版社依 115 年 7 月 1 日公告。章節搜尋以本站教材、課綱知識點與老師公告比對。各版本的篇目、章序與頁碼請以手上的課本為準。</p>

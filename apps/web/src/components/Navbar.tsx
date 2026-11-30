@@ -62,6 +62,12 @@ const navGroups: NavGroup[] = [
         icon: IconFastFormula,
       },
       {
+        href: '/recall',
+        label: '考前回想挑戰',
+        desc: '依目前考程、統測考科或待複習題練一回',
+        icon: IconFastFormula,
+      },
+      {
         href: '/exam-evidence',
         label: '歷屆題型與精講',
         desc: '111–115 真題回推知識、逐題解法、遷移練習與待補範圍',

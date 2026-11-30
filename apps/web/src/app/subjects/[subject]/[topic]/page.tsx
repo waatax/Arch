@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import TopicPageLayout, { type MappedExamQuestion } from '@/components/TopicPageLayout';
 import { allSubjects } from '@/data/subjects';
 import { getConceptVisuals } from '@/data/conceptVisuals';
@@ -6,6 +7,9 @@ import { getTopicExamQuestions, getTopicTeachingCases } from '@/lib/pedagogy/can
 import { getScenario } from '@/data/scenarios';
 import ScenarioLesson from '@/components/scenarios/ScenarioLesson';
 import ScenarioChart from '@/components/scenarios/ScenarioChart';
+import RecallPrompt from '@/components/recall/RecallPrompt';
+import { getTopicRecall } from '@/data/recall';
+import { recallEvidence } from '@/data/recall/evidence';
 
 export function generateStaticParams() {
   return allSubjects.flatMap(s =>
@@ -37,6 +41,7 @@ export default async function TopicPage({ params }: { params: Promise<{ subject:
   const route = `/subjects/${subject.slug}/${topic.slug}`;
   const questions: MappedExamQuestion[] = getTopicExamQuestions(route);
   const scenario = getScenario(subject.slug, topic.slug);
+  const recall = getTopicRecall(subject.slug, topic.slug);
 
   return (
     <TopicPageLayout
@@ -46,7 +51,10 @@ export default async function TopicPage({ params }: { params: Promise<{ subject:
       mappedExamQuestions={questions}
       teachingEntries={getTopicTeachingCases(route)}
       conceptVisuals={getConceptVisuals(subject.slug, topic.slug)}
-      scenario={scenario && <ScenarioLesson subject={subject.slug} lesson={scenario} chart={<ScenarioChart subject={subject.slug} topic={topic.slug} />} />}
+      scenario={scenario && <ScenarioLesson subject={subject.slug} lesson={scenario} chart={<ScenarioChart subject={subject.slug} topic={topic.slug} />} recall={recall.length > 0 && <section id="recall" aria-labelledby="chapter-recall-title" className="mt-5 scroll-mt-24 space-y-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 dark:border-indigo-900 dark:bg-indigo-950/40 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-3"><h3 id="chapter-recall-title" className="text-xl font-bold">閉卷回想</h3><Link href="/recall" className="inline-flex min-h-11 items-center font-semibold text-indigo-800 underline underline-offset-4 dark:text-indigo-200">開始一回考前挑戰</Link></div>
+        {recall.map((card) => <RecallPrompt key={card.id} card={card} evidence={recallEvidence[card.id]} />)}
+      </section>} />}
     />
   );
 }

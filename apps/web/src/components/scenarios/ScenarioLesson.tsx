@@ -8,7 +8,7 @@ import { dayKey, recordAnswer } from '@/lib/studyStudio/engine';
 import { scenarioAnswerId } from '@/lib/studyStudio/scenarios';
 import { updateStudio, useStudio } from '@/lib/studyStudio/store';
 
-export default function ScenarioLesson({ subject, lesson, chart }: { subject: string; lesson: Lesson; chart?: ReactNode }) {
+export default function ScenarioLesson({ subject, lesson, chart, recall }: { subject: string; lesson: Lesson; chart?: ReactNode; recall?: ReactNode }) {
   const { question } = lesson;
   const id = scenarioAnswerId(subject, lesson.topic);
   const state = useStudio();
@@ -28,7 +28,7 @@ export default function ScenarioLesson({ subject, lesson, chart }: { subject: st
   return <section id="scenario" aria-labelledby="scenario-title" className="scroll-mt-24 rounded-2xl border border-teal-200 bg-teal-50/70 p-4 text-base leading-7 text-slate-900 dark:border-teal-900 dark:bg-teal-950/35 dark:text-slate-100 sm:p-6">
     <header className="flex flex-wrap items-center justify-between gap-2">
       <h2 id="scenario-title" className="font-serif text-2xl font-bold sm:text-3xl">情境解題</h2>
-      <Link className="inline-flex min-h-11 items-center font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-200" href="/scenarios">全部挑戰與複習</Link>
+      <div className="flex flex-wrap gap-x-3 font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-200">{recall && <a href="#recall" className="inline-flex min-h-11 items-center">跳到閉卷回想</a>}<Link className="inline-flex min-h-11 items-center" href="/scenarios">全部挑戰與複習</Link></div>
     </header>
     <div className="mt-3 grid gap-3 sm:grid-cols-2">
       {[{ ...lesson.principle, label: '觀念', Icon: DraftingCompass }, { ...lesson.application, label: '應用', Icon: ScanLine }].map(({ title, text, label, Icon }) => <section key={label} className="min-w-0 rounded-xl border border-teal-200 bg-white p-4 dark:border-teal-900 dark:bg-slate-900">
@@ -63,5 +63,6 @@ export default function ScenarioLesson({ subject, lesson, chart }: { subject: st
       </div>
       {state.storageError && <p role="status" className="mt-2 text-sm">本機儲存暫時無法使用，重新開啟頁面後可能需要再作答。</p>}
     </form>
+    {recall}
   </section>;
 }

@@ -1,20 +1,16 @@
 'use client';
 import { useSyncExternalStore } from 'react';
 import { type AnswerRecord, validDay } from './engine';
+import { decodePlan, decodeSavedPlans, updatedActivePlans, type PlanFields, type SavedPlan } from './plans';
 
-export interface StudioState {
+export interface StudioState extends PlanFields {
   answers: Record<string, AnswerRecord>;
-  selected: string[];
-  reviewed: string[];
-  examDate: string;
-  planStart: string;
-  minutes: number;
-  version: string;
-  scopeNote: string;
+  savedPlans: SavedPlan[];
+  activePlanId: string;
   storageError: boolean;
 }
 const KEY = 'arch-study-studio-v1';
-const initial: StudioState = { answers: {}, selected: [], reviewed: [], examDate: '', planStart: '', minutes: 20, version: '', scopeNote: '', storageError: false };
+const initial: StudioState = { ...decodePlan({}), answers: {}, savedPlans: [], activePlanId: '', storageError: false };
 let state = initial;
 let initialized = false;
 const listeners = new Set<() => void>();
@@ -25,10 +21,11 @@ function decode(raw: string | null): StudioState {
   const answers: Record<string, AnswerRecord> = {};
   if (p.answers && typeof p.answers === 'object') for (const [id, value] of Object.entries(p.answers)) {
     const v = value as AnswerRecord;
-    if (/^(?:[a-z0-9-]+:\d+|scenario-[a-z0-9-]+\/[a-z0-9-]+:0)$/.test(id) && v && typeof v.correct === 'boolean' && typeof v.earned === 'boolean' && Number.isInteger(v.attempts) && v.attempts > 0 && Number.isInteger(v.streak) && v.streak >= 0 && validDay(v.lastDay) && validDay(v.due)) answers[id] = v;
+    if (/^(?:[a-z0-9-]+:\d+|scenario-[a-z0-9-]+\/[a-z0-9-]+:0|recall-[a-z0-9-]+\/[a-z0-9-]+(?:\/transfer)?:0)$/.test(id) && v && typeof v.correct === 'boolean' && typeof v.earned === 'boolean' && Number.isInteger(v.attempts) && v.attempts > 0 && Number.isInteger(v.streak) && v.streak >= 0 && validDay(v.lastDay) && validDay(v.due)) answers[id] = v;
   }
-  const stringList = (v: unknown) => Array.isArray(v) ? [...new Set(v.filter((s): s is string => typeof s === 'string' && s.length < 160))] : [];
-  return { ...initial, answers, selected: stringList(p.selected), reviewed: stringList(p.reviewed), examDate: validDay(p.examDate) ? p.examDate : '', planStart: validDay(p.planStart) ? p.planStart : '', minutes: [10, 20, 40, 60].includes(p.minutes) ? p.minutes : 20, version: typeof p.version === 'string' ? p.version.slice(0, 120) : '', scopeNote: typeof p.scopeNote === 'string' ? p.scopeNote.slice(0, 1000) : '' };
+  const savedPlans = decodeSavedPlans(p.savedPlans);
+  const active = savedPlans.find((plan) => plan.id === p.activePlanId);
+  return { ...initial, ...decodePlan(active ?? p), answers, savedPlans, activePlanId: active?.id ?? '' };
 }
 function read() {
   try { state = decode(localStorage.getItem(KEY)); } catch { state = { ...state, storageError: true }; }
@@ -42,6 +39,8 @@ function subscribe(listener: () => void) {
 }
 export function updateStudio(update: (s: StudioState) => StudioState) {
   state = update(state);
+  const savedPlans = updatedActivePlans(state.savedPlans, state.activePlanId, state);
+  if (savedPlans !== state.savedPlans) state = { ...state, savedPlans };
   try { localStorage.setItem(KEY, JSON.stringify({ ...state, storageError: false })); state = { ...state, storageError: false }; }
   catch { state = { ...state, storageError: true }; }
   listeners.forEach((listener) => listener());
