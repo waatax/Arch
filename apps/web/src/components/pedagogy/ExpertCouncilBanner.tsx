@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { 
   ShieldCheck, 
-  CalendarCheck, 
   Award, 
   CheckCircle2, 
   ChevronDown, 
@@ -22,21 +21,19 @@ export const EXPERT_DOMAINS = [
   { id: 'E2', name: '建築結構規範', role: 'CNS/法規校驗', desc: 'CNS 11567、CNS 486、建築技術規則精確引證' },
   { id: 'E3', name: '測量營造施工', role: '工程施工品管', desc: '工程測量誤差控制、導線閉合平差與工地品質管理' },
   { id: 'E4', name: '認知心理防衛', role: '雙軌心智模型', desc: 'Fatal Traps 與 Elite Mental Models 杜絕常犯失分' },
-  { id: 'E5', name: '空間圖學幾何', role: '視覺資訊總監', desc: '111/120 主題 100% 覆蓋專屬視覺圖解與空間剖析' },
+  { id: 'E5', name: '空間圖學幾何', role: '視覺資訊總監', desc: '120 個主題皆有專屬視覺圖解與空間剖析' },
   { id: 'E6', name: '步驟演繹SOP', role: '逐步解題演繹', desc: '示範題與練習全面採用三步嚴謹 SOP 邏輯因果推演' },
   { id: 'E7', name: '專技高考銜接', role: '生涯執照導航', desc: '五專/高工銜接 B.Arch 大學課綱與建築師技師高考' },
 ];
 
 export default function ExpertCouncilBanner({ topicTitle, className = '', compact = false }: ExpertCouncilBannerProps) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const today = new Date();
-  const checkDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
   if (compact) {
     return (
       <div className={`flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 ${className}`}>
         <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
-        <span>Arch 專家團隊審核通過 · 7大領域 · {checkDate}</span>
+        <span>Arch 教學查核 · 7 大領域</span>
       </div>
     );
   }
@@ -65,10 +62,6 @@ export default function ExpertCouncilBanner({ topicTitle, className = '', compac
         </div>
 
         <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            <CalendarCheck className="size-3" />
-            <span>查核期: {checkDate}</span>
-          </div>
           <div className="flex items-center gap-2">
             <a
               href="#expert-council-7x7"

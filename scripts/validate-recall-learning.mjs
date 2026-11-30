@@ -56,6 +56,8 @@ assert.deepEqual(edited[1], snapshots[1]);
 assert.notStrictEqual(edited, snapshots);
 assert.equal(Math.round(243000 / (Math.PI * 50 ** 2) * 100) / 100, 30.94);
 assert.equal(9 * 2 / 6, 3);
+const reviewBanner = await readFile(path.join(repoRoot, 'apps/web/src/components/pedagogy/ExpertCouncilBanner.tsx'), 'utf8');
+assert.doesNotMatch(reviewBanner, /\b(?:new\s+Date\s*\(\s*\)|Date\.now\s*\()/, 'Chapter audit text must stay stable across prerender and browser dates');
 
 console.log(`Recall learning: ${baseCards.length} chapters, ${extraCards.length} transfer cases, ${recallCards.length}/${baseline} new teaching explanations (+${(recallCards.length / baseline * 100).toFixed(1)}%), ${textbookLicenses.length} textbook licenses.`);
 
