@@ -3,11 +3,17 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Volume2, VolumeX, ChevronDown, Flame, Bookmark } from 'lucide-react';
+import { Volume2, VolumeX, ChevronDown, Compass, Bookmark } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { topicSearchIndex } from '@/data/topicSearchIndex';
 import { useGamificationStore } from '@/lib/store/gamificationStore';
 import { useStudentStore } from '@/lib/store/studentStore';
+import {
+  EDUCATION_STAGE_LIST,
+  EDUCATION_STAGES,
+  useThreeEngineStore,
+  type EducationStageId,
+} from '@/lib/threeEngine';
 import { triggerHaptic } from '@/lib/haptics';
 import {
   IconProps,
@@ -49,6 +55,13 @@ const navGroups: NavGroup[] = [
     label: '課程與學科',
     icon: IconDraftingTools,
     items: [
+      {
+        href: '/workbench',
+        label: '三引擎智慧學習中樞',
+        desc: '第一性原理課綱減法、心流並行衝刺、瓶頸鑽研與費曼 AI Prompt',
+        icon: IconTopicDiscovery,
+        badge: '三引擎',
+      },
       {
         href: '/textbooks',
         label: '教材版本與考試範圍',
@@ -267,6 +280,14 @@ const categoryFilters = [
 
 const specialHubs = [
   {
+    title: '🧭 三引擎智慧學習中樞 (Three-Engine Workbench)',
+    desc: '融合 Ultralearning、第一性原理白痴指數裁剪、心流並行衝刺、速率決定步驟瓶頸鑽研、問題筆記本、費曼測謊儀與四套 AI Prompt',
+    href: '/workbench',
+    badge: '三引擎中樞',
+    category: 'hubs',
+    tags: ['三引擎', 'ultralearning', '第一性原理', '白痴指數', '課綱裁剪', '心流', '並行', '瓶頸', '鑽研', '費曼', 'prompt', '八角框架', '問題筆記本', 'workbench'],
+  },
+  {
     title: '🎮 闖關學習：建築科三年六學期全科地圖',
     desc: '依 108 課綱土木與建築群課程手冊排好的 Duolingo 式闖關：高一上到高三下，部定一般、專業、實習與技能領域 61 門課、2,000+ 題，連續學習、每日任務與錯題複習',
     href: '/learn',
@@ -369,14 +390,15 @@ export default function Navbar() {
   const router = useRouter();
   const { soundEnabled, toggleSound } = useGamificationStore();
   const {
-    streakDays,
     bookmarkedTopics,
     completedTopics,
     questionsCompleted,
     dailyGoal,
   } = useStudentStore();
+  const { educationStage, setEducationStage, prunedTopicRoutes } = useThreeEngineStore();
+  const activeStageProfile = EDUCATION_STAGES[educationStage];
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
-  const [streakModalOpen, setStreakModalOpen] = useState(false);
+  const [stageModalOpen, setStageModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -403,7 +425,7 @@ export default function Navbar() {
       if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
         setBookmarksOpen(false);
-        setStreakModalOpen(false);
+        setStageModalOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -596,10 +618,10 @@ export default function Navbar() {
           </div>
 
           {/* ── 桌面版分組導覽 (信達雅建築結構化選單) ── */}
-          <div className="hidden xl:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
             <Link
               href="/"
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
+              className={`whitespace-nowrap shrink-0 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                 pathname === '/'
                   ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
                   : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
@@ -608,13 +630,24 @@ export default function Navbar() {
               首頁
             </Link>
 
+            <Link
+              href="/workbench"
+              className={`whitespace-nowrap shrink-0 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
+                pathname.startsWith('/workbench')
+                  ? 'bg-teal-700 text-white shadow-xs'
+                  : 'bg-teal-50/80 text-teal-800 hover:bg-teal-100 dark:bg-teal-950/50 dark:text-teal-200 dark:hover:bg-teal-900/60'
+              }`}
+            >
+              三引擎中樞
+            </Link>
+
             {navGroups.map((group) => {
               const isOpen = openDropdown === group.id;
               const isGroupActive = group.items.some((item) => pathname.startsWith(item.href) && item.href !== '/');
               const GroupIcon = group.icon;
 
               return (
-                <div key={group.id} className="relative">
+                <div key={group.id} className="relative shrink-0">
                   <button
                     type="button"
                     onClick={() => {
@@ -622,18 +655,18 @@ export default function Navbar() {
                       setOpenDropdown((prev) => (prev === group.id ? null : group.id));
                     }}
                     onMouseEnter={() => setOpenDropdown(group.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    className={`whitespace-nowrap shrink-0 inline-flex items-center gap-1 2xl:gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       isGroupActive || isOpen
                         ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                     }`}
                     aria-expanded={isOpen}
                   >
-                    <GroupIcon size={16} />
+                    <GroupIcon size={15} className="shrink-0" />
                     <span>{group.label}</span>
                     <ChevronDown
-                      size={14}
-                      className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : 'text-slate-400'}`}
+                      size={13}
+                      className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : 'text-slate-400'}`}
                     />
                   </button>
 
@@ -725,60 +758,83 @@ export default function Navbar() {
               </span>
             </button>
 
-            {/* Streak Counter Button */}
+            {/* Education Stage & White-Hat Status Pill (Replaces anxiety-inducing streak flame!) */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => {
                   triggerHaptic('light');
-                  setStreakModalOpen((prev) => !prev);
+                  setStageModalOpen((prev) => !prev);
                   setBookmarksOpen(false);
                 }}
-                className="hidden sm:flex items-center gap-1.5 rounded-xl border border-orange-200 dark:border-orange-900/60 bg-orange-50/80 dark:bg-orange-950/40 px-2.5 py-1.5 text-xs font-mono font-bold text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-950/70 transition-all active:scale-95 cursor-pointer"
-                title="每日學習打卡連勝"
+                className="hidden sm:flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-xl border border-teal-200 dark:border-teal-900/60 bg-teal-50/80 dark:bg-teal-950/40 px-2.5 py-1.5 text-xs font-mono font-bold text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950/70 transition-all active:scale-95 cursor-pointer"
+                title="切換五大教育階段適配引擎（國小至資格考）"
               >
-                <Flame className="size-3.5 fill-current text-orange-500 animate-pulse" />
-                <span>{streakDays || 1} 天</span>
+                <Compass className="size-3.5 text-teal-700 dark:text-teal-300" />
+                <span>{activeStageProfile.shortLabel}</span>
               </button>
 
-              {streakModalOpen && (
-                <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4 z-50 space-y-3">
+              {stageModalOpen && (
+                <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4 z-50 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
                     <span className="font-bold text-xs text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <Flame className="size-4 fill-current text-orange-500" />
-                      每日學習連勝養成
+                      <Compass className="size-4 text-teal-600" />
+                      三引擎跨階段適配模式
                     </span>
                     <button
                       type="button"
-                      onClick={() => setStreakModalOpen(false)}
+                      onClick={() => setStageModalOpen(false)}
                       className="text-[10px] font-mono text-slate-400 hover:text-slate-600 cursor-pointer"
                     >
                       關閉
                     </button>
                   </div>
-                  <div className="text-center py-2">
-                    <span className="text-3xl font-mono font-bold text-orange-600 dark:text-orange-400">
-                      {streakDays || 1}
-                    </span>
-                    <span className="text-xs text-slate-500 ml-1 font-mono">天連續研讀</span>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                      每天攻克 1 個知識點或完成 5 題練習，保持手感！
-                    </p>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {EDUCATION_STAGE_LIST.map((stage) => {
+                      const active = stage.id === educationStage;
+                      return (
+                        <button
+                          key={stage.id}
+                          type="button"
+                          onClick={() => {
+                            setEducationStage(stage.id as EducationStageId);
+                            setStageModalOpen(false);
+                          }}
+                          className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition cursor-pointer ${
+                            active
+                              ? 'border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/60 text-teal-900 dark:text-teal-100 font-bold'
+                              : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400'
+                          }`}
+                        >
+                          <span>{stage.label}</span>
+                          <span className="font-mono text-[10px] text-slate-500">
+                            白{stage.whiteHatRatio}/黑{stage.blackHatRatio}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 text-[11px] font-mono space-y-1.5">
+                  <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 text-[11px] font-mono space-y-1">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">今日已做題目：</span>
-                      <span className="font-bold text-blue-600 dark:text-blue-400">
-                        {questionsCompleted} / {dailyGoal} 題
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">全站已掌握章節：</span>
+                      <span className="text-slate-500">已驗證掌握章節：</span>
                       <span className="font-bold text-emerald-600 dark:text-emerald-400">
                         {(completedTopics || []).length} / 120 章
                       </span>
                     </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">已減法裁剪章節：</span>
+                      <span className="font-bold text-teal-700 dark:text-teal-300">
+                        {prunedTopicRoutes.length} 章 · 今日 {questionsCompleted}/{dailyGoal} 題
+                      </span>
+                    </div>
                   </div>
+                  <Link
+                    href="/workbench"
+                    onClick={() => setStageModalOpen(false)}
+                    className="block w-full rounded-xl bg-teal-700 hover:bg-teal-800 py-2 text-center text-xs font-bold text-white transition"
+                  >
+                    進入三引擎智慧學習中樞 →
+                  </Link>
                 </div>
               )}
             </div>
@@ -790,7 +846,7 @@ export default function Navbar() {
                 onClick={() => {
                   triggerHaptic('light');
                   setBookmarksOpen((prev) => !prev);
-                  setStreakModalOpen(false);
+                  setStageModalOpen(false);
                 }}
                 className={`flex size-9 items-center justify-center rounded-xl border transition-all active:scale-95 cursor-pointer ${
                   (bookmarkedTopics || []).length > 0
@@ -909,20 +965,36 @@ export default function Navbar() {
               <span className="rounded bg-blue-700 px-2 py-0.5 text-[10px] text-white">開啟</span>
             </button>
 
-            <Link
-              href="/"
-              onClick={() => {
-                triggerHaptic('selection');
-                setMobileMenuOpen(false);
-              }}
-              className={`block rounded-xl px-4 py-2.5 text-sm font-bold transition ${
-                pathname === '/'
-                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
-                  : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              首頁
-            </Link>
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/"
+                onClick={() => {
+                  triggerHaptic('selection');
+                  setMobileMenuOpen(false);
+                }}
+                className={`block rounded-xl px-4 py-2.5 text-sm font-bold transition text-center ${
+                  pathname === '/'
+                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                    : 'bg-slate-50 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                首頁
+              </Link>
+              <Link
+                href="/workbench"
+                onClick={() => {
+                  triggerHaptic('selection');
+                  setMobileMenuOpen(false);
+                }}
+                className={`block rounded-xl px-4 py-2.5 text-sm font-bold transition text-center border ${
+                  pathname.startsWith('/workbench')
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100'
+                }`}
+              >
+                🚀 三引擎中樞
+              </Link>
+            </div>
 
             {/* 行動端手風琴分類 */}
             <div className="space-y-2 pt-1 border-t border-slate-200/60 dark:border-slate-800/60">

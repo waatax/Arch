@@ -10,21 +10,34 @@ import {
   CheckCircle2,
   Compass,
   PlayCircle,
+  Scissors,
+  Star,
+  RotateCcw,
 } from 'lucide-react';
 import type { SubjectData } from '@/data/types';
 import { getVideosForTopic } from '@/data/youtubeVideos';
 import { useStudentStore } from '@/lib/store/studentStore';
+import { useThreeEngineStore } from '@/lib/threeEngine';
 import { soundEngine } from '@/lib/audio/soundEffects';
 
 interface SubjectTopicExplorerProps {
   subject: SubjectData;
 }
 
-type FilterTag = 'all' | 'has_video' | 'high_hit' | 'formulas' | 'practical' | 'bookmarked' | 'completed';
+type FilterTag =
+  | 'all'
+  | 'emphasized'
+  | 'has_video'
+  | 'high_hit'
+  | 'formulas'
+  | 'practical'
+  | 'bookmarked'
+  | 'completed';
 
 export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<FilterTag>('all');
+  const [hidePruned, setHidePruned] = useState(false);
 
   const {
     bookmarkedTopics,
@@ -32,6 +45,19 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
     completedTopics,
     topicConceptProgress,
   } = useStudentStore();
+
+  const {
+    prunedTopicRoutes,
+    emphasizedTopicRoutes,
+    togglePruneTopic,
+  } = useThreeEngineStore();
+
+  const subjectPrunedCount = subject.topics.filter((t) =>
+    prunedTopicRoutes.includes(`/subjects/${subject.slug}/${t.slug}`)
+  ).length;
+  const subjectEmphasizedCount = subject.topics.filter((t) =>
+    emphasizedTopicRoutes.includes(`/subjects/${subject.slug}/${t.slug}`)
+  ).length;
 
   // 計算本科目整體掌握進度
   const subjectCompletedCount = subject.topics.filter((t) =>
@@ -67,6 +93,10 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
       const route = `/subjects/${subject.slug}/${topic.slug}`;
       const isBookmarked = (bookmarkedTopics || []).includes(route);
       const isCompleted = (completedTopics || []).includes(route);
+      const isPruned = prunedTopicRoutes.includes(route);
+      const isEmphasized = emphasizedTopicRoutes.includes(route);
+
+      if (hidePruned && isPruned) return false;
 
       // 關鍵字比對
       const q = searchQuery.trim().toLowerCase();
@@ -82,6 +112,7 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
       }
 
       // 標籤比對
+      if (selectedTag === 'emphasized') return isEmphasized;
       if (selectedTag === 'has_video') return uploadedTopicSlugs.has(topic.slug);
       if (selectedTag === 'bookmarked') return isBookmarked;
       if (selectedTag === 'completed') return isCompleted;
@@ -97,7 +128,17 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
 
       return true;
     });
-  }, [subject, searchQuery, selectedTag, bookmarkedTopics, completedTopics, uploadedTopicSlugs]);
+  }, [
+    subject,
+    searchQuery,
+    selectedTag,
+    hidePruned,
+    bookmarkedTopics,
+    completedTopics,
+    prunedTopicRoutes,
+    emphasizedTopicRoutes,
+    uploadedTopicSlugs,
+  ]);
 
   return (
     <div className="space-y-6">
@@ -151,11 +192,19 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
               {subject.topics.filter(t => (bookmarkedTopics || []).includes(`/subjects/${subject.slug}/${t.slug}`)).length} <span className="text-xs font-normal text-slate-500">章</span>
             </span>
           </div>
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
-            <span className="text-slate-400 block text-[10px]">可直接複習</span>
-            <span className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
-              100% <span className="text-xs font-normal text-slate-500">全解鎖</span>
-            </span>
+          <div className="p-3 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900/50 flex flex-col justify-between">
+            <span className="text-teal-700 dark:text-teal-300 block text-[10px]">三引擎課綱裁剪</span>
+            <div className="flex items-baseline justify-between gap-1 mt-0.5">
+              <span className="text-sm font-bold text-teal-900 dark:text-teal-100">
+                強調 {subjectEmphasizedCount} · 裁剪 {subjectPrunedCount}
+              </span>
+              <Link
+                href={`/workbench?module=prune&subject=${subject.slug}`}
+                className="text-[10px] font-bold text-teal-700 dark:text-teal-300 underline hover:text-teal-900"
+              >
+                去減法 →
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -192,6 +241,9 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
           </span>
           {[
             { id: 'all', label: `全部 (${subject.topics.length})` },
+            ...(subjectEmphasizedCount > 0
+              ? [{ id: 'emphasized', label: `⭐ 核心強調 (${subjectEmphasizedCount})` }]
+              : []),
             ...(uploadedTopicSlugs.size > 0
               ? [{ id: 'has_video', label: `🎬 YouTube 已上架 (${uploadedTopicSlugs.size})` }]
               : []),
@@ -217,6 +269,20 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
               </button>
             );
           })}
+          {subjectPrunedCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setHidePruned((prev) => !prev)}
+              className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
+                hidePruned
+                  ? 'border-teal-600 bg-teal-600 text-white font-bold'
+                  : 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 font-bold'
+              }`}
+            >
+              <Scissors className="size-3" />
+              {hidePruned ? `已隱藏 ${subjectPrunedCount} 裁剪章（點擊顯示）` : `隱藏已裁剪 (${subjectPrunedCount})`}
+            </button>
+          )}
         </div>
       </div>
 
@@ -242,6 +308,8 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
             const visualSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/learning-visuals/${subject.slug}/${topic.slug}.webp`;
             const isBookmarked = (bookmarkedTopics || []).includes(route);
             const isCompleted = (completedTopics || []).includes(route);
+            const isPruned = prunedTopicRoutes.includes(route);
+            const isEmphasized = emphasizedTopicRoutes.includes(route);
             const completedConceptList = topicConceptProgress?.[route] || [];
             const topicProgress = Math.round((completedConceptList.length / (topic.concepts.length || 1)) * 100);
             const topicUploadedVideo = getVideosForTopic(subject.slug, topic.slug).find((v) => Boolean(v.youtubeUrl));
@@ -249,29 +317,50 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
             return (
               <article
                 key={topic.slug}
-                className={`group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-300 ${
-                  topic.status === 'done' ? 'card-lift' : 'opacity-70'
-                }`}
+                className={`group relative overflow-hidden rounded-3xl border shadow-xs hover:shadow-md transition-all duration-300 ${
+                  isPruned
+                    ? 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 opacity-65 hover:opacity-100'
+                    : isEmphasized
+                      ? 'border-emerald-400 dark:border-emerald-700 bg-white dark:bg-slate-900 hover:border-emerald-500'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700'
+                } ${topic.status === 'done' ? 'card-lift' : 'opacity-70'}`}
               >
-                {/* 書籤收藏按鈕 */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    toggleBookmark(route);
-                    soundEngine.playClickBeep();
-                  }}
-                  className={`absolute right-3.5 top-3.5 z-20 p-2 rounded-xl backdrop-blur-md transition-all cursor-pointer ${
-                    isBookmarked
-                      ? 'bg-amber-500 text-white shadow-xs'
-                      : 'bg-white/80 dark:bg-slate-800/80 text-slate-400 hover:text-amber-500 hover:bg-white'
-                  }`}
-                  title={isBookmarked ? '取消收藏' : '加入重點書籤'}
-                  aria-label="收藏章節"
-                >
-                  <Bookmark className={`size-4 ${isBookmarked ? 'fill-current' : ''}`} />
-                </button>
+                {/* 書籤與裁剪補回操作按鈕（置於 Link 外避免巢狀互動元素） */}
+                <div className="absolute right-3.5 top-3.5 z-20 flex items-center gap-1.5">
+                  {isPruned && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        togglePruneTopic(route);
+                        soundEngine.playClickBeep();
+                      }}
+                      className="inline-flex items-center gap-1 rounded-xl bg-amber-500 hover:bg-amber-600 px-2.5 py-1.5 text-[10px] font-mono font-bold text-white shadow-xs backdrop-blur-md transition cursor-pointer"
+                      title="點擊立即補回學習路徑"
+                    >
+                      <RotateCcw className="size-3" /> 補回
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      toggleBookmark(route);
+                      soundEngine.playClickBeep();
+                    }}
+                    className={`p-2 rounded-xl backdrop-blur-md transition-all cursor-pointer ${
+                      isBookmarked
+                        ? 'bg-amber-500 text-white shadow-xs'
+                        : 'bg-white/80 dark:bg-slate-800/80 text-slate-400 hover:text-amber-500 hover:bg-white'
+                    }`}
+                    title={isBookmarked ? '取消收藏' : '加入重點書籤'}
+                    aria-label="收藏章節"
+                  >
+                    <Bookmark className={`size-4 ${isBookmarked ? 'fill-current' : ''}`} />
+                  </button>
+                </div>
 
                 <Link
                   href={topic.status === 'done' ? route : '#'}
@@ -320,6 +409,16 @@ export default function SubjectTopicExplorer({ subject }: SubjectTopicExplorerPr
                           <span className="inline-flex items-center gap-1 rounded-md bg-red-50 dark:bg-red-950/60 border border-red-200/70 dark:border-red-800/60 px-2 py-0.5 text-[10px] font-mono font-bold text-red-700 dark:text-red-300">
                             <PlayCircle className="size-3" />
                             YouTube {topicUploadedVideo.durationLabel}
+                          </span>
+                        )}
+                        {isEmphasized && (
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-800 dark:text-emerald-200">
+                            <Star className="size-2.5 fill-current" /> 核心強調
+                          </span>
+                        )}
+                        {isPruned && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 dark:bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-mono font-bold text-amber-800 dark:text-amber-200">
+                            <Scissors className="size-2.5" /> 已裁剪降噪
                           </span>
                         )}
                         {topic.examHitRate && topic.examHitRate >= 5 && (

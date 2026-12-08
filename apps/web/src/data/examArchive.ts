@@ -6,6 +6,12 @@ export const examYears = [
   { year: 111, date: '2022', url: 'https://web1.tcte.edu.tw/EXAM/111_4y/' },
 ] as const;
 
+/** 90–108 年的官方年度入口。109–115 年另有逐考科來源。 */
+export const earlierExamYears = Array.from({ length: 19 }, (_, index) => {
+  const year = 108 - index;
+  return { year, url: `https://web1.tcte.edu.tw/EXAM/${String(year).padStart(3, '0')}_4y/` };
+});
+
 export const examCoverage = [
   { id: 'mechanics', paper: '專業科目（一）', title: '基礎工程力學', subject: 'mechanics', topics: [['units-vectors', '單位、向量與力的表示'], ['force-equilibrium', '力系與平衡'], ['centroid', '形心、重心與慣性矩'], ['friction', '摩擦'], ['truss', '桁架'], ['beam', '梁與內力'], ['stress-strain', '應力、應變與材料力學']] },
   { id: 'materials', paper: '專業科目（一）', title: '材料與試驗', subject: 'materials', topics: [['basic-properties', '材料基本性質'], ['cement-composition', '水泥組成'], ['cement-types', '水泥種類與用途'], ['cement-vicat', '水泥稠度與凝結試驗'], ['cement-strength', '水泥強度試驗'], ['concrete', '混凝土'], ['stone-ceramics-glass', '石材、陶瓷與玻璃'], ['wood', '木材'], ['polymers-asphalt', '瀝青與高分子材料'], ['metals', '金屬材料'], ['green-materials', '綠建材與材料選用']] },

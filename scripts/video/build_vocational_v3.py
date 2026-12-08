@@ -29,13 +29,17 @@ Usage:
 """
 
 import asyncio
+from bisect import bisect_right
+from contextlib import nullcontext
 import json
+import math
 import os
 import pathlib
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import wave
 
@@ -49,6 +53,7 @@ from build_lesson_video import (
     write_ass_subtitles,
     write_srt_subtitles,
 )
+from vocational_playback import CPU, FPS, NVENC, VIDEO_OPTIONS, verify_playback
 from build_all_math_c import clean_step_pair, clean_visual_math, complete_sentences
 from build_vocational_v2 import (
     PersistentCDPRenderer,
@@ -71,6 +76,9 @@ from tcte_extra_chapters import EXTRA_TCTE_EPISODES
 
 WORK_ROOT_V3 = ROOT / "tmp" / "video_build_v3"
 DATA_V3_PATH = ROOT / "tmp" / "video_build" / "all_curriculum_data_v3.json"
+WORK_ROOT_V4 = ROOT / "tmp" / "video_build_v4"
+DATA_V4_PATH = DATA_V3_PATH.with_name("all_curriculum_data_v4.json")
+VOCATIONAL_V4_OUT = VOCATIONAL_OUT_DIR / "v4"
 
 CONCEPT_OPENERS = [
     "首先深入第一個核心知識點：{h}。",
@@ -773,52 +781,68 @@ async def build_episode_v3(
     stats: dict,
     renderer: PersistentCDPRenderer,
     force: bool = False,
+    neural_limiter: asyncio.Semaphore | None = None,
 ) -> dict:
     t0 = time.time()
-    work_dir = WORK_ROOT_V3 / meta["id"]
+    neural = neural_limiter is not None
+    work_dir = (WORK_ROOT_V4 if neural else WORK_ROOT_V3) / meta["id"]
     slides_dir = work_dir / "slides"
     audio_dir = work_dir / "audio"
-    for d in (slides_dir, audio_dir, VOCATIONAL_OUT_DIR):
+    out_dir = VOCATIONAL_V4_OUT if neural else VOCATIONAL_OUT_DIR
+    for d in (slides_dir, audio_dir, out_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    out_mp4 = VOCATIONAL_OUT_DIR / meta["output_name"]
+    out_mp4 = out_dir / meta["output_name"]
     out_srt = out_mp4.with_suffix(".srt")
     out_ass = out_mp4.with_suffix(".ass")
-    marker = work_dir / "v3_done.json"
+    marker = work_dir / "done.json"
 
     if not force and marker.exists() and out_mp4.exists() and out_mp4.stat().st_size > 200_000 and out_srt.exists() and out_ass.exists():
         info = json.loads(marker.read_text(encoding="utf-8"))
-        print(f"  [SKIP-V3] {out_mp4.name} ({info['duration_sec']/60:.1f}m, {info['scenes_count']} scenes)")
-        return info
-
-    # Remove any differently named legacy files for this episode ID
-    for old_f in VOCATIONAL_OUT_DIR.glob(f"{meta['id']}-*"):
-        if old_f.name not in (out_mp4.name, out_srt.name, out_ass.name):
-            try:
-                old_f.unlink()
-            except Exception:
-                pass
+        if not neural or (info.get("slug", meta["slug"]) == meta["slug"]
+                          and info.get("playback_fps") == FPS and media_durations_agree(out_mp4)):
+            info["slug"] = meta["slug"]
+            if neural:
+                marker.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"  [SKIP] {out_mp4.name} ({info['duration_sec']/60:.1f}m, {info['scenes_count']} scenes)")
+            return info
 
     html_pairs = []
     for s in scenes:
         hp = slides_dir / f"scene_{s['id']}.html"
         pp = slides_dir / f"scene_{s['id']}.png"
         new_html = render_scene_html(meta, s)
+        if neural:
+            from vocational_visual_layout import style_diagrams
+            new_html = style_diagrams(new_html)
         if not hp.exists() or hp.read_text(encoding="utf-8") != new_html:
             hp.write_text(new_html, encoding="utf-8")
         html_pairs.append((hp, pp))
 
-    await renderer.render_pairs(html_pairs)
-
-    tts_results = [
-        synthesize_scene_wav(s, audio_dir / f"scene_{s['id']}.wav", force=force)
-        for s in scenes
-    ]
+    if neural:
+        from neural_narration import synthesize_scene
+        async with asyncio.TaskGroup() as tasks:
+            speech = [
+                tasks.create_task(synthesize_scene(
+                    scene, audio_dir / f"scene_{scene['id']}.wav",
+                    meta["subject_slug"] == "english", neural_limiter,
+                    segments=scene.get("spoken_segments"),
+                ))
+                for scene in scenes
+            ]
+            tasks.create_task(renderer.render_pairs(html_pairs))
+        tts_results = [task.result() for task in speech]
+    else:
+        await renderer.render_pairs(html_pairs)
+        tts_results = [
+            synthesize_scene_wav(s, audio_dir / f"scene_{s['id']}.wav", force=force)
+            for s in scenes
+        ]
 
     chime_pcm = get_chime_pcm(22050)
     chime_dur = len(chime_pcm) / (2.0 * 22050)
-    pad_pcm = b"\x00\x00" * int(22050 * 0.26)
-    pad_dur = 0.26
+    pad_dur = 0.42 if neural else 0.26
+    pad_pcm = b"\x00\x00" * int(22050 * pad_dur)
 
     all_subs = []
     scene_timings = []
@@ -851,47 +875,67 @@ async def build_episode_v3(
     srt_path = work_dir / "subtitles.srt"
     write_ass_subtitles(all_subs, ass_path)
     write_srt_subtitles(all_subs, srt_path)
-    shutil.copy2(srt_path, out_srt)
-    shutil.copy2(ass_path, out_ass)
 
     video_list_txt = work_dir / "video_concat.txt"
-    vlines = []
-    for png_p, dur in scene_timings:
-        vlines.append(f"file '{png_p.resolve().as_posix()}'\n")
-        vlines.append(f"duration {dur:.4f}\n")
-    vlines.append(f"file '{scene_timings[-1][0].resolve().as_posix()}'\n")
-    video_list_txt.write_text("".join(vlines), encoding="utf-8")
-
+    stills = caption_frame_timings(scene_timings, all_subs) if neural else scene_timings
     ass_escaped = ass_path.resolve().as_posix().replace(":", r"\:")
     tmp_mp4 = work_dir / "render_tmp.mp4"
+    # The two neural voices have consistent levels. Use fixed gain and peak limiting
+    # to retain the narrator's phrasing without dynamic gain changes between sentences.
+    audio_filter = (
+        "highpass=f=75,volume=3dB,alimiter=limit=0.84:level=0:latency=1"
+        if neural else "aresample=48000,highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=10"
+    )
 
     common_inputs = [
         "ffmpeg", "-y", "-v", "error",
+        *(["-filter_threads", "1", "-threads", "1"] if neural else []),
         "-f", "concat", "-safe", "0", "-i", str(video_list_txt),
         "-i", str(master_wav),
         "-i", str(srt_path),
-        "-vf", f"fps=6,ass='{ass_escaped}'",
-        "-af", "aresample=48000,highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=10",
+        "-af", audio_filter,
         "-map", "0:v:0", "-map", "1:a:0", "-map", "2:0",
     ]
     common_tail = [
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         "-c:s", "mov_text", "-metadata:s:s:0", "language=zho", "-metadata:s:s:0", "title=繁體中文",
-        "-shortest", "-movflags", "+faststart",
+        *(["-t", f"{cursor:.3f}"] if neural else ["-shortest"]),
+        "-movflags", "+faststart",
         str(tmp_mp4),
     ]
-    nvenc_cmd = common_inputs + ["-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "23", "-b:v", "0", "-pix_fmt", "yuv420p"] + common_tail
-    cpu_cmd = common_inputs + ["-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "22", "-threads", "3", "-pix_fmt", "yuv420p"] + common_tail
-    res = subprocess.run(nvenc_cmd, capture_output=True)
-    if res.returncode != 0 or not tmp_mp4.exists() or tmp_mp4.stat().st_size < 100_000:
-        subprocess.run(cpu_cmd, check=True)
+    if neural:
+        base_filters = f"scale=out_range=tv,format=yuv420p,ass='{ass_escaped}',tpad=stop_mode=clone:stop_duration=1"
+        nvenc_cmd = common_inputs + ["-vf", f"{base_filters},hwupload_cuda,fps={FPS}"] + NVENC + VIDEO_OPTIONS + common_tail
+        cpu_cmd = common_inputs + ["-vf", f"{base_filters},fps={FPS}"] + CPU + VIDEO_OPTIONS + common_tail
+    else:
+        common_inputs += ["-vf", f"fps=6,ass='{ass_escaped}'"]
+        nvenc_cmd = common_inputs + ["-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "23", "-b:v", "0", "-pix_fmt", "yuv420p"] + common_tail
+        cpu_cmd = common_inputs + ["-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "22", "-threads", "3", "-pix_fmt", "yuv420p"] + common_tail
+    scratch_dir = tempfile.TemporaryDirectory(prefix="arch-video-", ignore_cleanup_errors=True) if neural else nullcontext()
+    with scratch_dir as scratch:
+        if scratch:
+            images = await asyncio.to_thread(prepare_jpeg_stills, scene_timings, pathlib.Path(scratch))
+            stills = [(images[image], duration) for image, duration in stills]
+        clips = [f"file '{image.resolve().as_posix()}'\nduration {duration:.4f}\n" for image, duration in stills]
+        clips.append(f"file '{stills[-1][0].resolve().as_posix()}'\n")
+        video_list_txt.write_text("".join(clips), encoding="utf-8")
+        res = await asyncio.to_thread(subprocess.run, nvenc_cmd, capture_output=True)
+        if res.returncode != 0 or not tmp_mp4.exists() or tmp_mp4.stat().st_size < 100_000 or (neural and not media_durations_agree(tmp_mp4)):
+            await asyncio.to_thread(subprocess.run, cpu_cmd, check=True)
+    if neural and not media_durations_agree(tmp_mp4):
+        raise RuntimeError("Audio and video duration mismatch after encoding")
+    if neural:
+        await asyncio.to_thread(verify_playback, tmp_mp4, full=True)
     shutil.move(str(tmp_mp4), str(out_mp4))
+    shutil.copy2(srt_path, out_srt)
+    shutil.copy2(ass_path, out_ass)
 
     final_dur = round(cursor, 1)
     size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
     info = {
         "id": meta["id"],
         "subject_slug": meta["subject_slug"],
+        "slug": meta["slug"],
         "code": meta["code"],
         "title": meta["title"],
         "mp4": out_mp4.name,
@@ -900,17 +944,66 @@ async def build_episode_v3(
         "duration_sec": final_dur,
         "size_mb": size_mb,
         "subtitle_cues": len(all_subs),
-        "version": "v3.0",
+        "version": "v4.0" if neural else "v3.0",
+        **({"playback_fps": FPS} if neural else {}),
         **stats,
     }
     marker.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"  [V3-DONE] {out_mp4.name} | {int(final_dur//60)}m{final_dur%60:04.1f}s | "
+        f"  [{info['version']}-DONE] {out_mp4.name} | {int(final_dur//60)}m{final_dur%60:04.1f}s | "
         f"{stats['scenes_count']} scenes | {stats['concepts_covered']}/{stats['concepts_total']} concepts | "
         f"var={stats['variations_count']} TCTE_Q={stats['tcte_real_qs']} | {len(all_subs)} subs | {size_mb:.2f} MB | {time.time()-t0:.1f}s",
         flush=True,
     )
     return info
+
+
+def media_durations_agree(path):
+    output = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "json", str(path)],
+        capture_output=True,
+    )
+    if output.returncode:
+        return False
+    durations = {
+        stream["codec_type"]: float(stream["duration"])
+        for stream in json.loads(output.stdout)["streams"]
+        if stream.get("duration") not in (None, "N/A")
+    }
+    return "video" in durations and "audio" in durations and abs(durations["video"] - durations["audio"]) < 0.5
+
+
+def prepare_jpeg_stills(scenes, scratch):
+    """Cache decode-friendly, high quality stills once per slide for local muxing."""
+    from PIL import Image
+
+    files = {}
+    for path, _ in scenes:
+        output = scratch / f"{path.stem}.jpg"
+        with Image.open(path) as image:
+            image.convert("RGB").save(output, quality=95, subsampling=0)
+        files[path] = output
+    return files
+
+
+def caption_frame_timings(scenes, captions):
+    """Static lesson slides only need a frame when the slide or a caption changes."""
+    frame_rate = 25  # Time base of PNG inputs in the FFmpeg concat demuxer.
+    slide_starts = []
+    cursor = 0.0
+    for _, duration in scenes:
+        slide_starts.append(round(cursor * frame_rate))
+        cursor += duration
+    end_frame = math.ceil(cursor * frame_rate)
+    change_frames = set(slide_starts)
+    change_frames.add(end_frame - 1)
+    for start, end, _ in captions:
+        change_frames.update((math.ceil(start * frame_rate), math.ceil(end * frame_rate)))
+    ordered = sorted(frame for frame in change_frames if 0 <= frame < end_frame) + [end_frame]
+    return [
+        (scenes[bisect_right(slide_starts, frame) - 1][0], (following - frame) / frame_rate)
+        for frame, following in zip(ordered, ordered[1:])
+    ]
 
 
 def verify_all_v3():

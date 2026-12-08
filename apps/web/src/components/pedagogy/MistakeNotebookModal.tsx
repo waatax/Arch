@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useStudentStore, type MistakeReason } from '@/lib/store/studentStore';
-import { X, Flame, Download, CheckCircle2, Trash2, ArrowUpRight, Check, RotateCcw } from 'lucide-react';
+import { diagnoseBottleneck } from '@/lib/threeEngine';
+import { X, Flame, Download, CheckCircle2, Trash2, ArrowUpRight, Check, RotateCcw, Crosshair } from 'lucide-react';
 import MathText from '@/components/MathText';
 import Link from 'next/link';
 
@@ -33,6 +34,7 @@ export default function MistakeNotebookModal({ isOpen, onClose }: MistakeNoteboo
 
   const now = new Date();
   const dueCards = mistakeCards.filter((c) => new Date(c.nextReviewAt) <= now);
+  const bottleneck = diagnoseBottleneck(mistakeCards);
 
   const filteredCards = mistakeCards.filter((card) => {
     if (selectedFilter === 'all') return true;
@@ -123,6 +125,26 @@ export default function MistakeNotebookModal({ isOpen, onClose }: MistakeNoteboo
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-8 print:p-4">
+          {bottleneck.topReasonCode && (
+            <div className="print:hidden mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-200 dark:border-teal-900/60 bg-teal-50/70 dark:bg-teal-950/30 p-4 text-xs">
+              <div className="space-y-1 max-w-xl">
+                <p className="font-mono font-bold text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                  <Crosshair className="size-3.5" />
+                  遙測瓶頸定位（速率決定步驟）：{bottleneck.topReasonLabel}
+                </p>
+                <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                  建議工具：<strong>{bottleneck.drillToolLabel}</strong> — {bottleneck.drillAction}
+                </p>
+              </div>
+              <Link
+                href="/workbench?module=drill"
+                onClick={onClose}
+                className="shrink-0 rounded-xl bg-teal-700 hover:bg-teal-800 px-3.5 py-2 font-bold text-white transition"
+              >
+                啟動單點鑽研 →
+              </Link>
+            </div>
+          )}
           <div className="hidden print:block mb-8 border-b-2 border-slate-900 pb-4">
             <h1 className="text-3xl font-bold">錯題 X 光筆記本 (A4 列印版)</h1>
             <p className="text-sm mt-2 text-slate-600">考前衝刺專用 · 收錄最常跌倒的盲點</p>

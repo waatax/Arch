@@ -253,11 +253,11 @@ export default function VideosCatalogClient({ groups, stats }: VideosCatalogClie
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
-            高工建築科 13 科統測教學影片專區
+            高工建築科教學影片
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed text-slate-200 max-w-3xl">
-            完整收錄高工統測 13 科共 <strong className="text-white">{stats.totalEpisodes} 支</strong> 全新深度教學影片（{stats.standardEpisodes} 個課綱章節＋{stats.extraTcteEpisodes} 個統測獨立補齊專章）。每支影片皆對齊站內講義，完整講解「為何要學與生活應用 → 核心知識點 SVG 圖解 → 應用變化與條件變形 → 致命陷阱與歷屆統測真題」。
+            13 科共 <strong className="text-white">{stats.totalEpisodes} 集</strong>，含 {stats.standardEpisodes} 個課程主題與 {stats.extraTcteEpisodes} 集統測補充專章。可依科目找影片，回到教學頁查看圖解與練習。
           </p>
 
           {/* Metrics Row */}

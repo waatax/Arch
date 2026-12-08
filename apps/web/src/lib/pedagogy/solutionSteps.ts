@@ -3,7 +3,13 @@ import type { PracticeItem } from '@/data/types';
 // Strip inline HTML / bold markers before truncating: cutting inside a tag ("<span class='…") leaves an unclosed
 // attribute that swallows the following list items when the HTML is parsed, and breaks hydration.
 function compact(text: string, max = 88) {
-  const value = text.replace(/<[^>]*>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  const value = text
+    .replace(/<[^>]*>/g, '')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    // Drop a leading label such as 【入門示範】 so quoted questions start with the question itself.
+    .replace(/^【[^】]{1,12}】\s*/, '');
   if (value.length <= max) return value;
   let cut = value.slice(0, max);
   // Never leave an unpaired $ that would open KaTeX math mid-sentence.

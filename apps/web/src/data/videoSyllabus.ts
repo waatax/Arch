@@ -59,11 +59,11 @@ export interface PathwayVideoEpisode {
 }
 
 export const VIDEO_PRODUCTION_SPEC = {
-  totalHighSchoolEpisodes: 120,
+  totalHighSchoolEpisodes: 126,
   totalUniversityEpisodes: 24,
-  totalEpisodes: 144,
+  totalEpisodes: 150,
   targetEpisodeDuration: '10:00 (600 秒)',
-  resolution: '1920 × 1080 (Full HD 1080p, 30 fps)',
+  resolution: '1920 × 1080（Full HD）',
   audioSpec: 'zh-TW-HsiaoChenNeural (台灣自然教學語音 +3% 語速, -16 LUFS 廣播級響度)',
   visualStyle: '深色工程藍圖底稿 (Blueprint Dark) + 高對比 SVG 向量動態力流／投影幾何拆解 + 雙行時間軸繁中字幕',
   goldenParts: [
@@ -128,7 +128,8 @@ function stripHtml(raw: string): string {
 export function buildTopicVideoEpisode(
   subject: SubjectData,
   topic: TopicContent,
-  chapterIndex: number
+  chapterIndex: number,
+  examQuestionIds = topic.covered_question_ids?.filter((id) => /^(111|112|113|114|115)-/.test(id)) ?? [],
 ): VideoEpisodeOutline {
   const prefix = SUBJECT_PREFIX_MAP[subject.slug] || subject.slug.toUpperCase().slice(0, 4);
   const epNum = String(chapterIndex + 1).padStart(2, '0');
@@ -156,7 +157,7 @@ export function buildTopicVideoEpisode(
     ? stripHtml(firstExample.question).slice(0, 72) + (stripHtml(firstExample.question).length > 72 ? '…' : '')
     : `${cleanTitle}標準統測實戰例題`;
 
-  const qIds = topic.covered_question_ids || [];
+  const qIds = examQuestionIds;
   const prerequisites = topic.step0Prerequisites?.slice(0, 2) || ['基礎工程圖學與單位換算'];
   const realLife = getTopicRealLifeGuide(subject.slug, topic.slug);
   const deep = getTopicDeepKnowledge(subject.slug, topic.slug);
@@ -170,7 +171,7 @@ export function buildTopicVideoEpisode(
       timeRange: '0:00 – 1:40',
       durationSec: 100,
       stageTitle: '為何要學 × 真實生活與工程哪裡用到 × 課綱地圖',
-      visualCue: `【片頭生活破題＋雙欄應用圖卡】顯示集數 ${episodeCode}、課綱代碼 ${topic.curriculumCode || '108-CORE'}，呈現為何要學、工程實務場域與動手觀察任務（對應 ${qIds.length} 題統測真題）。`,
+      visualCue: `用生活實例說明這章會在哪裡用到，再帶入課綱條目與觀察任務。${qIds.length ? `課程頁可查閱 ${qIds.length} 道 111–115 年相關真題。` : ''}`,
       narrationFocus: `為何要學：${realLife.realLifeImportance} 哪裡用到：${realLife.whereUsed || deep.landmarkCase.name}。生活類比：${realLife.everydayAnalogy}`,
       keyElements: [
         `為何要學：${realLife.realLifeImportance}`,

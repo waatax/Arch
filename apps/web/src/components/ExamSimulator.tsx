@@ -14,6 +14,7 @@ import ScratchpadCanvas from './pedagogy/ScratchpadCanvas';
 import MistakeNotebookModal from './pedagogy/MistakeNotebookModal';
 import { useStudentStore, type MistakeReason } from '../lib/store/studentStore';
 import { buildExamWalkthrough } from '../lib/pedagogy/masteryLesson';
+import { EDUCATION_STAGES, useThreeEngineStore } from '../lib/threeEngine';
 
 export interface SimulationQuestion {
   id: string;
@@ -147,9 +148,20 @@ export default function ExamSimulator({ catalog }: { catalog: PracticeCatalog })
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sessionSnapshot, setSessionSnapshot] = useState<SessionSnapshot | null>(null);
   
-  // Timer state
+  // Timer & Overkill Pressure Mode state (Module 3: Flight Simulator vs Hard Fun Overkill)
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
+  const [overkillMode, setOverkillMode] = useState(false);
+  useEffect(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mode') === 'overkill') {
+      const id = window.setTimeout(() => setOverkillMode(true), 0);
+      return () => window.clearTimeout(id);
+    }
+  }, []);
+  const { educationStage } = useThreeEngineStore();
+  const stageProfile = EDUCATION_STAGES[educationStage];
+  const effectiveOverkill = overkillMode && stageProfile.allowOverkillMode;
+  const overkillBudgetSeconds = Math.max(60, Math.round(session.length * 72)); // 80% of 90s/question standard budget
   
   // Scratchpad & Mistake Notebook state
   const [isCanvasOpen, setIsCanvasOpen] = useState(false);
@@ -388,9 +400,22 @@ export default function ExamSimulator({ catalog }: { catalog: PracticeCatalog })
         </label>
       </div>
 
-      <div className="mt-5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 px-4 py-3 text-xs leading-6 text-amber-800 dark:text-amber-300 flex items-center gap-2">
-        <Clock className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
-        <span>點擊下方按鈕後將自動啟動作答計時器。完成全部題目並提交前不顯示正解，模擬全真考試環境。</span>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 px-4 py-3 text-xs leading-6 text-amber-800 dark:text-amber-300">
+        <div className="flex items-center gap-2">
+          <Clock className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <span>點擊下方按鈕後將自動啟動作答計時器。完成全部題目並提交前不顯示正解，模擬全真考試環境。</span>
+        </div>
+        {stageProfile.allowOverkillMode && (
+          <label className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-amber-300 dark:border-amber-800 bg-white/80 dark:bg-slate-900 px-3 py-1.5 font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={overkillMode}
+              onChange={(e) => setOverkillMode(e.target.checked)}
+              className="accent-amber-600"
+            />
+            <span>過度挑戰模式（80% 限時壓力）</span>
+          </label>
+        )}
       </div>
 
       {loadError ? <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">{loadError}</p> : null}
@@ -423,9 +448,16 @@ export default function ExamSimulator({ catalog }: { catalog: PracticeCatalog })
 
           {/* Timer Display */}
           <div className="flex items-center gap-2 border-l border-slate-200 dark:border-slate-700 pl-4">
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-1 font-mono text-xs font-bold text-slate-700 dark:text-slate-300">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs font-bold ${
+                effectiveOverkill && elapsedSeconds > overkillBudgetSeconds
+                  ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+              }`}
+            >
               <Clock className="size-3.5 text-blue-600 dark:text-blue-400" />
               {formatDuration(elapsedSeconds)}
+              {effectiveOverkill ? ` / ${formatDuration(overkillBudgetSeconds)} (過度挑戰)` : ''}
             </span>
             {!submitted && (
               <button
@@ -557,7 +589,7 @@ export default function ExamSimulator({ catalog }: { catalog: PracticeCatalog })
             </div>
           </div>
 
-          {/* Drill Missed Questions CTA */}
+          {/* Drill Missed Questions & Rocket Telemetry CTA */}
           {session.length - score > 0 && (
             <div className="pt-3 border-t border-blue-200/60 dark:border-blue-900/40 flex flex-wrap items-center gap-3">
               <button
@@ -568,6 +600,12 @@ export default function ExamSimulator({ catalog }: { catalog: PracticeCatalog })
                 <RotateCcw className="size-4" />
                 重新挑戰這 {session.length - score} 題錯題（弱點特訓）
               </button>
+              <a
+                href={`${basePath}/workbench/?module=drill`}
+                className="inline-flex items-center gap-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 text-xs font-bold shadow-xs transition-all"
+              >
+                送入瓶頸鑽研實驗室（速率決定步驟診斷）→
+              </a>
               <button
                 type="button"
                 onClick={() => setIsMistakeNotebookOpen(true)}

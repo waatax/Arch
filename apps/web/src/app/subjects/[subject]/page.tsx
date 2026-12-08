@@ -104,6 +104,12 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
                 : `🎬 本科 YouTube 教學影片 (${subjectVideos.length} 集)`}
             </Link>
             <Link
+              href={`/workbench?module=prune&subject=${subject.slug}`}
+              className="inline-flex items-center justify-center rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-5 py-3 transition-colors shadow-sm"
+            >
+              ✂️ 第一性原理與課綱減法
+            </Link>
+            <Link
               href="/practice"
               className="inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold px-5 py-3 transition-colors border border-slate-200 dark:border-slate-700"
             >

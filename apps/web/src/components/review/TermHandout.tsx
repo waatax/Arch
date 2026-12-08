@@ -6,6 +6,13 @@ import MathText from '@/components/MathText';
 import type { LearnCourse, Exercise } from '@/data/learnPath/types';
 import { getTopicTeachingCases } from '@/lib/pedagogy/canonicalExams';
 
+const groupCurriculum = 'https://stv.naer.edu.tw/data/course_outline/148098145.pdf';
+const examOutlines = 'https://www.tcte.edu.tw/doc/116Range_4y/';
+const writtenPractice: Record<string, { href: string; label: string }> = {
+  '統測共同科目：國文': { href: '/subjects/chinese/writing-expression#written-exam-practice', label: '歷屆國文寫作練習' },
+  '統測共同科目：英文': { href: '/subjects/english/translation-writing#written-exam-practice', label: '歷屆英文非選擇題' },
+};
+
 function solution(item: Exercise) {
   switch (item.type) {
     case 'mcq': return item.choices[item.answer];
@@ -36,10 +43,16 @@ function HandoutExercise({item, index}: {item: Exercise; index: number}) {
 }
 
 export default function TermHandout({course, label}: {course: LearnCourse; label: string}) {
+  const written = course.exam ? writtenPractice[course.exam] : undefined;
   return <section id="handout" className="term-handout" aria-labelledby="handout-title">
     <header className="handout-header"><p className="handout-kicker">{label} · {course.units.length} 個複習單元</p>
     <h2 id="handout-title">{course.title}・段考複習講義</h2>
-    <p>{course.placement}。下列依單元順序安排複習，實際考試範圍請對照老師公告。</p></header>
+    <p>{course.placement}。下列依單元順序安排複習，實際段考範圍請對照老師公告。</p>
+    <nav aria-label="課綱與備考資料" className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <a className="font-semibold underline" href={groupCurriculum} target="_blank" rel="noreferrer">108 土木與建築群課綱</a>
+      {course.exam && <a className="font-semibold underline" href={examOutlines} target="_blank" rel="noreferrer">116 統測大綱 · {course.exam}</a>}
+      {written && <Link className="font-semibold underline" href={written.href}>{written.label}</Link>}
+    </nav></header>
     <ol className="handout-plan" aria-label="考前複習安排">
       <li><strong>考前七天 · 找出卡點</strong>先讀觀念，遮住答案完成各單元第一題，圈出需要補讀的知識。</li>
       <li><strong>考前三天 · 說出理由</strong>做第二題，逐項解釋選擇理由；計算題保留公式、單位與代入過程。</li>

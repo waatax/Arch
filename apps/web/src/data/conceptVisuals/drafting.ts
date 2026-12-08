@@ -228,7 +228,7 @@ export const draftingVisuals: TopicVisualMap = {
       concept: 'A 系列圖紙與折疊',
       kind: 'chart',
       title: 'ISO 216 / CNS A0–A4 圖紙尺寸與面積對折減半關係圖',
-      caption: 'A 系列圖紙長寬比恆為 √2 : 1 (約 1.414 : 1)，A0 面積恰為 1.0 m²，每進一號面積精確減半。',
+      caption: 'A 系列依長寬比 √2 : 1、A0 面積 1 m² 設計。規格尺寸取整至毫米，因此實際長寬比與面積會略有差異。',
       svg: barChart({
         w: 520,
         h: 255,

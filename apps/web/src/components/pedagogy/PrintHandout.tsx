@@ -93,7 +93,7 @@ export function PrintHandoutCover({
   conceptCount,
   tableCount,
   questionCount,
-  examHitRate,
+  examQuestionCount,
 }: {
   subjectTitle: string;
   subjectCategory: string;
@@ -104,19 +104,19 @@ export function PrintHandoutCover({
   conceptCount: number;
   tableCount: number;
   questionCount: number;
-  examHitRate?: number;
+  examQuestionCount?: number;
 }) {
   return (
     <div className="print-cover print-only" aria-hidden="true">
       <div className="print-cover-kicker">
-        Arch 統測複習講義 ｜ {subjectCategory} ｜ {subjectTitle} ｜ 第 {chapterNo} / {totalChapters} 章
+        Arch 複習講義 ｜ {subjectCategory} ｜ {subjectTitle} ｜ 第 {chapterNo} / {totalChapters} 章
       </div>
       <div className="print-cover-title">{topicTitle}</div>
       {topicDesc ? <div className="print-cover-meta">{topicDesc}</div> : null}
       <div className="print-cover-meta">
         本講義收錄 <strong>{conceptCount}</strong> 個核心觀念、<strong>{tableCount}</strong> 張重點整理表、
         <strong>{questionCount}</strong> 題例題與練習
-        {examHitRate ? ` ｜ 統測考點命中率 ${'★'.repeat(examHitRate)}${'☆'.repeat(Math.max(0, 5 - examHitRate))}` : ''}
+        {examQuestionCount ? ` ｜ 其中包含 111–115 年真題 ${examQuestionCount} 題` : ''}
       </div>
       <div className="print-cover-fields">
         <span>班級：</span>

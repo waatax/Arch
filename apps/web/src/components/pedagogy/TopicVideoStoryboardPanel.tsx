@@ -11,17 +11,19 @@ interface TopicVideoStoryboardPanelProps {
   subject: SubjectData;
   topic: TopicContent;
   chapterIndex: number;
+  examQuestionIds: string[];
 }
 
 export default function TopicVideoStoryboardPanel({
   subject,
   topic,
   chapterIndex,
+  examQuestionIds,
 }: TopicVideoStoryboardPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeEmbedCode, setActiveEmbedCode] = useState<string | null>(null);
 
-  const episode = buildTopicVideoEpisode(subject, topic, chapterIndex);
+  const episode = buildTopicVideoEpisode(subject, topic, chapterIndex, examQuestionIds);
   const topicVideos = getVideosForTopic(subject.slug, topic.slug);
   const primaryVideo = topicVideos[0];
   const extraVideos = topicVideos.slice(1);
@@ -47,7 +49,7 @@ export default function TopicVideoStoryboardPanel({
               </span>
             )}
             <span className="font-serif text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-              本章 YouTube 教學影片（為何要學 × 觀念圖解 × 應用變化 × 統測真題）
+              本章教學影片
             </span>
           </div>
 
@@ -233,7 +235,8 @@ export default function TopicVideoStoryboardPanel({
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="space-y-1">
               <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                單元代碼：{episode.curriculumCode} ｜ 適用年級：高{episode.gradeLevel === 10 ? '一' : episode.gradeLevel === 11 ? '二' : '三'} ｜ 歷屆統測題數：{episode.tcteQuestionCount} 題
+                單元代碼：{episode.curriculumCode} ｜ 適用年級：高{episode.gradeLevel === 10 ? '一' : episode.gradeLevel === 11 ? '二' : '三'}
+                {episode.tcteQuestionCount > 0 && ` ｜ 教學頁連結 ${episode.tcteQuestionCount} 道相關真題`}
               </div>
               <p className="font-bold text-slate-900 dark:text-white">
                 破題核心：{episode.hookQuestion}

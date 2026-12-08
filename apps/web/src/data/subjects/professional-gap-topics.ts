@@ -466,7 +466,7 @@ export const draftingGapTopics: TopicContent[] = [
     eliteMentalModels: [
       {
         technique: 'A 系列圖紙長寬模矩換算法',
-        explanation: '記住 A4 為 297×210 mm、A3 為 420×297 mm、A2 為 594×420 mm、A1 為 841×594 mm、A0 為 1189×841 mm (面積剛好 1 m²)。短邊變長邊、長邊折半變短邊，迅速推算所有圖紙尺度。'
+        explanation: 'A4 為 297×210 mm，A3 為 420×297 mm，A2 為 594×420 mm，A1 為 841×594 mm，A0 為 1189×841 mm，名目面積約 1 m²。短邊變長邊，長邊折半後依毫米規格取整。'
       }
     ],
     illustrations: ['context.webp', 'concept-diagram.webp', 'drafting-standards.webp', 'step-by-step.webp'],
@@ -478,7 +478,7 @@ export const draftingGapTopics: TopicContent[] = [
         table: {
           headers: ['A 系列圖紙規格', '外框尺寸 (mm × mm)', '幾何模矩特性', 'CNS 折疊與管理標準'],
           rows: [
-            ['A0', '1189 × 841', '面積剛好 1.0 m²，長寬比 √2 : 1', '折疊至 A4 大小，標題欄永遠露出在正面右下'],
+            ['A0', '1189 × 841', '名目面積 1.0 m²，長短邊比約 √2 : 1', '依折圖要求保留可翻閱的標題欄'],
             ['A1', '841 × 594', 'A0 對折，面積 0.5 m²', '長邊折半變短邊，短邊直接變長邊'],
             ['A2', '594 × 420', 'A1 對折，面積 0.25 m²', '標題欄固定繪於圖面右下角，便於檢索'],
             ['A3', '420 × 297', 'A2 對折，面積 0.125 m²', '施工圖常用規格，現場翻閱裝訂便捷'],

@@ -1,13 +1,14 @@
 /**
- * V6.0 Adaptive Learning Algorithm (Lightweight IRT)
- * This module calculates the optimal difficulty and scaffolding needs for a student based on recent performance.
+ * Three-Engine Adaptive Flow Algorithm (Lightweight IRT × Csikszentmihalyi Flow Channel)
+ * Calculates optimal difficulty, scaffolding needs, and flow zone based on live performance.
  */
 
 export type DifficultyLevel = 'easy' | 'medium' | 'hard';
+export type FlowZone = 'boredom' | 'flow' | 'anxiety';
 
 export interface StudentState {
   streak: number;
-  recentAccuracy: number[]; // 1 for correct, 0 for incorrect (last 5 questions)
+  recentAccuracy: number[]; // 1 for correct, 0 for incorrect (last 5-10 questions)
   averageTimePerQuestionMs: number;
 }
 
@@ -28,8 +29,19 @@ export function calculateNextDifficulty(state: StudentState): DifficultyLevel {
 }
 
 /**
- * Determines if the student needs scaffolding (step-by-step hints) for the next question.
- * Triggered if the student gets 2 consecutive incorrect answers.
+ * Maps current accuracy & pace onto Csikszentmihalyi's Flow Channel.
+ */
+export function evaluateFlowZone(state: StudentState): FlowZone {
+  if (state.recentAccuracy.length < 2) return 'flow';
+  const rate = state.recentAccuracy.reduce((a, b) => a + b, 0) / state.recentAccuracy.length;
+  if (rate >= 0.88 && state.averageTimePerQuestionMs < 45000) return 'boredom';
+  if (rate <= 0.45) return 'anxiety';
+  return 'flow';
+}
+
+/**
+ * Determines if the student needs scaffolding (step-by-step hints / prerequisite chaining)
+ * for the next question. Triggered if the student gets 2 consecutive incorrect answers.
  */
 export function needsScaffolding(state: StudentState): boolean {
   if (state.recentAccuracy.length < 2) return false;

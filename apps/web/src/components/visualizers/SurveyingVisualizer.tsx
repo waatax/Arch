@@ -281,11 +281,11 @@ export default function SurveyingVisualizer({ topicSlug }: SurveyingVisualizerPr
                 strokeWidth="2"
               />
               <text x="30" y="180" fontSize="9" className="fill-slate-500 font-mono">基準點 BM (高程 {bmElevation.toFixed(2)}m)</text>
-              <text x="310" y="145" fontSize="9" className="fill-slate-500 font-mono">未知點 P (高程 {targetElev.toFixed(3)}m)</text>
+              <text x="394" y="145" fontSize="9" textAnchor="end" className="fill-slate-500 font-mono">未知點 P (高程 {targetElev.toFixed(3)}m)</text>
 
               <rect x="50" y="50" width="8" height="110" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
               <line x1="50" y1="80" x2="58" y2="80" stroke="#DC2626" strokeWidth="1.5" />
-              <text x="25" y="83" fontSize="9" className="fill-red-600 font-bold font-mono">BS={backsight.toFixed(3)}m</text>
+              <text x="62" y="96" fontSize="9" className="fill-red-600 font-bold font-mono">BS={backsight.toFixed(3)}m</text>
 
               <g transform="translate(195, 80)">
                 <path d="M 0 0 L -15 35 L 15 35 Z" fill="none" stroke="#0D9488" strokeWidth="1.5" />
@@ -300,7 +300,7 @@ export default function SurveyingVisualizer({ topicSlug }: SurveyingVisualizerPr
 
               <rect x="345" y="20" width="8" height="110" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
               <line x1="345" y1="80" x2="353" y2="80" stroke="#2563EB" strokeWidth="1.5" />
-              <text x="357" y="83" fontSize="9" className="fill-blue-600 font-bold font-mono">FS={foresight.toFixed(3)}m</text>
+              <text x="341" y="96" fontSize="9" textAnchor="end" className="fill-blue-600 font-bold font-mono">FS={foresight.toFixed(3)}m</text>
             </svg>
           </div>
 

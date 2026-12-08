@@ -52,6 +52,7 @@ jobs:
           pnpm validate:v7-goals
           pnpm validate:70x7
           pnpm validate:v10
+          pnpm validate:three-engine
           pnpm lint
           pnpm build
           pnpm validate:built-links
@@ -61,6 +62,7 @@ jobs:
           node scripts/validate-exam-teaching.mjs --built
           node scripts/validate-term-handouts.mjs
           pnpm validate:reading-output
+          node scripts/validate-three-engine.mjs --built
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

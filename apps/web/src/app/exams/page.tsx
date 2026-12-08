@@ -2,13 +2,14 @@ import Link from 'next/link';
 import professionalArchive from '../../../../../data/registry/exam-coverage.json';
 import commonArchive from '../../../../../data/registry/common-exam-questions.json';
 import { canonicalExamQuestions } from '@/lib/pedagogy/canonicalExams';
+import { earlierExamYears } from '@/data/examArchive';
 const canonicalById = new Map(canonicalExamQuestions.map(q=>[q.id,q]));
 const coverage = { ...professionalArchive, questions: professionalArchive.questions.filter(q=>canonicalById.has(q.id)).map(q=>({...q,lessonRoute:canonicalById.get(q.id)!.lessonRoute || q.lessonRoute})) };
 const common = { ...commonArchive, questions: commonArchive.questions.filter(q=>canonicalById.has(q.id)).map(q=>({...q,lessonRoute:canonicalById.get(q.id)!.lessonRoute || q.lessonRoute})) };
 
 export const metadata = {
   title: '111–115 五年真題與歷年官方題本索引｜Arch',
-  description: '111–115 年 925 道真題、章節導航與逐題教學查核，另提供 109、110 年官方題本連結。',
+  description: '111–115 年 925 道選擇題、國文寫作與英文非選擇題，另提供 90–110 年官方題本索引。',
 };
 
 const paperNames: Record<number, string> = {
@@ -32,9 +33,8 @@ const official109Sources = {
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTAwLWMucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTAwLWMtc3RhbmRhcmQucGRm',
     topics: [
-      { name: '閱讀理解與素養題型', route: '/subjects/chinese/classical-reading' },
-      { name: '文意歸納與語文表達', route: '/subjects/chinese/reading-comprehension' },
-      { name: '現代文學與新詩鑑賞', route: '/subjects/chinese/modern-literature' },
+      { name: '第 34–35 題｜古典敘事與文本對照', route: '/subjects/chinese/classical-literature' },
+      { name: '第 36–38 題｜辨析要旨與敘寫手法', route: '/subjects/chinese/reading-comprehension' },
     ],
   },
   english: {
@@ -42,9 +42,9 @@ const official109Sources = {
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTAwLWUucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTAwLWUtc3RhbmRhcmQucGRm',
     topics: [
-      { name: '建築專業字彙與語境', route: '/subjects/english/vocabulary' },
-      { name: '句型結構與閱讀推論', route: '/subjects/english/reading-skills' },
-      { name: '克漏字與篇章銜接', route: '/subjects/english/cloze-advanced' },
+      { name: '第 1–11 題｜情境字彙與近義詞', route: '/subjects/english/vocabulary-phrases' },
+      { name: '第 22–31 題｜克漏字與篇章銜接', route: '/subjects/english/cloze-passage-structure' },
+      { name: '第 32–41 題｜閱讀理解與推論', route: '/subjects/english/reading-comprehension' },
     ],
   },
   'math-c': {
@@ -52,9 +52,9 @@ const official109Sources = {
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTAwLW1jLnBkZg==',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTAwLW1jLXN0YW5kYXJkLnBkZg==',
     topics: [
-      { name: '三角函數與測量應用', route: '/subjects/math-c/trigonometry' },
-      { name: '平面與空間向量運算', route: '/subjects/math-c/vectors' },
-      { name: '直線與圓的解析幾何', route: '/subjects/math-c/lines-and-circles' },
+      { name: '第 9 題｜等差數列與每日增量', route: '/subjects/math-c/sequences-series' },
+      { name: '第 14 題｜擲骰與事件計數', route: '/subjects/math-c/permutations-combinations' },
+      { name: '第 24 題｜平面點位與直線分類', route: '/subjects/math-c/lines-circles' },
     ],
   },
   1: {
@@ -62,11 +62,11 @@ const official109Sources = {
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTA2LTEucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTA2LTEtc3RhbmRhcmQucGRm',
     topics: [
-      { name: '力的平衡與支承反力', route: '/subjects/mechanics/force-equilibrium' },
-      { name: '桁架節點與截面法', route: '/subjects/mechanics/truss' },
-      { name: '正應力與正應變計算', route: '/subjects/mechanics/stress-strain' },
-      { name: '混凝土配合與試驗', route: '/subjects/materials/concrete' },
-      { name: '鋼材力學性質檢驗', route: '/subjects/materials/metals' },
+      { name: '第 2 題｜吊索與懸臂梁平衡', route: '/subjects/mechanics/force-equilibrium' },
+      { name: '第 8–9 題｜零力桿與剖面法', route: '/subjects/mechanics/truss' },
+      { name: '第 13 題｜桿件的應力與變形', route: '/subjects/mechanics/stress-strain' },
+      { name: '第 25–28 題｜混凝土抗彎、材料與篩分析', route: '/subjects/materials/concrete' },
+      { name: '第 37 題｜鋼筋規格與加工', route: '/subjects/materials/metals' },
     ],
   },
   2: {
@@ -74,11 +74,11 @@ const official109Sources = {
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTA2LTIucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/109_4y/downloader.php?obj=MTA5LTR5LTA2LTItc3RhbmRhcmQucGRm',
     topics: [
-      { name: '水準測量與高程閉合', route: '/subjects/surveying/elevation-and-leveling' },
-      { name: '導線測量坐標計算', route: '/subjects/surveying/coordinate-computation' },
-      { name: '第三角正投影展開', route: '/subjects/drafting/orthographic-projection' },
-      { name: '建築平立剖面圖識讀', route: '/subjects/drafting/architectural-plan' },
-      { name: '尺度標註與工程符號', route: '/subjects/drafting/dimensioning-and-symbols' },
+      { name: '第 3–4 題｜水準測量與高程', route: '/subjects/surveying/elevation-and-leveling' },
+      { name: '第 8–11 題｜坐標與方位角', route: '/subjects/surveying/coordinate-computation' },
+      { name: '第 30 題｜用第三角法推左側視圖', route: '/subjects/drafting/orthographic-projection' },
+      { name: '第 36 題｜住宅各層平面圖判讀', route: '/subjects/drafting/architectural-plan' },
+      { name: '第 34 題｜尺度標註', route: '/subjects/drafting/dimensioning-and-symbols' },
     ],
   },
 };
@@ -88,30 +88,57 @@ const official110Sources = {
     name: '國文',
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTAwLWMucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTAwLWMtc3RhbmRhcmQucGRm',
+    topics: [
+      { name: '第 34–35 題｜跨文本比較與引文作用', route: '/subjects/chinese/classical-literature' },
+      { name: '第 36–38 題｜文本證據、推論與語氣', route: '/subjects/chinese/reading-comprehension' },
+    ],
   },
   english: {
     name: '英文',
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTAwLWUucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTAwLWUtc3RhbmRhcmQucGRm',
+    topics: [
+      { name: '第 12–21 題｜對話的回應與語境', route: '/subjects/english/conversation-daily-use' },
+      { name: '第 22–31 題｜篇章中的文法與文意', route: '/subjects/english/cloze-passage-structure' },
+      { name: '第 32–41 題｜跨題組閱讀', route: '/subjects/english/reading-comprehension' },
+    ],
   },
   'math-c': {
     name: '數學(C)',
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTAwLW1jLnBkZg==',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTAwLW1jLXN0YW5kYXJkLnBkZg==',
+    topics: [
+      { name: '第 3 題｜和差角公式', route: '/subjects/math-c/trig-applications' },
+      { name: '第 8 題｜圓的解析式', route: '/subjects/math-c/lines-circles' },
+      { name: '第 12 題｜分組與場地安排', route: '/subjects/math-c/permutations-combinations' },
+      { name: '第 16 題｜平面向量', route: '/subjects/math-c/vectors' },
+    ],
   },
   1: {
     name: '專業科目（一）基礎工程力學、材料與試驗',
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTA2LTEucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTA2LTEtc3RhbmRhcmQucGRm',
+    topics: [
+      { name: '第 5、7 題｜理想桁架假設與求桿力', route: '/subjects/mechanics/truss' },
+      { name: '第 11、15、19 題｜不同載重與梁型的內力', route: '/subjects/mechanics/beam' },
+      { name: '第 21、29 題｜塗料組成與瀝青混凝土', route: '/subjects/materials/polymers-asphalt' },
+      { name: '第 25–26 題｜粒料試驗與混凝土坍度', route: '/subjects/materials/concrete' },
+    ],
   },
   2: {
     name: '專業科目（二）測量實習、製圖實習',
     sourceUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTA2LTIucGRm',
     answerUrl: 'https://web1.tcte.edu.tw/EXAM/110_4y/downloader.php?obj=MTEwLTR5LTA2LTItc3RhbmRhcmQucGRm',
+    topics: [
+      { name: '第 3、10 題｜水準測量誤差與觀測條件', route: '/subjects/surveying/elevation-and-leveling' },
+      { name: '第 14–15 題｜天頂距、正倒鏡與水平角', route: '/subjects/surveying/distance-and-angle' },
+      { name: '第 25、32 題｜比例尺與實地長度', route: '/subjects/drafting/scale' },
+      { name: '第 31 題｜等角圖轉正投影', route: '/subjects/drafting/orthographic-projection' },
+    ],
   },
 };
 
-export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
+function ExamsContent({ embedded = false }: { embedded?: boolean }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
   const learningHref = (route: string) => `${basePath}${route.replace(/\/$/, '')}/`;
   const topicCount = new Set(coverage.questions.map((question) => question.lessonRoute)).size;
@@ -135,14 +162,14 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
               Arch V10.00 · 108 Curriculum
             </p>
             <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
-              五年逐題收錄 · 七年官方索引
+              五年逐題收錄 · 90–115 年官方索引
             </span>
           </div>
           <h1 className="mt-2 font-serif text-3xl font-bold leading-tight text-slate-900 dark:text-white sm:text-5xl">
             五年統測真題<br />與章節知識對照
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 dark:text-slate-400">
-            收錄 111–115 年國文、英文、數學(C)、專一與專二共 925 道真題，另提供 109、110 年官方題本連結。逐題解析與教材是否足以解題的查核範圍，請見下方清單。
+            收錄 111–115 年國文、英文、數學 C、專一與專二共 925 道選擇題，並提供 90–110 年官方題本。國文寫作與英文非選擇題另有作答練習。
           </p>
           <Link href="/exam-evidence" className="mt-3 inline-flex min-h-11 items-center font-bold text-teal-700 underline dark:text-teal-300">查看逐章題型、精講與待補缺口 →</Link>
           {!embedded && (
@@ -164,7 +191,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
         </div>
         <aside className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-5 text-center shadow-xs">
           <div>
-            <strong className="block font-serif text-3xl font-bold text-slate-900 dark:text-white">7</strong>
+            <strong className="block font-serif text-3xl font-bold text-slate-900 dark:text-white">26</strong>
             <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">歷屆學年度</span>
           </div>
           <div>
@@ -173,7 +200,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
           </div>
           <div>
             <strong className="block font-serif text-3xl font-bold text-blue-600 dark:text-blue-400">925</strong>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">五年真題；不含合成紀錄</span>
+            <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">五年選擇題</span>
           </div>
         </aside>
       </header>
@@ -182,7 +209,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-xs">
           <strong className="text-slate-900 dark:text-white text-base font-serif">五年逐題 · 舊年度題本索引</strong>
           <p className="mt-2 text-xs leading-6 text-slate-600 dark:text-slate-400">
-            111–115 年每年含國文 38 題、英文 42 題、數學(C) 25 題，以及專一、專二各 40 題。109、110 年僅提供官方來源，不宣稱已逐題解析。
+            111–115 年每年含國文 38 題、英文 42 題、數學 C 25 題，以及專一、專二各 40 題。109–110 年另有代表題型的複習連結。
           </p>
         </div>
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-xs">
@@ -197,6 +224,22 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
             歷屆試題逐題對應 {topicCount} 個 Arch 課綱學習單元，作答或檢討後點擊即可直達教學專頁強化弱點。
           </p>
         </div>
+      </section>
+
+      <section id="earlier-official-papers" className="scroll-mt-24 space-y-4" aria-labelledby="earlier-official-title">
+        <h2 id="earlier-official-title" className="text-xl font-bold">非選擇題與較早的官方原卷</h2>
+        <nav aria-label="非選擇題練習" className="flex flex-wrap gap-4 text-sm">
+          <Link className="font-semibold underline" href="/subjects/chinese/writing-expression#written-exam-practice">111–115 年國文寫作</Link>
+          <Link className="font-semibold underline" href="/subjects/english/translation-writing#written-exam-practice">111–115 年英文非選擇題</Link>
+        </nav>
+        <details className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+          <summary className="cursor-pointer font-semibold">90–108 年官方題本與答案</summary>
+          <ul className="mt-3 grid grid-cols-3 gap-2 text-sm sm:grid-cols-6">
+            {earlierExamYears.map(({ year, url }) => (
+              <li key={year}><a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center underline">{year} 學年度</a></li>
+            ))}
+          </ul>
+        </details>
       </section>
 
       <section className="space-y-8" aria-labelledby="archive-title">
@@ -257,8 +300,8 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
                   </div>
                   <div className="grid gap-4 lg:grid-cols-3">
                     {(['chinese', 'english', 'math-c'] as const).map((exam) => {
-                      if (is109) {
-                        const info = official109Sources[exam];
+                      if (is109 || is110) {
+                        const info = (is109 ? official109Sources : official110Sources)[exam];
                         return (
                           <section
                             key={exam}
@@ -284,7 +327,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
                               </a>
                             </div>
                             <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-                              <p className="text-[11px] font-bold text-slate-500">108 課綱對應章節：</p>
+                              <p className="text-[11px] font-bold text-slate-500">代表題型與現行複習章節</p>
                               <ul className="mt-1 space-y-1 text-xs">
                                 {info.topics.map((t) => (
                                   <li key={t.name}>
@@ -305,9 +348,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
                       const questions = common.questions.filter(
                         (question) => question.year === year && question.exam === exam
                       );
-                      const source =
-                        common.sources.find((item) => item.year === year && item.exam === exam) ??
-                        (is110 ? official110Sources[exam] : undefined);
+                      const source = common.sources.find((item) => item.year === year && item.exam === exam);
 
                       return (
                         <section
@@ -369,8 +410,8 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
                   </div>
                   <div className="grid gap-6 lg:grid-cols-2">
                     {[1, 2].map((paper) => {
-                      if (is109) {
-                        const info = official109Sources[paper as 1 | 2];
+                      if (is109 || is110) {
+                        const info = (is109 ? official109Sources : official110Sources)[paper as 1 | 2];
                         return (
                           <section
                             key={paper}
@@ -397,7 +438,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
                               </a>
                             </div>
                             <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-                              <p className="text-[11px] font-bold text-slate-500">108 課綱對應教學單元：</p>
+                              <p className="text-[11px] font-bold text-slate-500">代表題型與現行複習章節</p>
                               <ul className="mt-1 space-y-1 text-xs">
                                 {info.topics.map((t) => (
                                   <li key={t.name}>
@@ -418,9 +459,7 @@ export function ExamsContent({ embedded = false }: { embedded?: boolean }) {
                       const questions = coverage.questions.filter(
                         (question) => question.year === year && question.paper === paper
                       );
-                      const source =
-                        coverage.sources.find((item) => item.year === year && item.paper === paper) ??
-                        (is110 ? official110Sources[paper as 1 | 2] : undefined);
+                      const source = coverage.sources.find((item) => item.year === year && item.paper === paper);
 
                       return (
                         <section

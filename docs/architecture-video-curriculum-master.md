@@ -1,5 +1,50 @@
 # 高工建築科 13 科 (126 集) × 大學建築系 8 領域 (24 集) 教學影片設計總大綱 (Master Video Syllabus)
 
+高工重製版使用網站的固定集數代號，涵蓋 120 個主題與 6 集獨立專章。新版批次輸出至 `output/videos-高工/v4/`，索引檔記錄每集 MP4、SRT、ASS、片長及圖解數。
+
+- 旁白以臺灣華語 HsiaoChen 呈現。英文課程中的英文示範與跟讀使用美式 Ava。語速依語言調整，段落留出停頓。
+- 讀圖畫面讓主圖占約三分之二可用寬度，加入對應觀念的分鏡與讀圖提示。MP4 使用 1080p H.264、固定 15 fps 及每兩秒一個尋址影格。字幕保留燒錄版與內嵌字幕軌。
+- V4 播放修復可執行 `python scripts/video/vocational_playback.py`。每集先驗證連續影格時間戳、尋址影格經解碼後的畫面，以及音軌和字幕封包數，再就地替換影片。
+- 重建分鏡先執行 `node scripts/video/export_vocational_data.mjs`，再執行 `python scripts/video/build_vocational_refresh.py --storyboards`。輸出配音版時使用 `edge-tts` 7.3.1 或相容版本、Pillow 及 FFmpeg，改執行 `python scripts/video/build_vocational_refresh.py`。用 `--verify --browser --index` 驗收實際播放並產生總目錄。
+
+## 高工影片製作與驗收標準
+
+### 1. 核對課綱、稿件和分鏡
+
+- 以網站主題及固定集數代號為準。逐集列出學生看完應能完成的操作或題型，並對照教育部群科課綱與當年度考試大綱。校訂與實作內容照標示呈現。使用歷屆題時核對年度、考科、題號、圖表、題組條件和正式答案。自編例題及換條件題標為練習。
+- 分鏡依序安排生活情境、核心觀念、條件變化、例題驗算和回顧。逐步帶學生看圖、選關係式、代入及驗算。先說明符號、單位和適用條件，再使用公式。
+- 至少提供一個直接解釋核心觀念的主圖或比較表。專業題優先選擇自由體圖、投影、剖面、儀器讀數或試驗步驟等圖解。多步驟動作拆成相鄰分鏡，讓每一張圖有明確用途。圖上標記要能對回例題所用資料。
+- 以手機大小和 1080p 各檢查試片。主要圖示優先占可用寬度約三分之二，保留字幕安全區。確認箭頭、線型、圖例、單位與正負方向可辨。對照原圖核查比例與標示。
+
+### 2. 調整發音與節奏
+
+- 臺灣華語使用 `zh-TW-HsiaoChenNeural`。英文示範、對話與跟讀使用 `en-US-AvaNeural`。以完整句子切換語言。以 `-7%` 和 `-5%` 為起點，再按術語密度聽校。
+- 旁白口語化。每句聚焦一項推理，依講解順序逐步指出畫面關鍵。把公式、符號、縮寫、單位及人地名改為自然且意思相同的讀法。念完問題後留出讀圖和思考時間。
+- 試聽開頭、一段密集公式或專業術語、英文例句、轉場及最後一句。確認重音、語句停頓、發音和音量一致，資訊完整且聽得懂。語音自然度以實際試聽判定，程式檢查語言覆蓋及字幕時序。
+
+### 3. 先驗試片，再批次輸出
+
+從 repo 根目錄執行。環境需有 Node.js、Python（含 Pillow、edge-tts）、FFmpeg／ffprobe 和 Edge。
+
+```powershell
+node scripts/video/export_vocational_data.mjs
+python scripts/video/build_vocational_refresh.py --preflight
+python scripts/video/build_vocational_refresh.py --storyboards CHEM01 DRFT07 ENGL01
+python scripts/video/build_vocational_refresh.py --force CHEM01 DRFT07 ENGL01
+python scripts/video/build_vocational_refresh.py --verify --browser CHEM01 DRFT07 ENGL01
+```
+
+試片通過課程、畫面及試聽檢查後，執行 `python scripts/video/build_vocational_refresh.py`。修改既有集數後，可用 `--refresh 集數代號` 續跑並重製指定集。資料檢查和分鏡預覽在本機完成，正式配音依已授權的語音服務製作。
+
+### 4. 逐集完成交付驗收
+
+- 格式採 1920 × 1080、固定 15 fps、H.264 8-bit YUV 4:2:0、AAC 48 kHz。每兩秒至少一個關鍵影格供拖曳定位，逐影格檢查時間戳連續性。字幕隨畫面燒錄，另保留 MP4 內嵌字幕、SRT 及 ASS。
+- 驗證每集能解碼，有可用的非黑畫面，音畫長度差不超過一幀。用 Edge 在開頭、中段及結尾跳轉後播放，確認實際畫面影格持續送出。試聽時對照旁白、圖示和字幕的出現時機。
+- 執行 `python scripts/video/build_vocational_refresh.py --verify --browser --index`。全批通過後才更新交付總目錄與清單。在修正既有影片播放相容性時，核對原音軌與內嵌字幕的封包內容，驗收後替換檔案。
+- 驗收有異常時，記錄集數、時間點及失敗項，保留上一版。修正後從該集重跑檢查，並保留工作區內的驗收報告供下次追查。
+
+下列規格、章節設計與檔案位置記錄既有 v3.0 及大學版。
+
 > **總集數**：150 集（高工部定、校訂與統測獨立專章 **126 集** ＋ 大學五年制建築學士至建築師考證 **24 集**）  
 > **課程目錄分流**：  
 > - **高工（統測相關）課綱與影片（126 集）**：`output/videos-高工/`（含 `高工統測課綱與課程影片總目錄.md` 與 `vocational-126-videos-manifest.json`）  

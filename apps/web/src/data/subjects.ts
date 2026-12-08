@@ -1,5 +1,6 @@
 import { SubjectData } from './types';
 import { applyTopicBoosts } from './topicBoosts';
+import { applyBeginnerExamples } from './beginnerExamples';
 
 // Professional
 import { mechanicsData } from './subjects/mechanics';
@@ -24,7 +25,7 @@ import { civicsData } from './subjects/civics';
 // Extensions
 import { extensionsData } from './subjects/extensions';
 
-export const allSubjects: SubjectData[] = applyTopicBoosts([
+export const allSubjects: SubjectData[] = applyBeginnerExamples(applyTopicBoosts([
   mechanicsData,
   materialsData,
   surveyingData,
@@ -38,4 +39,4 @@ export const allSubjects: SubjectData[] = applyTopicBoosts([
   geographyData,
   civicsData,
   extensionsData
-]);
+]));

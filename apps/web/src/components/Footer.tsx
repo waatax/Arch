@@ -53,6 +53,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400 font-mono">
               <li>
+                <Link href="/workbench" className="hover:text-teal-700 dark:hover:text-teal-300 transition-colors text-teal-800 dark:text-teal-300 font-bold">
+                  • 🧭 三引擎智慧學習中樞（課綱減法 × 並行衝刺 × 費曼 Prompt）
+                </Link>
+              </li>
+              <li>
                 <Link href="/videos" className="hover:text-red-600 dark:hover:text-red-400 transition-colors text-red-700 dark:text-red-400 font-bold">
                   • 🎬 高工統測 13 科教學影片專區 (126 集 YouTube)
                 </Link>
