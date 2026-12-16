@@ -119,7 +119,7 @@ export default function CasesPage() {
             建築案例實驗室
           </h1>
           <p className="text-base text-(--color-ink-650) leading-relaxed">
-            從台灣出發，延伸至日本、中國與世界經典，用真實建築反覆練習可遷移的閱讀方法。從好奇提問、實景觀察、工程圖解到學科連結，看懂建築背後的科學與取捨。
+            先看實景照片，再旋轉 3D 模型，對照正視、右側與俯視圖。每個案例都附有可下載的 GLB 模型與 DXF 剖切線稿，方便練習從空間讀懂圖面。
           </p>
           <div className="mt-4 flex flex-wrap gap-2 pt-2">
             <Link

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import CaseModel from './CaseModel';
 
 export interface CaseVisualStudyProps {
   title: string;
@@ -78,6 +79,7 @@ export default function CaseVisualStudy({
           </div>
         ))}
       </div>
+      <CaseModel photo={photo} title={photoAlt} />
     </section>
   );
 }
