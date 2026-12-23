@@ -63,6 +63,7 @@ jobs:
           node scripts/validate-term-handouts.mjs
           pnpm validate:reading-output
           node scripts/validate-three-engine.mjs --built
+          node scripts/validate-final-review.mjs --built
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

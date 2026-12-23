@@ -17,7 +17,7 @@ const kinds = { diagram: 0, chart: 0, table: 0 };
 // Exam-frequency numbers have no public source; charts must not claim them.
 const FABRICATED_STATS = /(命題|出題|考題)(比重|占比|佔比|配比|分布|分佈|頻率)|考頻統計|歷年出現頻率|題數變化趨勢|考點占比|考點比重/;
 
-const visualFiles = fs.readdirSync(dir).filter((f) => !['index.ts', 'kit.ts', 'types.ts'].includes(f)).map((f) => f.replace(/\.ts$/, ''));
+const visualFiles = fs.readdirSync(dir).filter((f) => !['index.ts', 'kit.ts', 'types.ts', 'v102'].includes(f)).map((f) => f.replace(/\.ts$/, ''));
 for (const subject of visualFiles) {
   if (!conceptVisualRegistry[subject]) errors.push(`${subject}.ts 未在 conceptVisuals/index.ts 註冊`);
 }

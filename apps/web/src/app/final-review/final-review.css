@@ -14,6 +14,7 @@
   margin: 0 auto;
   padding: 2rem 1rem 5rem;
   min-width: 0;
+  overflow-x: clip;
 }
 @media (min-width: 640px) { .fr-page { padding: 3rem 2rem 6rem; } }
 .fr-page a { color: inherit; }
@@ -23,7 +24,7 @@
 .fr-crumb a:hover { color: var(--fr-accent); text-decoration: underline; }
 
 .fr-kicker { font-size: .8rem; font-weight: 600; letter-spacing: .08em; color: var(--fr-accent); margin: 0 0 .6rem; }
-.fr-title { font-family: 'Noto Serif TC', serif; font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.15; font-weight: 700; margin: 0; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.fr-title { font-family: 'Noto Serif TC', serif; font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.15; font-weight: 700; margin: 0; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }
 .fr-lede { max-width: 42rem; font-size: 1.05rem; line-height: 1.8; color: var(--fr-mute); margin: 1rem 0 0; }
 
 .fr-hero { border-bottom: 2px solid var(--fr-ink); padding-bottom: 2.25rem; margin-bottom: 2.5rem; }
@@ -38,6 +39,7 @@
 .fr-stat { padding: .9rem 0; border-bottom: 1px solid var(--fr-line); }
 .fr-stat b { display: block; font-family: 'Noto Serif TC', serif; font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .fr-stat span { font-size: .78rem; color: var(--fr-mute); }
+.fr-stat b .fr-progress { font-size: inherit; color: inherit; }
 
 .fr-section { margin-top: 3.5rem; scroll-margin-top: 6rem; }
 .fr-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; border-bottom: 1px solid var(--fr-ink); padding-bottom: .6rem; margin-bottom: 1.25rem; }
@@ -97,7 +99,7 @@
 .fr-two { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) { .fr-two { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 
-.fr-focus { font-family: 'Noto Serif TC', serif; font-size: 1.2rem; line-height: 1.7; margin: 0 0 1.25rem; padding-left: 1rem; border-left: 3px solid var(--fr-gold); }
+.fr-focus { font-family: 'Noto Serif TC', serif; font-size: 1.2rem; line-height: 1.7; margin: 0 0 2.25rem; padding-left: 1rem; border-left: 3px solid var(--fr-gold); }
 .fr-outline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 1.5rem; grid-template-columns: minmax(0, 1fr); font-size: .9rem; }
 @media (min-width: 640px) { .fr-outline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fr-outline li { display: flex; gap: .6rem; padding: .45rem 0; border-bottom: 1px dotted var(--fr-line); line-height: 1.55; }
@@ -112,6 +114,8 @@
 
 .fr-traps { list-style: none; margin: 0; padding: 0; }
 .fr-traps li { padding: .55rem 0 .55rem 1rem; border-left: 2px solid var(--fr-warm); margin-bottom: .6rem; font-size: .92rem; line-height: 1.75; }
+
+.fr-side-title { font-size: .95rem; font-weight: 700; margin: 1.25rem 0 .6rem; }
 
 /* 演練題 */
 .fr-drills { display: grid; gap: 1rem; }
@@ -139,6 +143,9 @@
 .fr-why { margin-top: .85rem; padding-top: .8rem; border-top: 1px dashed var(--fr-line); font-size: .92rem; line-height: 1.8; overflow-wrap: anywhere; }
 .fr-why strong { margin-right: .5rem; color: var(--fr-ok); }
 .fr-drill-score { font-size: .85rem; color: var(--fr-mute); margin: 0; }
+
+.fr-exam-steps { list-style: decimal; margin: 0 0 .9rem; padding: .8rem 1rem .8rem 2.2rem; background: var(--fr-panel); font-size: .92rem; line-height: 1.8; }
+.fr-exam-steps li { overflow-wrap: anywhere; }
 
 /* 觀念折疊 */
 .fr-concept { border-bottom: 1px solid var(--fr-line); }

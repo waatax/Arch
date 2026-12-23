@@ -9,6 +9,7 @@ import SubjectQuickSwitcher from '@/components/discovery/SubjectQuickSwitcher';
 import SubjectContinueBanner from '@/components/discovery/SubjectContinueBanner';
 import SubjectCurriculumMap from '@/components/discovery/SubjectCurriculumMap';
 import { getVideosForSubject } from '@/data/youtubeVideos';
+import { getFinalReviewSubject } from '@/data/finalReview';
 
 export function generateStaticParams() {
   return allSubjects.map((subject) => ({ subject: subject.slug }));
@@ -109,6 +110,14 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
             >
               ✂️ 第一性原理與課綱減法
             </Link>
+            {getFinalReviewSubject(subject.slug) ? (
+              <Link
+                href={`/final-review/${subject.slug}`}
+                className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+              >
+                本科統測總複習講義
+              </Link>
+            ) : null}
             <Link
               href="/practice"
               className="inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold px-5 py-3 transition-colors border border-slate-200 dark:border-slate-700"

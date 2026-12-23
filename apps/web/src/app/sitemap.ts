@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { topicSearchIndex } from '@/data/topicSearchIndex';
 import { COURSE_CATALOG } from '@/data/learnPath/catalog';
 import { studioLessons } from '@/data/studyStudio';
+import { FINAL_REVIEW_SUBJECTS } from '@/data/finalReview';
 
 export const dynamic = 'force-static';
 
@@ -28,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/field-guide',
     '/cheatsheets',
     '/review',
+    '/vocation',
+    '/final-review',
+    ...FINAL_REVIEW_SUBJECTS.flatMap((s) => [
+      `/final-review/${s.slug}`,
+      `/final-review/${s.slug}/book`,
+      ...s.chapters.map((c) => `/final-review/${s.slug}/${c.no}`),
+    ]),
     '/practice',
     '/cases',
     '/goals',

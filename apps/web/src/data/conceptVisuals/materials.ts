@@ -943,10 +943,10 @@ export const materialsVisuals: TopicVisualMap = {
       svg: barChart({
         w: 520,
         h: 260,
-        categories: ['甲種紅磚', '乙種紅磚', '丙種紅磚', '陶質面磚', '石質面磚', '瓷質面磚'],
+        categories: ['一種磚', '二種磚', '三種磚', '陶質面磚', '石質面磚', '瓷質面磚'],
         series: [
-          { name: '吸水率上限 (%)', tone: 'blue', values: [15, 19, 23, 18, 6, 1] },
-          { name: '抗壓強度標準 (MPa)', tone: 'red', values: [15, 10, 7, 12, 22, 35] },
+          { name: '吸水率上限 (%)', tone: 'blue', values: [10, 13, 15, 18, 6, 1] },
+          { name: '抗壓強度標準 (MPa)', tone: 'red', values: [30, 20, 15, 12, 22, 35] },
         ],
         y: { min: 0, max: 40, ticks: [0, 10, 20, 30, 40], label: '吸水率 (%) / 強度 (MPa)' },
         values: true,
@@ -955,9 +955,9 @@ export const materialsVisuals: TopicVisualMap = {
       table: {
         headers: ['陶瓷 / 磚材類別', '燒成溫度 (°C)', 'CNS 吸水率規定', 'CNS 抗壓強度 / 特性'],
         rows: [
-          ['CNS 382 甲種普通磚', '約 950 ~ 1050°C', '≤ 15%', '≥ 15.0 MPa (約 150 kgf/cm²)'],
-          ['CNS 382 乙種普通磚', '約 900 ~ 1000°C', '≤ 19%', '≥ 10.0 MPa (約 100 kgf/cm²)'],
-          ['CNS 382 丙種普通磚', '約 800 ~ 900°C', '≤ 23%', '≥ 7.0 MPa (約 70 kgf/cm²)'],
+          ['CNS 382 一種磚', '約 950 ~ 1050°C', '≤ 10%', '≥ 30 MPa (約 300 kgf/cm²)'],
+          ['CNS 382 二種磚', '約 900 ~ 1000°C', '≤ 13%', '≥ 20 MPa (約 200 kgf/cm²)'],
+          ['CNS 382 三種磚', '約 800 ~ 900°C', '≤ 15%', '≥ 15 MPa (約 150 kgf/cm²)'],
           ['CNS 3299 瓷質面磚 (Ia)', '1200 ~ 1300°C', '≤ 0.5% ~ 1.0%', '完全玻化，外牆與重載地坪首選'],
         ],
       },

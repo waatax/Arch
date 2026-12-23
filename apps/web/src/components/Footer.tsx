@@ -98,6 +98,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/final-review" className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
+                  • 統測總複習講義
+                </Link>
+              </li>
+              <li>
+                <Link href="/vocation" className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
+                  • 為什麼要學建築
+                </Link>
+              </li>
+              <li>
                 <Link href="/goals" className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
                   • 終極目標：三大專業證照地圖
                 </Link>

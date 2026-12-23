@@ -28,7 +28,14 @@ export interface ChapterContent {
   drills: Drill[];
   /** 語文科以教學主題為章；未指定時由 outlineRefs 反查 */
   topics?: string[];
+  /** 這一章在真實建築工作中的用途 */
+  onSite?: string;
+  /** 本章題目的固定解題步驟 */
+  steps?: string[];
 }
+
+/** 各章補強：用途、解題步驟與進階題，於 index.ts 併入章節 */
+export type ChapterDeepening = Record<number, { onSite: string; steps: string[]; drills: Drill[] }>;
 
 export const d = (
   kind: DrillKind,

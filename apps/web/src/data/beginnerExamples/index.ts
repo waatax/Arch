@@ -2,6 +2,7 @@ import type { PracticeItem, SubjectData } from '../types';
 import { professionalBeginnerExamples } from './professional';
 import { sciencesLanguageBeginnerExamples } from './sciencesLanguage';
 import { socialExtensionsBeginnerExamples } from './socialExtensions';
+import { mechanicsMathEnglishBeginnerExamples } from './mechanicsMathEnglish';
 import type { BeginnerExampleMap } from './types';
 
 export { BEGINNER_DIFFICULTY } from './types';
@@ -11,6 +12,7 @@ export const beginnerExamples: BeginnerExampleMap = {
   ...professionalBeginnerExamples,
   ...sciencesLanguageBeginnerExamples,
   ...socialExtensionsBeginnerExamples,
+  ...mechanicsMathEnglishBeginnerExamples,
 };
 
 /**

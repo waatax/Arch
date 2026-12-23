@@ -1,0 +1,58 @@
+/* 志業頁：沿用總複習的紙墨 token，主角是一座可以動手改的樓梯剖面 */
+.vo-hero { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); padding-bottom: 2.5rem; border-bottom: 2px solid var(--fr-ink); }
+@media (min-width: 960px) { .vo-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: center; } }
+.vo-hero img, .vo-case img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.vo-hero figure, .vo-case figure { margin: 0; }
+.vo-hero figcaption, .vo-case figcaption { font-size: .8rem; color: var(--fr-mute); margin-top: .5rem; line-height: 1.6; }
+.vo-body { max-width: 42rem; font-size: 1.02rem; line-height: 1.9; }
+.vo-body p { margin: 0 0 1rem; }
+
+.vo-stair { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--fr-line); padding: 1rem; background: var(--fr-panel); }
+@media (min-width: 860px) { .vo-stair { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); padding: 1.5rem; gap: 2rem; } }
+.vo-stair-figure { margin: 0; min-width: 0; }
+.vo-stair-figure svg { display: block; width: 100%; height: auto; }
+.vo-stair-figure figcaption { font-size: .82rem; line-height: 1.7; color: var(--fr-mute); }
+.vo-line { stroke: var(--fr-mute); stroke-width: 1.5; }
+.vo-dim { stroke: var(--fr-mute); stroke-width: 1; }
+.vo-stair-path { fill: none; stroke: var(--fr-accent); stroke-width: 3; stroke-linejoin: miter; }
+.vo-text { fill: var(--fr-ink); font-size: 14px; }
+.vo-stair-controls { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+.vo-stair-controls fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.vo-stair-controls legend, .vo-stair-controls label > span { font-size: .9rem; display: flex; justify-content: space-between; padding: 0; margin-bottom: .4rem; width: 100%; }
+.vo-stair-controls input[type='range'] { width: 100%; min-height: 2rem; accent-color: var(--fr-accent); }
+.vo-choice { display: flex; gap: .4rem; }
+.vo-choice button { flex: 1; min-height: 2.75rem; border: 1px solid var(--fr-line); background: var(--fr-paper); color: var(--fr-ink); font-size: .88rem; cursor: pointer; border-radius: 3px; }
+.vo-choice button[aria-pressed='true'] { background: var(--fr-ink); color: var(--fr-paper); border-color: var(--fr-ink); }
+.vo-choice button:focus-visible, .vo-write textarea:focus-visible, .vo-tasks input:focus-visible { outline: 2px solid var(--fr-accent); outline-offset: 2px; }
+.vo-result { margin: 0; display: grid; gap: 0; }
+.vo-result div { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid var(--fr-line); font-size: .9rem; }
+.vo-result dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vo-verdict { margin: 0; line-height: 1.75; font-size: .95rem; min-height: 5.2em; }
+.vo-verdict.is-good { color: var(--fr-ok); font-weight: 600; }
+
+.vo-case { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .vo-case { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem; align-items: start; } }
+.vo-lens { margin: 0; }
+.vo-lens > div { display: grid; gap: .15rem 1rem; grid-template-columns: minmax(0, 1fr); padding: .85rem 0; border-bottom: 1px solid var(--fr-line); }
+@media (min-width: 560px) { .vo-lens > div { grid-template-columns: 7.5rem minmax(0, 1fr); } }
+.vo-lens dt { font-weight: 700; }
+.vo-lens dt a { text-decoration-color: var(--fr-line); text-underline-offset: 4px; }
+.vo-lens dd { margin: 0; line-height: 1.8; font-size: .95rem; }
+
+.vo-route { list-style: none; margin: 0; padding: 0; }
+.vo-route li { display: grid; gap: .1rem 1.25rem; grid-template-columns: minmax(0, 1fr); padding: 1rem 0; border-bottom: 1px solid var(--fr-line); line-height: 1.8; }
+@media (min-width: 640px) { .vo-route li { grid-template-columns: 9rem minmax(0, 1fr); } }
+.vo-route b { font-family: 'Noto Serif TC', serif; font-size: 1.05rem; }
+
+.vo-note { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .vo-note { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; } }
+.vo-tasks { list-style: none; margin: 0; padding: 0; }
+.vo-tasks label { display: flex; gap: .85rem; padding: .8rem 0; border-bottom: 1px solid var(--fr-line); cursor: pointer; line-height: 1.7; font-size: .95rem; }
+.vo-tasks input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--fr-accent); }
+.vo-tasks b { display: block; }
+.vo-write label { display: block; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 1.15rem; margin-bottom: .6rem; }
+.vo-write textarea { width: 100%; padding: .85rem; font: inherit; line-height: 1.8; color: var(--fr-ink); background: var(--fr-paper); border: 1px solid var(--fr-ink); border-radius: 3px; resize: vertical; }
+.vo-write p { font-size: .82rem; color: var(--fr-mute); }
+
+/* 標題只在語意處換行 */
+.vo-phrase { display: inline-block; }

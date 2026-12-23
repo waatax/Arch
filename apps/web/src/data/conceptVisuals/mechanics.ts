@@ -1400,7 +1400,7 @@ export const mechanicsVisuals: TopicVisualMap = {
       ],
     },
     {
-      concept: '剖面法',
+      concept: '剖面法 (Method of Sections)',
       kind: 'diagram',
       title: '剖面法：切三根桿，對另外兩根的交點取矩',
       caption: '切斷 BC、BH、GH；BH 與 GH 交於 H，對 H 取矩即可一步解出頂弦 BC。',
@@ -1431,7 +1431,7 @@ export const mechanicsVisuals: TopicVisualMap = {
       ],
     },
     {
-      concept: '剖面法',
+      concept: '剖面法 (Method of Sections)',
       kind: 'chart',
       title: 'Pratt 簡支桁架（跨中 120 kN）各部位桿件內力大小比較',
       caption: '頂弦 BC 承受最大壓力 120 kN；斜腹桿 AB 承受 84.9 kN 壓力，底弦 AG 承受 60 kN 拉力。',

@@ -15,8 +15,10 @@ export interface ReviewQuestion {
   figureImage?: string | null;
   passage?: string | null;
   sourceUrl?: string;
-  subject?: string;
   lessonRoute?: string;
+  requiresOfficialFigure?: boolean;
+  /** 逐步解法，與歷屆精講同源 */
+  steps?: string[];
 }
 
 const EXAMS = ['professional-1', 'professional-2', 'math-c', 'english', 'chinese'];
@@ -42,7 +44,13 @@ function load() {
   for (const year of EXAM_YEARS) {
     for (const exam of EXAMS) {
       const file = path.join(shardDir, `${year}-${exam}.json`);
-      all.push(...(JSON.parse(fs.readFileSync(file, 'utf8')).questions as ReviewQuestion[]));
+      const rows = JSON.parse(fs.readFileSync(file, 'utf8')).questions as (ReviewQuestion & { teaching?: { steps?: string[] } })[];
+      // 只留頁面會用到的欄位，其餘精講內容不必送到瀏覽器
+      all.push(...rows.map((q) => ({
+        id: q.id, year: q.year, questionNo: q.questionNo, answer: q.answer, excerpt: q.excerpt, options: q.options,
+        figureImage: q.figureImage, passage: q.passage, sourceUrl: q.sourceUrl, lessonRoute: q.lessonRoute,
+        requiresOfficialFigure: q.requiresOfficialFigure, steps: q.teaching?.steps,
+      })));
     }
   }
   cache = new Map();

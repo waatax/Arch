@@ -159,6 +159,18 @@ export default function Home() {
 
             <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold">
               <Link
+                href="/vocation"
+                className="inline-flex min-h-11 items-center text-teal-800 underline underline-offset-4 dark:text-teal-200"
+              >
+                為什麼要學建築
+              </Link>
+              <Link
+                href="/final-review"
+                className="inline-flex min-h-11 items-center text-teal-800 underline underline-offset-4 dark:text-teal-200"
+              >
+                統測總複習講義
+              </Link>
+              <Link
                 href="/scenarios"
                 className="inline-flex min-h-11 items-center text-teal-800 underline underline-offset-4 dark:text-teal-200"
               >

@@ -95,7 +95,8 @@ export function DrillSet({ drills, storageKey }: { drills: Drill[]; storageKey: 
 }
 
 export function ExamQuestions({ questions, years, basePath }: { questions: ReviewQuestion[]; years: number[]; basePath: string }) {
-  const [year, setYear] = useState<number | 'all'>('all');
+  // 題數多的單元先只顯示最近一年，避免首屏載入過長
+  const [year, setYear] = useState<number | 'all'>(questions.length > 40 ? Math.max(...questions.map((q) => q.year)) : 'all');
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const list = useMemo(() => (year === 'all' ? questions : questions.filter((q) => q.year === year)), [questions, year]);
 
@@ -126,17 +127,27 @@ export function ExamQuestions({ questions, years, basePath }: { questions: Revie
             ) : null}
             <p className="fr-exam-stem">{q.excerpt}</p>
             {q.figureImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={`${basePath}${q.figureImage}`} alt={`${q.year} 年第 ${q.questionNo} 題附圖`} loading="lazy" className="fr-exam-figure" />
+              <details className="fr-exam-passage">
+                <summary>看原卷頁面{q.requiresOfficialFigure ? '（本題需要看圖）' : ''}</summary>
+                <a href={`${basePath}${q.figureImage}`} target="_blank" rel="noopener noreferrer" title="在新分頁放大">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${basePath}${q.figureImage}`} alt={`${q.year} 年第 ${q.questionNo} 題所在的原卷頁面`} loading="lazy" className="fr-exam-figure" />
+                </a>
+              </details>
             ) : null}
             <ul className="fr-exam-options">
               {Object.entries(q.options).map(([k, v]) => (
                 <li key={k} className={revealed[q.id] && q.answer.includes(k) ? 'is-correct' : ''}>({k}) {v}</li>
               ))}
             </ul>
+            {revealed[q.id] && q.steps?.length ? (
+              <ol className="fr-exam-steps" aria-live="polite">
+                {q.steps.map((s, i) => <li key={i}><MathText content={s} /></li>)}
+              </ol>
+            ) : null}
             <div className="fr-exam-foot">
               <button type="button" onClick={() => setRevealed((r) => ({ ...r, [q.id]: !r[q.id] }))}>
-                {revealed[q.id] ? `官方答案：${q.answer}` : '顯示官方答案'}
+                {revealed[q.id] ? `官方答案：${q.answer}` : '看答案與解法'}
               </button>
               {q.sourceUrl ? <a href={q.sourceUrl} target="_blank" rel="noopener noreferrer">官方試題 PDF</a> : null}
             </div>

@@ -145,6 +145,13 @@ const navGroups: NavGroup[] = [
         icon: IconTopicDiscovery,
       },
       {
+        href: '/final-review',
+        label: '統測總複習講義',
+        desc: '7 科 65 章：重點、解題步驟、演練題與歷屆真題，可列印成冊',
+        icon: IconExamLicense,
+        badge: '總複習',
+      },
+      {
         href: '/review',
         label: '學期考前複習',
         desc: '高一至高三各學期單元重難點手冊與 A4 複習筆記',
@@ -231,6 +238,13 @@ const navGroups: NavGroup[] = [
     icon: IconClassicalOrder,
     items: [
       {
+        href: '/vocation',
+        label: '為什麼要學建築',
+        desc: '動手設計一座樓梯，看懂每一科在真實建築裡的用途',
+        icon: IconStudioForge,
+        badge: '先看這裡',
+      },
+      {
         href: '/pathway',
         label: '建築之路：5年制課綱',
         desc: '大學 5 年制 B.Arch 10 學期 Studio、8 大學術領域與評圖指南',
@@ -279,6 +293,22 @@ const categoryFilters = [
 ];
 
 const specialHubs = [
+  {
+    title: '統測總複習講義',
+    desc: '依考試大綱 7 科 65 章整理重點、公式、解題步驟、演練題與 111–115 年真題，可列印整科講義',
+    href: '/final-review',
+    badge: '總複習',
+    category: 'hubs',
+    tags: ['總複習', '統測', '講義', '複習', '列印', '真題', '演練', '大綱', '專一', '專二', '滿分'],
+  },
+  {
+    title: '為什麼要學建築',
+    desc: '設計一座樓梯，看懂一座教堂怎麼用到每一科，再看從高工到開業建築師的路',
+    href: '/vocation',
+    badge: '志業',
+    category: 'goals',
+    tags: ['志業', '興趣', '建築師', '樓梯', '生涯', '為什麼', '職業', '夢想'],
+  },
   {
     title: '🧭 三引擎智慧學習中樞 (Three-Engine Workbench)',
     desc: '融合 Ultralearning、第一性原理白痴指數裁剪、心流並行衝刺、速率決定步驟瓶頸鑽研、問題筆記本、費曼測謊儀與四套 AI Prompt',
