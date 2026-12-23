@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SiteCheck } from '@/components/SiteCheck';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import MathText from '@/components/MathText';
@@ -95,6 +96,7 @@ export default async function FinalReviewChapterPage({ params }: { params: Param
           <section id="steps" className="fr-section" aria-labelledby="h-steps">
             <div className="fr-section-head"><h2 id="h-steps">解題步驟</h2><p>這一{unit}的題目都可以照這個順序想</p></div>
             <ol className="fr-essentials">{chapter.steps?.map((s) => <li key={s}><MathText content={s} /></li>)}</ol>
+            <SiteCheck subject={subject.slug} chapter={chapter.no} />
           </section>
 
           <section id="drills" className="fr-section fr-no-print" aria-labelledby="h-drills">

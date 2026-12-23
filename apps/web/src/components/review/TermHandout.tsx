@@ -1,4 +1,5 @@
 import { getUnitLessonRoutes } from '@/lib/pedagogy/handoutRoutes';
+import { SiteCheck } from '@/components/SiteCheck';
 import ExamConceptTable from '@/components/pedagogy/ExamConceptTable';
 import ExamKnowledgeDiagram from '@/components/pedagogy/ExamKnowledgeDiagram';
 import Link from 'next/link';
@@ -71,6 +72,7 @@ export default function TermHandout({course, label}: {course: LearnCourse; label
       return <article id={'handout-'+unit.id} key={unit.id} className="handout-unit">
         <header className="handout-unit-heading"><span className="handout-unit-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><div><p>{phase}建議單元</p>
         <h3>{unit.title}</h3></div></header>
+        <SiteCheck subject={unit.topic?.subject ?? course.key} topic={unit.topic?.topic} title={unit.title} />
         {index === course.units.length - 1 && <p>期末自測時，先重做前面各單元的一道錯題，再完成本單元練習。</p>}
         <p>{unit.outline}</p><ul className="list-disc space-y-2 pl-5 leading-7">{unit.guide.map((line,i) => <li key={i}>{line}</li>)}</ul>
         {exercises.map((item,i) => <HandoutExercise key={item.id} item={item} index={index*2+i} />)}

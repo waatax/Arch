@@ -1,4 +1,5 @@
 import React from 'react';
+import { SiteCheck } from '@/components/SiteCheck';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -258,6 +259,7 @@ export default async function SemesterReviewDetailPage({
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                   第 {chapter.chapterNo} 章：{chapter.title}
+
                 </h3>
               </div>
               <div className="flex items-center gap-1 text-amber-500 font-mono text-xs" title={`統測考點命中率：${chapter.examFrequency} 顆星`}>
@@ -274,6 +276,7 @@ export default async function SemesterReviewDetailPage({
               <div className={`space-y-4 ${chapter.diagram || chapter.formulaCard ? 'lg:col-span-7 xl:col-span-8' : 'lg:col-span-12'}`}>
                 {/* Core Concepts */}
                 <div className="space-y-3">
+                  <SiteCheck subject={review.subjectSlug} title={chapter.title} />
                   {chapter.coreConcepts.map((concept, cIdx) => (
                     <div
                       key={cIdx}

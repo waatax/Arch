@@ -1,4 +1,5 @@
 'use client';
+import { recallPrompt } from '@/components/SiteCheck';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -1123,6 +1124,7 @@ export default function PeriodicExamDetailView({ plan }: Props) {
       <div class="analogy-box">
         <strong>💡 零基礎秒懂比喻：</strong>${p.intuitiveAnalogy || '先看清事物本質，再帶入數字公式。'}
       </div>
+      <p><strong>${recallPrompt(plan.subjectSlug, p.title)}</strong></p>
       <p style="margin: 6px 0; color: #1e293b;">${p.summary}</p>
       
       <!-- 知識點對照表格 -->
@@ -1743,6 +1745,7 @@ export default function PeriodicExamDetailView({ plan }: Props) {
                       觀念精講分析
                     </h4>
                     <p className="text-xs text-slate-800 leading-relaxed">
+                      <strong className="block mb-2">{recallPrompt(plan.subjectSlug, point.title)}</strong>
                       {point.summary}
                     </p>
                   </div>

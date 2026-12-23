@@ -1,4 +1,5 @@
 'use client';
+import { SiteCheck } from '@/components/SiteCheck';
 
 import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react';
 import Image from 'next/image';
@@ -662,6 +663,7 @@ export default function TopicPageLayout({
             )}
           </div>
         </header>
+        <SiteCheck subject={subject.slug} topic={topic.slug} title={topic.title} />
 
         {/* ══════════════════════════════════════════════════════
             STAGE 1: INTUITION, CONTEXT & VISUAL ANCHOR

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SiteCheck } from '@/components/SiteCheck';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import MathText from '@/components/MathText';
@@ -53,7 +54,8 @@ export default async function FinalReviewBookPage({ params }: { params: Params }
                 <div key={f.latex} className="fr-formula" style={{ marginTop: '.6rem' }}><MathText content={`$${f.latex}$`} /><small>{f.note}</small></div>
               ))}
               <h3>解題步驟</h3>
-              <ol className="fr-essentials">{c.steps?.map((s) => <li key={s}><MathText content={s} /></li>)}</ol>
+            <ol className="fr-essentials">{c.steps?.map((s) => <li key={s}><MathText content={s} /></li>)}</ol>
+            <SiteCheck subject={subject.slug} chapter={c.no} />
               <h3>容易錯的地方</h3>
               <ul className="fr-traps">{c.traps.map((t) => <li key={t}><MathText content={t} /></li>)}</ul>
               <h3>演練題</h3>
