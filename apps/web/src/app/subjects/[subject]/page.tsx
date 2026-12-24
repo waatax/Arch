@@ -181,9 +181,14 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
                       className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
                     />
                   )}
-                  <span className="absolute left-2.5 top-2.5 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[11px] font-bold text-white backdrop-blur-xs">
-                    {vid.episodeCode}
+                  <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-950/90 px-2 py-0.5 font-mono text-[11px] font-bold text-white backdrop-blur-xs">
+                    {vid.sequenceLabel}
                   </span>
+                  {vid.isExtraTcteChapter && (
+                    <span className="absolute right-2.5 top-2.5 rounded-md bg-amber-500/95 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950 shadow-xs">
+                      統測獨立專章
+                    </span>
+                  )}
                   <span className="absolute right-2.5 bottom-2.5 rounded-md bg-black/80 px-2 py-0.5 font-mono text-[11px] font-bold text-white backdrop-blur-xs">
                     {vid.durationLabel}
                   </span>

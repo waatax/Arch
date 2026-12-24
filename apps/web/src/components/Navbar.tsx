@@ -534,12 +534,13 @@ export default function Navbar() {
       return activeCategory === 'all' ? [] : list;
     }
 
-    const q = searchQuery.toLowerCase().trim();
+    const normalize = (s: string) => s.toLowerCase().replace(/莫爾圓/g, '莫耳圓');
+    const q = normalize(searchQuery.trim());
     return list.filter(
       (h) =>
-        h.title.toLowerCase().includes(q) ||
-        h.desc.toLowerCase().includes(q) ||
-        h.tags.some((t) => t.toLowerCase().includes(q))
+        normalize(h.title).includes(q) ||
+        normalize(h.desc).includes(q) ||
+        h.tags.some((t) => normalize(t).includes(q))
     );
   }, [searchQuery, activeCategory]);
 
@@ -560,14 +561,15 @@ export default function Navbar() {
       return activeCategory === 'all' ? [] : list.slice(0, 10);
     }
 
-    const q = searchQuery.toLowerCase().trim();
+    const normalize = (s: string) => s.toLowerCase().replace(/莫爾圓/g, '莫耳圓');
+    const q = normalize(searchQuery.trim());
     const results = [];
 
     for (const topic of list) {
       if (
-        topic.topicTitle.toLowerCase().includes(q) ||
-        topic.desc.toLowerCase().includes(q) ||
-        topic.subjectTitle.toLowerCase().includes(q)
+        normalize(topic.topicTitle).includes(q) ||
+        normalize(topic.desc).includes(q) ||
+        normalize(topic.subjectTitle).includes(q)
       ) {
         results.push(topic);
         if (results.length >= 15) break;

@@ -179,9 +179,9 @@ const cheatsheetData: FormulaCard[] = [
     category: 'surveying',
     subjectName: '專業（二）測量實習',
     title: '羅盤儀平差法 (Bowditch Compass Rule)',
-    formula: 'Δx 改正數 = - (Lx / ∑L) · Wx, Δy 改正數 = - (Ly / ∑L) · Wy',
+    formula: 'Δx 改正數 = - (L_i / ∑L) · Wx, Δy 改正數 = - (L_i / ∑L) · Wy',
     variables: [
-      { symbol: 'Lx, Ly', meaning: '該測線之緯距 (縱距) 或經距 (橫距) 長度', unit: 'm' },
+      { symbol: 'L_i', meaning: '該測線邊長（改正量依邊長比例分配）', unit: 'm' },
       { symbol: '∑L', meaning: '導線總周長', unit: 'm' },
       { symbol: 'Wx, Wy', meaning: '導線閉合差之縱橫分量', unit: 'm' },
     ],

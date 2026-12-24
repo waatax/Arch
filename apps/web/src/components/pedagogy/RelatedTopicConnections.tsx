@@ -28,12 +28,12 @@ export default function RelatedTopicConnections({
     if (subject.slug === 'mechanics') {
       list.push(
         { subjectSlug: 'math-c', topicSlug: 'vectors', title: '向量運算與力的分解', reason: '力學自由體圖必備的幾何與向量基底' },
-        { subjectSlug: 'physics', topicSlug: 'forces-newton', title: '牛頓運動定律與重力', reason: '古典物理力系平衡的本質來源' },
+        { subjectSlug: 'physics', topicSlug: 'mechanics-motion', title: '力學與運動（牛頓運動定律）', reason: '古典物理力系平衡的本質來源' },
       );
     } else if (subject.slug === 'materials') {
       list.push(
         { subjectSlug: 'chemistry', topicSlug: 'chemical-reactions', title: '化學反應與水泥水化', reason: '混凝土凝結硬化的微觀化學機制' },
-        { subjectSlug: 'extensions', topicSlug: 'green-building-eewh', title: 'EEWH 綠建築評估系統', reason: '低碳建材與永續營造的國家規範' },
+        { subjectSlug: 'chemistry', topicSlug: 'environmental-chemistry', title: '環境化學與建材碳足跡', reason: '低碳建材與永續營造的化學評估基礎' },
       );
     } else if (subject.slug === 'surveying') {
       list.push(

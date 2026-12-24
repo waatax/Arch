@@ -28,6 +28,8 @@ export const YOUTUBE_PLAYLIST_TITLE = uploadedLinks.playlistTitle;
 
 export interface HighSchoolVideoEntry {
   episodeCode: string;
+  sequenceNumber: number;
+  sequenceLabel: string;
   subjectSlug: string;
   subjectTitle: string;
   subjectCategory: string;
@@ -216,7 +218,7 @@ const EXTRA_TCTE_VIDEO_SPECS: ExtraTcteVideoSpec[] = [
     episodeCode: 'MECH14',
     subjectSlug: 'mechanics',
     relatedTopicSlug: 'beam',
-    title: '10. 梁內應力：中立軸、彎曲應力與橫向剪應力（統測獨立專章）',
+    title: '14. 梁內應力：中立軸、彎曲應力與橫向剪應力（統測獨立專章）',
     curriculumCode: 'TCTE115-ME12',
     gradeLevel: 11,
     realLifeSummary:
@@ -227,7 +229,7 @@ const EXTRA_TCTE_VIDEO_SPECS: ExtraTcteVideoSpec[] = [
     episodeCode: 'MATL14',
     subjectSlug: 'materials',
     relatedTopicSlug: 'concrete',
-    title: '9. 混凝土粒料篩分析、氯離子試驗與摻料品管（統測獨立專章）',
+    title: '14. 混凝土粒料篩分析、氯離子試驗與摻料品管（統測獨立專章）',
     curriculumCode: 'TCTE115-MT3',
     gradeLevel: 11,
     realLifeSummary:
@@ -238,7 +240,7 @@ const EXTRA_TCTE_VIDEO_SPECS: ExtraTcteVideoSpec[] = [
     episodeCode: 'SURV09',
     subjectSlug: 'surveying',
     relatedTopicSlug: 'distance-and-angle',
-    title: '7. 角度測量專章：直線定向、垂直角與經緯儀誤差校正（統測獨立專章）',
+    title: '9. 角度測量專章：直線定向、垂直角與經緯儀誤差校正（統測獨立專章）',
     curriculumCode: 'TCTE115-SV4',
     gradeLevel: 11,
     realLifeSummary:
@@ -249,7 +251,7 @@ const EXTRA_TCTE_VIDEO_SPECS: ExtraTcteVideoSpec[] = [
     episodeCode: 'DRFT17',
     subjectSlug: 'drafting',
     relatedTopicSlug: 'orthographic-projection',
-    title: '13. 投影畫法應用：點、線、面投影與第一／第三象限正視圖（統測獨立專章）',
+    title: '17. 投影畫法應用：點、線、面投影與第一／第三象限正視圖（統測獨立專章）',
     curriculumCode: 'TCTE115-DR5',
     gradeLevel: 11,
     realLifeSummary:
@@ -290,20 +292,28 @@ function buildYouTubeEmbedUrl(videoId: string): string {
 
 function buildAllHighSchoolVideos(): HighSchoolVideoEntry[] {
   const entries: HighSchoolVideoEntry[] = [];
+  const seenEpisodeCodes = new Set<string>();
 
   for (const subject of allSubjects) {
     const prefix = VOCATIONAL_EPISODE_PREFIX[subject.slug] ?? subject.slug.toUpperCase().slice(0, 4);
+    let subjectSeq = 0;
 
     subject.topics.forEach((topic, idx) => {
       const episodeCode =
         TOPIC_EPISODE_CODE_MAP[`${subject.slug}/${topic.slug}`] ??
         `${prefix}${String(idx + 1).padStart(2, '0')}`;
+      if (seenEpisodeCodes.has(episodeCode)) return;
+      seenEpisodeCodes.add(episodeCode);
+
+      subjectSeq += 1;
       const uploaded = uploadedLinks.videos[episodeCode];
       const videoId = uploaded?.videoId || null;
       const guide = getTopicRealLifeGuide(subject.slug, topic.slug);
 
       entries.push({
         episodeCode,
+        sequenceNumber: subjectSeq,
+        sequenceLabel: `EP ${String(subjectSeq).padStart(2, '0')}`,
         subjectSlug: subject.slug,
         subjectTitle: subject.title,
         subjectCategory: subject.category,
@@ -325,15 +335,22 @@ function buildAllHighSchoolVideos(): HighSchoolVideoEntry[] {
 
     const subjectExtras = EXTRA_TCTE_VIDEO_SPECS.filter((item) => item.subjectSlug === subject.slug);
     for (const extra of subjectExtras) {
+      if (seenEpisodeCodes.has(extra.episodeCode)) continue;
+      seenEpisodeCodes.add(extra.episodeCode);
+
+      subjectSeq += 1;
       const uploaded = uploadedLinks.videos[extra.episodeCode];
       const videoId = uploaded?.videoId || null;
+      const bareExtraTitle = extra.title.replace(/^\d+\.\s*/, '');
       entries.push({
         episodeCode: extra.episodeCode,
+        sequenceNumber: subjectSeq,
+        sequenceLabel: `EP ${String(subjectSeq).padStart(2, '0')}`,
         subjectSlug: subject.slug,
         subjectTitle: subject.title,
         subjectCategory: subject.category,
         topicSlug: extra.relatedTopicSlug,
-        topicTitle: extra.title,
+        topicTitle: `${subjectSeq}. ${bareExtraTitle}`,
         topicHref: `/subjects/${subject.slug}/${extra.relatedTopicSlug}`,
         gradeLevel: extra.gradeLevel,
         curriculumCode: extra.curriculumCode,

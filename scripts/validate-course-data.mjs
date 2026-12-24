@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadTsModule } from './lib/load-ts-module.mjs';
 
 const root = process.cwd();
 const subjectsDir = path.join(root, 'apps', 'web', 'src', 'data', 'subjects');
@@ -488,6 +489,66 @@ for (const qualityToken of ['目標更清楚', '資訊更易讀', '認知負荷�
 
 if (subjects.length !== expectedCategories.size) {
   errors.push(`科目數應為 ${expectedCategories.size}，目前為 ${subjects.length}`);
+}
+
+// 驗證 YouTube 教學影片順序與編號唯一性（避免章節重排後出現重複編號或錯位）
+const { getSubjectVideoGroups } = await loadTsModule('apps/web/src/data/youtubeVideos.ts');
+const seenVideoCodes = new Set();
+const seenVideoIds = new Set();
+for (const group of getSubjectVideoGroups()) {
+  const seenPrefixes = new Set();
+  group.episodes.forEach((ep, idx) => {
+    if (seenVideoCodes.has(ep.episodeCode)) errors.push(`YouTube 影片重複代碼：${ep.episodeCode}`);
+    seenVideoCodes.add(ep.episodeCode);
+    if (ep.youtubeVideoId) {
+      if (seenVideoIds.has(ep.youtubeVideoId)) errors.push(`YouTube 影片重複 videoId：${ep.youtubeVideoId} (${ep.episodeCode})`);
+      seenVideoIds.add(ep.youtubeVideoId);
+    }
+    if (ep.sequenceNumber !== idx + 1) {
+      errors.push(`YouTube 影片集數未順排：${group.subjectSlug} 第 ${idx + 1} 筆為 ${ep.sequenceNumber}`);
+    }
+    const numMatch = ep.topicTitle.match(/^(\d+[A-Za-z]?)\.\s*/);
+    const numPrefix = numMatch ? numMatch[1] : null;
+    if (!numPrefix || numPrefix !== String(idx + 1) || seenPrefixes.has(numPrefix)) {
+      errors.push(`YouTube 影片標題編號重複或未順排：${group.subjectSlug} 第 ${idx + 1} 筆為「${ep.topicTitle}」(${ep.episodeCode})`);
+    }
+    if (numPrefix) seenPrefixes.add(numPrefix);
+    if (!seenRoutes.has(ep.topicHref)) {
+      errors.push(`YouTube 影片對應講義路由不存在：${ep.episodeCode} -> ${ep.topicHref}`);
+    }
+  });
+}
+
+// 驗證 13 科知識點星圖順序與有效路由
+const { getSubjectConstellation } = await loadTsModule('apps/web/src/data/constellations/subjectConstellations.ts');
+for (const subject of subjects) {
+  const constellation = getSubjectConstellation(subject.slug);
+  if (!constellation) {
+    errors.push(`缺少知識點星圖：${subject.slug}`);
+    continue;
+  }
+  if (constellation.stars.length !== subject.topics.length) {
+    errors.push(`星圖節點數與章節數不符：${subject.slug} (${constellation.stars.length} vs ${subject.topics.length})`);
+  }
+  constellation.stars.forEach((star, idx) => {
+    if (Number(star.chapterNumber) !== idx + 1) {
+      errors.push(`星圖節點未依章節順排：${subject.slug} 第 ${idx + 1} 顆為 CH.${star.chapterNumber} (${star.topicSlug})`);
+    }
+    if (!seenRoutes.has(star.chapterRoute)) {
+      errors.push(`星圖節點路由不存在：${star.id} -> ${star.chapterRoute}`);
+    }
+  });
+}
+
+// 驗證大學建築之路先備章節連結有效性
+const { pathwaySubjects } = await loadTsModule('apps/web/src/data/pathwayCurriculum.ts');
+for (const domain of pathwaySubjects) {
+  for (const kp of domain.knowledgePoints) {
+    const route = `/subjects/${kp.relatedLessonLink.subjectSlug}/${kp.relatedLessonLink.topicSlug}`;
+    if (!seenRoutes.has(route)) {
+      errors.push(`大學建築之路連結無效：${kp.id} -> ${route}`);
+    }
+  }
 }
 
 const topicCount = subjects.reduce((total, subject) => total + subject.topics.length, 0);

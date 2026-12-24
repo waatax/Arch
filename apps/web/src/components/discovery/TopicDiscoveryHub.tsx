@@ -85,26 +85,26 @@ const DOMAIN_CATEGORIES: DomainCategory[] = [
     id: 'cad-bim',
     name: '電腦繪圖與 BIM',
     icon: IconBIMModel,
-    desc: 'AutoCAD、Revit BIM、SketchUp、Blender、Rhino 與即時光追渲染全鑑',
-    count: '8 軟體',
+    desc: 'AutoCAD、Revit BIM、參數化設計與 AI 輔助競圖全覽',
+    count: '4 核心章',
     tone: 'violet',
-    subjectSlugs: ['cad-software'],
+    subjectSlugs: ['cad-bim'],
   },
   {
     id: 'pathway-design',
     name: '建築設計與史論',
     icon: IconClassicalOrder,
-    desc: '大學 5 年制 B.Arch 課綱、建築史論、路思義教堂、歌劇院與 EEWH 綠建築',
-    count: '10 學期',
+    desc: '建築史論、空間設計觀察、營造構造、作品集與證照銜接',
+    count: '13 章',
     tone: 'emerald',
-    subjectSlugs: ['extensions', 'pathway', 'cases'],
+    subjectSlugs: ['extensions', 'history'],
   },
   {
     id: 'math-science',
     name: '數學 C 與工程基礎',
     icon: IconMohrCircle,
     desc: '統測數學 C 核心單元、三角函數、向量幾何、物理力學與材料化學反應',
-    count: '3 科 25 章',
+    count: '3 科 27 章',
     tone: 'rose',
     subjectSlugs: ['math-c', 'physics', 'chemistry'],
   },
@@ -164,18 +164,18 @@ const SCENARIOS: ScenarioCategory[] = [
 
 // ── 熱門興趣標籤 ──
 const POPULAR_TAGS = [
-  { label: '簡支梁受力 (SFD/BMD)', query: '剪力彎矩' },
-  { label: '莫爾圓主應力', query: '莫爾圓' },
-  { label: '桁架零力桿', query: '零力桿' },
+  { label: '靜定樑剪力與彎矩', query: '靜定樑' },
+  { label: '莫耳圓主應力', query: '莫耳圓' },
+  { label: '平面桁架分析', query: '桁架' },
   { label: '混凝土坍度試驗', query: '坍度' },
-  { label: '水準儀高程閉合', query: '水準儀' },
+  { label: '水準儀高程測量', query: '水準儀' },
   { label: '第三角正投影', query: '第三角' },
-  { label: '台北 101 阻尼器', query: '阻尼器' },
-  { label: '建築透視消點', query: '透視' },
-  { label: 'Revit BIM 建模', query: 'revit' },
-  { label: '建築師資格考試', query: '建築師' },
+  { label: '結構災難與安全', query: '結構災難' },
+  { label: '建築透視與陰影', query: '透視' },
+  { label: 'CAD 與 BIM 建模', query: 'BIM' },
+  { label: '建築師資格與升學', query: '建築師' },
   { label: 'CNS 11567 製圖標準', query: '製圖' },
-  { label: '路思義教堂幾何', query: '路思義' },
+  { label: '綠建材與永續材料', query: '綠建材' },
 ];
 
 function TopicCardIcon({ subjectSlug, topicSlug, ...props }: IconProps & { subjectSlug: string; topicSlug: string }) {
@@ -205,7 +205,15 @@ export default function TopicDiscoveryHub() {
     let list: TopicSearchItem[] = [...topicSearchIndex];
 
     // 依專業領域過濾
-    if (activeDomain !== 'all') {
+    if (activeDomain === 'cad-bim') {
+      const cadTopicSlugs = new Set([
+        'cad-basics',
+        'bim-concepts',
+        'cad-bim',
+        'parametric-design-and-ai-assisted-competition',
+      ]);
+      list = list.filter((t) => cadTopicSlugs.has(t.topicSlug));
+    } else if (activeDomain !== 'all') {
       const selected = DOMAIN_CATEGORIES.find((d) => d.id === activeDomain);
       if (selected && selected.subjectSlugs.length > 0) {
         list = list.filter((t) => selected.subjectSlugs.includes(t.subjectSlug));
@@ -215,31 +223,32 @@ export default function TopicDiscoveryHub() {
     // 依學習場景過濾
     if (activeScenario === 'exam-rush') {
       // 挑選歷年統測命題最核心熱點章節
-      const coreSlugs = [
-        'force-systems',
-        'truss-analysis',
-        'centroid-moment-of-inertia',
-        'beam-shear-bending-moment',
+      const coreSlugs = new Set([
+        'force-equilibrium',
+        'truss',
+        'centroid',
+        'beam',
         'stress-strain',
-        'concrete-aggregate',
-        'concrete-mix-slump',
-        'differential-leveling',
+        'plane-stress',
+        'concrete',
+        'elevation-and-leveling',
         'traverse-surveying',
         'orthographic-projection',
         'perspective-projection',
-        'derivatives-applications',
-      ];
-      list = list.filter((t) => coreSlugs.includes(t.topicSlug));
+        'calculus',
+      ]);
+      list = list.filter((t) => coreSlugs.has(t.topicSlug));
     }
 
-    // 依搜尋字詞過濾
+    // 依搜尋字詞過濾（相容「莫爾圓／莫耳圓」兩種常見寫法）
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
+      const normalize = (s: string) => s.toLowerCase().replace(/莫爾圓/g, '莫耳圓');
+      const q = normalize(searchQuery.trim());
       list = list.filter(
         (t) =>
-          t.topicTitle.toLowerCase().includes(q) ||
-          t.desc.toLowerCase().includes(q) ||
-          t.subjectTitle.toLowerCase().includes(q)
+          normalize(t.topicTitle).includes(q) ||
+          normalize(t.desc).includes(q) ||
+          normalize(t.subjectTitle).includes(q)
       );
     }
 

@@ -576,8 +576,8 @@ export const pathwaySubjects: PathwaySubject[] = [
         },
         relatedLessonLink: {
           subjectSlug: 'materials',
-          topicSlug: 'admixtures-waterproofing',
-          title: '摻料、防水隔熱材料與軀體防護'
+          topicSlug: 'polymers-asphalt',
+          title: '高分子、瀝青與防水塗料'
         },
         licensureExamCode: '專技高考科目五：建築構造與施工'
       },
@@ -712,8 +712,8 @@ export const pathwaySubjects: PathwaySubject[] = [
         },
         relatedLessonLink: {
           subjectSlug: 'physics',
-          topicSlug: 'thermal-physics',
-          title: '建築熱物理與熱傳分析'
+          topicSlug: 'thermodynamics',
+          title: '熱學與建築熱環境'
         },
         licensureExamCode: '專技高考科目六：建築環境控制'
       },
@@ -824,8 +824,8 @@ export const pathwaySubjects: PathwaySubject[] = [
         },
         relatedLessonLink: {
           subjectSlug: 'physics',
-          topicSlug: 'wave-acoustics-optics',
-          title: '波動、建築聲學與光學照明設計'
+          topicSlug: 'waves-acoustics',
+          title: '波動與建築聲學'
         },
         licensureExamCode: '專技高考科目六：建築環境控制'
       }
@@ -960,8 +960,8 @@ export const pathwaySubjects: PathwaySubject[] = [
         },
         relatedLessonLink: {
           subjectSlug: 'mechanics',
-          topicSlug: 'trusses',
-          title: '桁架結構分析（節點法與截面法）'
+          topicSlug: 'truss',
+          title: '平面桁架分析（節點法與截面法）'
         },
         licensureExamCode: '專技高考科目四：建築結構'
       },
@@ -1016,8 +1016,8 @@ export const pathwaySubjects: PathwaySubject[] = [
         },
         relatedLessonLink: {
           subjectSlug: 'mechanics',
-          topicSlug: 'moment-of-inertia',
-          title: '截面幾何性質、應力分布與基礎穩定'
+          topicSlug: 'centroid',
+          title: '重心與形心（含斷面慣性矩）'
         },
         licensureExamCode: '專技高考科目四/五：建築結構與基礎施工'
       }
@@ -1096,8 +1096,8 @@ export const pathwaySubjects: PathwaySubject[] = [
         },
         relatedLessonLink: {
           subjectSlug: 'surveying',
-          topicSlug: 'topographic-mapping',
-          title: '等高線判讀與地形測量實習'
+          topicSlug: 'elevation-and-leveling',
+          title: '高程測量與水準儀'
         },
         licensureExamCode: '專技高考科目二：敷地計畫與都市設計'
       },

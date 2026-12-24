@@ -22,7 +22,7 @@ const professionalPrerequisites = [
       category: 'professional',
       subject: '工程力學',
       desc: '力學求解最大障礙！直角三角形 3:4:5、1:2:√3 與 sin 30° / cos 60° 記憶心法，平面任意力向水平 (Fx = F cosθ) 與垂直 (Fy = F sinθ) 投影標準拆解 SOP。',
-      href: '/subjects/mechanics/units-and-vectors',
+      href: '/subjects/mechanics/units-vectors',
       tag: '工程力學 Step-0',
       tagColor: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800',
       border: 'hover:border-rose-400 dark:hover:border-rose-500',
@@ -54,7 +54,7 @@ const professionalPrerequisites = [
       category: 'professional',
       subject: '測量學',
       desc: '度分秒 36°24\'18" 如何精準換算為小數度數？搞清水準儀水準尺讀數、後視 BS、前視 FS、視線高 IH 與基準面 BM 計算公式，告別閉合差與坡度混淆。',
-      href: '/subjects/surveying/leveling',
+      href: '/subjects/surveying/elevation-and-leveling',
       tag: '測量學 Step-0',
       tagColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
       border: 'hover:border-emerald-400 dark:hover:border-emerald-500',
@@ -86,7 +86,7 @@ const professionalPrerequisites = [
       category: 'general',
       subject: '數學 C',
       desc: '坐標斜率 m = Δy/Δx 與兩直線垂直斜率乘積等於 -1！二次配方法求頂點坐標，為簡支梁剪力彎矩圖求最大彎矩 Mmax 與跨中撓度奠定最扎實數學基石。',
-      href: '/subjects/math-c/coordinate-geometry',
+      href: '/subjects/math-c/lines-circles',
       tag: '數學 C Step-0',
       tagColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800',
       border: 'hover:border-indigo-400 dark:hover:border-indigo-500',
@@ -181,6 +181,8 @@ const professionalPrerequisites = [
   ];
 
 const allPrerequisites = [...professionalPrerequisites, ...englishPrerequisites];
+const professionalCount = allPrerequisites.filter((item) => item.category === 'professional').length;
+const generalCount = allPrerequisites.filter((item) => item.category === 'general').length;
 
 export default function PrerequisitesHubPage() {
   const [activeTab, setActiveTab] = useState<'all' | 'professional' | 'general'>('all');
@@ -260,7 +262,7 @@ export default function PrerequisitesHubPage() {
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              全部先備跳板 (10)
+              全部先備跳板 ({allPrerequisites.length})
             </button>
             <button
               type="button"
@@ -271,7 +273,7 @@ export default function PrerequisitesHubPage() {
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              專一/專二專業核心 (5)
+              專一/專二專業核心 ({professionalCount})
             </button>
             <button
               type="button"
@@ -282,7 +284,7 @@ export default function PrerequisitesHubPage() {
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              共同科目 (英/數C) (5)
+              共同科目 (英/數C) ({generalCount})
             </button>
           </div>
 

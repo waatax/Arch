@@ -19,7 +19,7 @@ export default function LuceChapelPage() {
       question: '頂部的中央縫隙如何雕塑空間的精神性？',
       content: `四片分離的薄殼在頂部並不直接碰撞相連，而是留下了一條長條形的玻璃天窗。
       陽光從頂部垂直傾瀉而下，沿著內部格子樑（Grid Ribs）的線條柔和擴散。這不僅解決了深邃內部的採光問題，更創造了極具神聖感的光影體驗。`,
-      skillLink: { label: '建築素養 · 環境採光設計', href: '/subjects/curriculum' },
+      skillLink: { label: '物理 · 光學與建築照明設計', href: '/subjects/physics/optics' },
     },
     {
       id: 'materials',

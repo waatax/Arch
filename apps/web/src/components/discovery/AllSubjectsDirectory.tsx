@@ -14,47 +14,52 @@ interface SubjectCategoryGroup {
   slugs: string[];
 }
 
+const countChapters = (slugs: string[]) =>
+  allSubjects
+    .filter((s) => slugs.includes(s.slug))
+    .reduce((sum, s) => sum + s.topics.length, 0);
+
 const CATEGORY_GROUPS: SubjectCategoryGroup[] = [
   {
     id: 'all',
     title: '全站 13 科大系',
-    badge: '120 章全收錄',
+    badge: `${countChapters(allSubjects.map((s) => s.slug))} 章全收錄`,
     desc: '從專業核心、共同科目到自然人文與前瞻科技，建構完整的建築工程知識樹。',
     slugs: allSubjects.map((s) => s.slug),
   },
   {
     id: 'professional',
     title: '建築工程核心 (專一/專二)',
-    badge: '統測專業考科 · 4 科 50 章',
+    badge: `統測專業考科 · 4 科 ${countChapters(['mechanics', 'materials', 'surveying', 'drafting'])} 章`,
     desc: '高工建築科最關鍵四大支柱：結構力學、營造材料、測量技術與標準製圖。',
     slugs: ['mechanics', 'materials', 'surveying', 'drafting'],
   },
   {
     id: 'common',
     title: '統測共同科目',
-    badge: '基礎核心 · 3 科 24 章',
+    badge: `基礎核心 · 3 科 ${countChapters(['math-c', 'english', 'chinese'])} 章`,
     desc: '技術型高中建築考科共同必備：數學 C、工程專業英文與信達雅國文素養。',
     slugs: ['math-c', 'english', 'chinese'],
   },
   {
     id: 'science',
     title: '工程自然科學',
-    badge: '科學底蘊 · 2 科 15 章',
+    badge: `科學底蘊 · 2 科 ${countChapters(['physics', 'chemistry'])} 章`,
     desc: '連結古典物理力學定律與建築材料化學反應，為工程直覺打底。',
     slugs: ['physics', 'chemistry'],
   },
   {
     id: 'humanities',
     title: '人文社會與建築史',
-    badge: '空間與文明 · 3 科 21 章',
+    badge: `空間與文明 · 3 科 ${countChapters(['history', 'geography', 'civics'])} 章`,
     desc: '全球建築文明演進、地理風土氣候調適與營建法律公民社會。',
     slugs: ['history', 'geography', 'civics'],
   },
   {
     id: 'extensions',
     title: '前瞻科技與新興領域',
-    badge: '未來趨勢 · 1 科 10 章',
-    desc: 'EEWH 綠建築評估、BIM 建築資訊模型、隔減震耐震新工法與永續韌性。',
+    badge: `未來趨勢 · 1 科 ${countChapters(['extensions'])} 章`,
+    desc: '營造構造細部、空間設計、BIM 參數化競圖、作品集論述與證照升學銜接。',
     slugs: ['extensions'],
   },
 ];

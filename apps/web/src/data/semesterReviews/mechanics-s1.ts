@@ -20,7 +20,7 @@ export const mechanicsS1Review: SemesterReviewData = {
     "spatial-force-systems"
   ],
   examAnalysis: {
-    examWeight: "佔專業科目（一）約 40% ~ 45%（每年度約 16~18 題/40 題）",
+    examWeight: "佔基礎工程力學約 40% ~ 45%（約佔專一 20% ~ 22%，約 8~9 題／40 題）",
     coreExamThemes: [
       "平面共點力平衡：拉密定理 (Lami's Theorem) 與正交分解法",
       "平面非共點力系：三力平衡必共點或平行性質、支承反力求解",

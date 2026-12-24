@@ -195,6 +195,7 @@ export default function ArchitectSkillConstellation() {
       {/* Main Single Subject Constellation Canvas */}
       <section className="space-y-4">
         <SubjectConstellationCanvas
+          key={currentSubject.subjectSlug}
           subjectSlug={currentSubject.subjectSlug}
           showTitleHeader={true}
         />

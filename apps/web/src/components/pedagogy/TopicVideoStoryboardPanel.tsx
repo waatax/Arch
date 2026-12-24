@@ -40,7 +40,7 @@ export default function TopicVideoStoryboardPanel({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-mono font-bold text-white shadow-2xs">
               <PlayCircle className="w-3.5 h-3.5" />
-              {primaryVideo?.episodeCode ?? episode.episodeCode}
+              {primaryVideo?.sequenceLabel ?? episode.episodeCode}
             </span>
             {primaryVideo?.youtubeUrl && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
@@ -112,7 +112,7 @@ export default function TopicVideoStoryboardPanel({
                 className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/25 px-2.5 py-1"
               >
                 <span className="font-mono font-bold text-amber-900 dark:text-amber-200">
-                  {extra.episodeCode}
+                  {extra.sequenceLabel}
                 </span>
                 <span className="text-slate-700 dark:text-slate-300 font-medium">
                   {extra.topicTitle}

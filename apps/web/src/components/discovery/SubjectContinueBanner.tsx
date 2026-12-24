@@ -72,8 +72,8 @@ export default function SubjectContinueBanner({ subject }: SubjectContinueBanner
 
           <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
             {status.hasStarted
-              ? `繼續研讀：第 ${status.targetIndex} 章【${status.targetTopic.title}】`
-              : `推薦首站：第 1 章【${status.targetTopic.title}】`}
+              ? `繼續研讀：第 ${status.targetIndex} 章【${status.targetTopic.title.replace(/^\d+\.\s*/, '')}】`
+              : `推薦首站：第 1 章【${status.targetTopic.title.replace(/^\d+\.\s*/, '')}】`}
           </h2>
 
           <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">

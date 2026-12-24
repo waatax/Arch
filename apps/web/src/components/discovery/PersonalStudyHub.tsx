@@ -101,7 +101,7 @@ export default function PersonalStudyHub() {
             </Link>
           ) : (
             <Link
-              href="/subjects/mechanics/units-and-vectors"
+              href="/subjects/mechanics/units-vectors"
               className="group flex flex-col justify-between p-4 rounded-2xl border border-blue-200 dark:border-blue-900/50 bg-blue-50/50 dark:bg-blue-950/20 hover:border-blue-400 transition-all sm:w-64"
             >
               <div>

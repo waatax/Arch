@@ -63,6 +63,7 @@ export default function VideosCatalogClient({ groups, stats }: VideosCatalogClie
           episodes = episodes.filter(
             (ep) =>
               ep.episodeCode.toLowerCase().includes(q) ||
+              ep.sequenceLabel.toLowerCase().includes(q) ||
               ep.topicTitle.toLowerCase().includes(q) ||
               ep.curriculumCode.toLowerCase().includes(q) ||
               ep.realLifeSummary.toLowerCase().includes(q) ||
@@ -102,7 +103,7 @@ export default function VideosCatalogClient({ groups, stats }: VideosCatalogClie
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="rounded-lg bg-slate-900 dark:bg-indigo-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
-                {ep.episodeCode}
+                {ep.sequenceLabel}
               </span>
               <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                 {ep.curriculumCode}
@@ -115,6 +116,9 @@ export default function VideosCatalogClient({ groups, stats }: VideosCatalogClie
                   統測補齊專章
                 </span>
               )}
+              <span className="rounded-md bg-slate-50 dark:bg-slate-800/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 dark:text-slate-500" title="YouTube 影片歸檔編號">
+                {ep.episodeCode}
+              </span>
             </div>
 
             {ep.youtubeUrl ? (

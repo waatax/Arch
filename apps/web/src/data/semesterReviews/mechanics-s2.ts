@@ -19,7 +19,7 @@ export const mechanicsS2Review: SemesterReviewData = {
     "plane-stress"
   ],
   examAnalysis: {
-    examWeight: "佔專業科目（一）約 55% ~ 60%（每年度約 22~24 題/40 題，為專一最高分核心區）",
+    examWeight: "佔基礎工程力學約 55% ~ 60%（約佔專一 28% ~ 30%，約 11~12 題／40 題，為力學高分核心區）",
     coreExamThemes: [
       "幾何形心與平行軸定理：組合斷面形心 ȳ = ∑(Ay)/∑A、平行軸定理 I = I_g + A·d²、斷面模數 Z = I/y",
       "平面桁架分析：零力桿 (Zero-Force Members) 兩大黃金口訣、節點法 (Method of Joints) 與截面法 (Method of Sections)",

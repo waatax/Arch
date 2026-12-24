@@ -52,14 +52,14 @@ export default function CurriculumPage() {
   ];
 
   const quickSearchTags = [
-    '剪力彎矩',
-    '莫爾圓',
-    '桁架零力桿',
+    '靜定樑',
+    '莫耳圓',
+    '平面桁架',
     '坍度試驗',
-    '水準儀閉合',
-    '第三角投影',
-    '透視消點',
-    '雙十鋼筋綁紮',
+    '水準儀',
+    '正投影',
+    '透視圖',
+    '綠建材',
     '三角函數',
   ];
 
@@ -87,10 +87,11 @@ export default function CurriculumPage() {
           : subject.topics;
 
       if (searchKeyword.trim()) {
-        const q = searchKeyword.toLowerCase().trim();
-        const matchesSubject = subject.title.toLowerCase().includes(q);
+        const normalize = (s: string) => s.toLowerCase().replace(/莫爾圓/g, '莫耳圓');
+        const q = normalize(searchKeyword.trim());
+        const matchesSubject = normalize(subject.title).includes(q);
         const matchesAnyTopic = candidateTopics.some(
-          (t) => t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)
+          (t) => normalize(t.title).includes(q) || normalize(t.desc).includes(q)
         );
         return matchesSubject || matchesAnyTopic;
       }
@@ -520,12 +521,15 @@ export default function CurriculumPage() {
                 ? subject.topics.filter((t) => t.gradeLevel === targetGradeFilter)
                 : subject.topics;
             const topicList = searchKeyword.trim()
-              ? gradeScopedTopics.filter(
-                  (t) =>
-                    t.title.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-                    t.desc.toLowerCase().includes(searchKeyword.toLowerCase()) ||
-                    subject.title.toLowerCase().includes(searchKeyword.toLowerCase())
-                )
+              ? gradeScopedTopics.filter((t) => {
+                  const normalize = (s: string) => s.toLowerCase().replace(/莫爾圓/g, '莫耳圓');
+                  const q = normalize(searchKeyword.trim());
+                  return (
+                    normalize(t.title).includes(q) ||
+                    normalize(t.desc).includes(q) ||
+                    normalize(subject.title).includes(q)
+                  );
+                })
               : gradeScopedTopics;
 
             if (topicList.length === 0) return null;
