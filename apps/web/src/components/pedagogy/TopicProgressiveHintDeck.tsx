@@ -104,10 +104,10 @@ export default function TopicProgressiveHintDeck({
           <div>
             <div className="flex items-center gap-2">
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/60 px-2 py-0.5 rounded">
-                均一漸進引導
+                漸進提示
               </span>
               <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                自主思考思考支架
+                自主思考支架
               </span>
             </div>
             <h4 className="font-serif text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5 flex items-center gap-2">
@@ -183,7 +183,7 @@ export default function TopicProgressiveHintDeck({
         )}
 
         <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-          均一教育心理學：先啟發概念，再列式計算，學習效果最佳。
+          先想清楚概念，再列式計算。
         </p>
       </div>
     </div>

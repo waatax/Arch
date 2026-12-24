@@ -577,7 +577,7 @@ export default function ComplexSentencesPage() {
                   </div>
 
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pt-1">
-                    <strong className="text-slate-800 dark:text-slate-200">🔍 名師解剖：</strong>
+                    <strong className="text-slate-800 dark:text-slate-200">🔍 句子拆解：</strong>
                     {trap.reason}
                   </p>
                 </div>
@@ -664,7 +664,7 @@ export default function ComplexSentencesPage() {
                   <div className="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900/60 p-4 space-y-2">
                     <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-300 font-bold text-xs">
                       <Lightbulb className="size-4" />
-                      名師詳解說明：
+                      詳解說明：
                     </div>
                     <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
                       {quizQuestions[quizIndex].explanation}

@@ -11,7 +11,6 @@ import {
   BookPlus,
   Building2,
   Check,
-  CircleCheckBig,
   Flame,
   Lightbulb,
   Maximize2,
@@ -30,15 +29,12 @@ import TopicExamCoverage from '@/components/pedagogy/TopicExamCoverage';
 import FatalTrapXRay from '@/components/pedagogy/FatalTrapXRay';
 import EliteMentalModel from '@/components/pedagogy/EliteMentalModel';
 import Step0Tooltip from '@/components/pedagogy/Step0Tooltip';
-import ExpertCouncilBanner from '@/components/pedagogy/ExpertCouncilBanner';
-import ExpertCouncilDeepMatrix from '@/components/pedagogy/ExpertCouncilDeepMatrix';
 import TopicInfographicCard from '@/components/pedagogy/TopicInfographicCard';
 import EnglishAudioHub from '@/components/pedagogy/EnglishAudioHub';
 import { PrintControls, PrintHandoutCover, PrintHandoutColophon } from '@/components/pedagogy/PrintHandout';
 import { getTopicRealLifeGuide } from '@/lib/pedagogy/realLifeHelpers';
 import { getTopicInterestHook } from '@/lib/pedagogy/interestHooks';
 import { getTopicDeepKnowledge } from '@/lib/pedagogy/topicKnowledgeExpander';
-import { getSevenIterationPacks } from '@/lib/pedagogy/sevenIterationEnrichment';
 import { buildDetailedSolution, buildPracticeHints } from '@/lib/pedagogy/solutionSteps';
 import { getLearningSources } from '@/lib/pedagogy/learningSources';
 import { buildExamWalkthrough, getMasteryLesson } from '@/lib/pedagogy/masteryLesson';
@@ -59,7 +55,6 @@ import TopicFeynmanExitCheck from '@/components/threeEngine/TopicFeynmanExitChec
 import MistakeNotebookModal from '@/components/pedagogy/MistakeNotebookModal';
 import { soundEngine } from '@/lib/audio/soundEffects';
 import { findStarByTopic } from '@/data/constellations/subjectConstellations';
-import TopicKnowledgeHighlights from '@/components/pedagogy/TopicKnowledgeHighlights';
 import TopicMasteryChecklist from '@/components/pedagogy/TopicMasteryChecklist';
 import TopicQuickNavigator from '@/components/pedagogy/TopicQuickNavigator';
 import TopicFormulaDrawerModal from '@/components/pedagogy/TopicFormulaDrawerModal';
@@ -115,6 +110,21 @@ export interface MappedExamQuestion {
   groupId?: string | null;
   groupTitle?: string | null;
   needsOriginal?: boolean;
+}
+
+/** 一個解題步驟：做法在上，理由（作者手寫或平衡／單位檢核）以小字接在下方。 */
+function SolutionStep({ step }: { step: string }) {
+  const [move, why] = step.split('｜為什麼：');
+  return (
+    <>
+      <MathText content={move} />
+      {why ? (
+        <div className="mt-0.5 border-l-2 border-blue-200 pl-2.5 text-[0.92em] text-slate-500 dark:border-blue-900 dark:text-slate-400">
+          <MathText content={`為什麼：${why}`} />
+        </div>
+      ) : null}
+    </>
+  );
 }
 
 const COLUMN_BADGE_MAP = {
@@ -208,10 +218,41 @@ export default function TopicPageLayout({
   const [visibleExamQuestionCount, setVisibleExamQuestionCount] = useState(5);
   const recordedExamIds = useRef(new Set<string>());
 
-  // Concept Progress Checkbox State
+  // Concept Progress Checkbox State & Interactive Concept Filter
   const [completedConcepts, setCompletedConcepts] = useState<Record<number, boolean>>({});
+  const [conceptFilter, setConceptFilter] = useState<'all' | 'concept' | 'fact' | 'procedure' | 'boost' | 'unchecked'>('all');
   const [copiedFormulaIndex, setCopiedFormulaIndex] = useState<number | null>(null);
   const [addedQBookIdx, setAddedQBookIdx] = useState<Record<number, boolean>>({});
+
+  const conceptFilterStats = useMemo(() => {
+    let concept = 0;
+    let fact = 0;
+    let procedure = 0;
+    let boost = 0;
+    let unchecked = 0;
+    topic.concepts.forEach((item, idx) => {
+      const col = classifyConceptColumn(item);
+      if (col === 'concept') concept++;
+      else if (col === 'fact') fact++;
+      else procedure++;
+      if (item.boost) boost++;
+      if (!completedConcepts[idx]) unchecked++;
+    });
+    return { total: topic.concepts.length, concept, fact, procedure, boost, unchecked };
+  }, [topic.concepts, completedConcepts]);
+
+  const filteredConceptEntries = useMemo(
+    () =>
+      topic.concepts
+        .map((concept, index) => ({ concept, index, columnType: classifyConceptColumn(concept) }))
+        .filter(({ concept, index, columnType }) => {
+          if (conceptFilter === 'all') return true;
+          if (conceptFilter === 'boost') return !!concept.boost;
+          if (conceptFilter === 'unchecked') return !completedConcepts[index];
+          return columnType === conceptFilter;
+        }),
+    [topic.concepts, conceptFilter, completedConcepts]
+  );
 
   // High-Res Image Lightbox State
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -416,15 +457,6 @@ export default function TopicPageLayout({
     setShowSolutionSteps((prev) => ({ ...prev, [index]: !prev[index] }));
   };
 
-  const [completedIterations, setCompletedIterations] = useState<Record<number, boolean>>({});
-  const toggleIterationProgress = (r: number) => {
-    setCompletedIterations((prev) => {
-      const next = { ...prev, [r]: !prev[r] };
-      if (next[r] && soundEnabled) soundEngine.playCorrectChime();
-      return next;
-    });
-  };
-
   const jumpTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -468,11 +500,6 @@ export default function TopicPageLayout({
         },
       }
     : baseDeepKnowledge;
-  const iterationPacks = getSevenIterationPacks(
-    subject.slug,
-    topic,
-    mappedExamQuestions.map((question) => question.excerpt)
-  );
   const masteryLesson = getMasteryLesson(subject.slug, topic, realLifeGuide);
   const isFastReview = learningMode === 'fast';
 
@@ -1004,7 +1031,6 @@ export default function TopicPageLayout({
               ['traps', '決策與陷阱'],
               ['practice', '自我演練'],
               ['exam-questions-section', '統測真題'],
-              ['seven-iterations', '七輪深化'],
               ['sources', '來源核對'],
             ].map(([id, label]) => (
               <button
@@ -1112,7 +1138,7 @@ export default function TopicPageLayout({
                 </div>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+              <div>
                 <aside className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 dark:border-indigo-900 dark:bg-indigo-950/25">
                   <div className="flex items-center gap-2">
                     <BookOpenCheck className="size-5 text-indigo-700 dark:text-indigo-300" aria-hidden="true" />
@@ -1121,20 +1147,6 @@ export default function TopicPageLayout({
                   <p className="mt-3 text-sm leading-7 text-indigo-950/80 dark:text-indigo-100/85">
                     {masteryLesson.curriculumAnchor}
                   </p>
-                </aside>
-                <aside className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900 dark:bg-emerald-950/25">
-                  <div className="flex items-center gap-2">
-                    <CircleCheckBig className="size-5 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
-                    <h3 className="font-bold text-emerald-950 dark:text-emerald-100">真正掌握的五項證據</h3>
-                  </div>
-                  <ul className="mt-3 space-y-2 text-xs leading-6 text-emerald-950/80 dark:text-emerald-100/85">
-                    {masteryLesson.masteryEvidence.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span aria-hidden="true">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </aside>
               </div>
             </section>
@@ -1285,11 +1297,56 @@ export default function TopicPageLayout({
             </div>
           </div>
 
-          {topic.concepts.map((concept, index) => {
+          {/* Interactive Concept Filter Bar (SSR renders all concepts by default) */}
+          <div
+            className="print:hidden flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-2 text-xs font-mono"
+            role="toolbar"
+            aria-label="核心觀念分類篩選"
+          >
+            <span className="px-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">快速篩選：</span>
+            {[
+              { id: 'all' as const, label: `全部 (${conceptFilterStats.total})` },
+              { id: 'concept' as const, label: `概念 (${conceptFilterStats.concept})` },
+              { id: 'fact' as const, label: `事實 (${conceptFilterStats.fact})` },
+              { id: 'procedure' as const, label: `程序 (${conceptFilterStats.procedure})` },
+              { id: 'boost' as const, label: `頂標加值 (${conceptFilterStats.boost})` },
+              { id: 'unchecked' as const, label: `尚未核對 (${conceptFilterStats.unchecked})` },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={conceptFilter === tab.id}
+                onClick={() => setConceptFilter(tab.id)}
+                className={`rounded-lg px-2.5 py-1 font-bold transition cursor-pointer ${
+                  conceptFilter === tab.id
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-slate-700'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {filteredConceptEntries.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 p-6 text-center space-y-2">
+              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                {conceptFilter === 'unchecked' ? '太棒了！本章所有核心觀念都已核對理解。' : '此分類目前沒有對應的觀念卡片。'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setConceptFilter('all')}
+                className="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition cursor-pointer"
+              >
+                顯示全部 {topic.concepts.length} 則觀念
+              </button>
+            </div>
+          ) : null}
+
+          {filteredConceptEntries.map(({ concept, index, columnType }) => {
             const isChecked = !!completedConcepts[index];
             const isHighlighted = !!highlightedMap[index];
             const attachedVisuals = visualsByConcept[index] ?? [];
-            const columnType = classifyConceptColumn(concept);
             const columnMeta = COLUMN_BADGE_MAP[columnType];
             const isInQBook =
               addedQBookIdx[index] ||
@@ -1460,10 +1517,6 @@ export default function TopicPageLayout({
                     <div className="mobile-scroll overflow-x-auto whitespace-pre-line font-mono text-base leading-relaxed text-slate-900 dark:text-white font-bold sm:text-lg">
                       <MathText content={concept.formula} />
                     </div>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      <strong>量綱防錯五步：</strong>
-                      寫出已知與未知 → 統一單位制 (m/mm, kN/N, MPa) → 選用主公式 → 代入計算 → 檢核正負號與物理合理性。
-                    </p>
                   </div>
                 ) : null}
 
@@ -1624,7 +1677,7 @@ export default function TopicPageLayout({
                   精選考點步驟化經典例題
                 </h2>
                 <p className="mt-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                  本頁共 {masteryQuestionCount} 題完整練習；每題至少五段推導與檢核。先自己列式再展開核對！
+                  本頁共 {masteryQuestionCount} 題附完整推導。先自己列式，再展開核對。
                 </p>
               </div>
               {isExamSubject ? (
@@ -1690,7 +1743,7 @@ export default function TopicPageLayout({
                           <ol className="space-y-2 pl-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                             {buildDetailedSolution(we).map((step) => (
                               <li key={step} className="list-decimal">
-                                <MathText content={step} />
+                                <SolutionStep step={step} />
                               </li>
                             ))}
                           </ol>
@@ -1918,7 +1971,7 @@ export default function TopicPageLayout({
                           <ol className="space-y-2.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                             {buildDetailedSolution(practice).map((step) => (
                               <li key={step} className="list-decimal">
-                                <MathText content={step} />
+                                <SolutionStep step={step} />
                               </li>
                             ))}
                           </ol>
@@ -2271,7 +2324,7 @@ export default function TopicPageLayout({
         />
 
         {/* ══════════════════════════════════════════════════════
-            STAGE 5: DEEPENING, VIDEO SUPPLEMENT, STANDARDS & 7 ITERATIONS
+            STAGE 5: DEEPENING, VIDEO SUPPLEMENT & STANDARDS
             (Moved secondary reference material here to protect first-pass cognitive load!)
             ══════════════════════════════════════════════════════ */}
         <div id="stage-advanced" className="scroll-mt-24 space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
@@ -2284,7 +2337,7 @@ export default function TopicPageLayout({
                 Stage 5 · Reference Supplement, Standards & Deepening
               </span>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                階段五 · 延伸補強、教學影音、規範標準與七輪深化
+                階段五 · 延伸補強、教學影音與規範標準
               </h2>
             </div>
           </div>
@@ -2372,13 +2425,6 @@ export default function TopicPageLayout({
             <CurricularLicensureMatrix subject={subject} topic={topic} />
           </div>
 
-          <TopicKnowledgeHighlights
-            subject={subject}
-            topic={topic}
-            deepKnowledge={deepKnowledge}
-            realLifeGuide={realLifeGuide}
-          />
-
           <TopicMasteryChecklist
             subject={subject}
             topic={topic}
@@ -2388,109 +2434,6 @@ export default function TopicPageLayout({
             isStarLit={isStarLit}
           />
 
-          <ExpertCouncilDeepMatrix subjectSlug={subject.slug} topic={topic} />
-
-          {/* Seven Iterations Deepening */}
-          <section
-            id="seven-iterations"
-            className="lesson-deferred-section scroll-mt-24 space-y-5"
-            aria-labelledby="seven-iterations-title"
-          >
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-violet-600 px-3 py-1 text-xs font-bold text-white">
-                  七輪深度精熟（依自身卡點選輪深化）
-                </span>
-                <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 px-3 py-1 rounded-full">
-                  七輪進度：{Object.values(completedIterations).filter(Boolean).length} / 7 輪完成
-                </span>
-              </div>
-              <h2 id="seven-iterations-title" className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-                從看懂到能遷移：七次有證據的深化
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {iterationPacks.map((pack) => {
-                const isDone = !!completedIterations[pack.iteration];
-                return (
-                  <details
-                    key={pack.iteration}
-                    className="group rounded-2xl border border-violet-200 bg-white shadow-xs open:border-violet-400 dark:border-violet-900 dark:bg-slate-900"
-                  >
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 p-4 sm:p-5">
-                      <span
-                        className={`flex size-9 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-bold text-white ${
-                          isDone ? 'bg-emerald-600' : 'bg-violet-600'
-                        }`}
-                      >
-                        {isDone ? '✓' : `R${pack.iteration}`}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="font-bold text-slate-900 dark:text-white block">{pack.title}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-slate-500 dark:text-slate-400">
-                          {pack.purpose}
-                        </span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toggleIterationProgress(pack.iteration);
-                        }}
-                        className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer ${
-                          isDone
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                            : 'bg-slate-100 text-slate-600 border border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-                        }`}
-                      >
-                        {isDone ? '✓ 已完成' : '標記完成'}
-                      </button>
-                      <span className="text-violet-600 transition-transform group-open:rotate-180" aria-hidden="true">
-                        ⌄
-                      </span>
-                    </summary>
-                    <div className="grid gap-4 border-t border-violet-100 p-4 sm:p-5 lg:grid-cols-[1.2fr_0.8fr] dark:border-violet-950">
-                      <div className="space-y-3">
-                        <ol className="space-y-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
-                          {pack.knowledgePoints.map((point, idx) => (
-                            <li key={point} className="flex gap-2">
-                              <span className="font-mono font-bold text-violet-600">{idx + 1}.</span>
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ol>
-                        <div className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950/30">
-                          <h3 className="mb-2 text-xs font-bold text-amber-900 dark:text-amber-200">引導問題</h3>
-                          <ul className="space-y-1.5 text-sm leading-6 text-amber-950 dark:text-amber-100">
-                            {pack.guidedQuestions.map((question) => (
-                              <li key={question}>• {question}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                      <aside className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 dark:border-blue-900 dark:bg-blue-950/30">
-                        <h3 className="mb-2 text-sm font-bold text-blue-900 dark:text-blue-200">五點理解檢核</h3>
-                        <ul className="space-y-2 text-xs leading-6 text-blue-950 dark:text-blue-100">
-                          {pack.qualityUpgrades.map((upgrade) => (
-                            <li key={upgrade} className="flex gap-2">
-                              <span aria-hidden="true">✓</span>
-                              <span>{upgrade}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </aside>
-                    </div>
-                  </details>
-                );
-              })}
-            </div>
-          </section>
-
-          <div className="print:hidden">
-            <ExpertCouncilBanner topicTitle={topic.title} />
-          </div>
         </div>
 
         {/* One-Sentence Mastery Recap & Official Sources */}

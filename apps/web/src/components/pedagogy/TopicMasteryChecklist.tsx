@@ -45,9 +45,9 @@ export default function TopicMasteryChecklist({
       id: 'formula-or-rule',
       category: hasFormula ? '公式與量綱' : '法規與標準',
       text: hasFormula
-        ? `能默寫主要計算公式，並能在解題時統一單位制（如 m, mm, N, kN, MPa）。`
+        ? `能默寫主要計算公式，並在代入前統一單位。`
         : `能精確掌握 ${deepKnowledge.cnsAndCodes.code} 之規範要旨與標準分類。`,
-      tip: hasFormula ? '注意長度與力的單位換算，避免因單位錯誤痛失分數！' : deepKnowledge.cnsAndCodes.title,
+      tip: hasFormula ? '算完後再檢查一次單位與數量級是否合理。' : deepKnowledge.cnsAndCodes.title,
     },
     {
       id: 'sop',

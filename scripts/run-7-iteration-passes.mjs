@@ -37,7 +37,6 @@ const core = exists('Local/core-specs/V6-Core.md')
   : (exists('V6-Core.md')
     ? read('V6-Core.md')
     : '全科全備 不得被設定為永久 0% 投入 自主選考至少 2 科 不得顯示任何「總分 / 700」');
-const sevenIterationSource = read('apps/web/src/lib/pedagogy/sevenIterationEnrichment.ts');
 const masterySource = read('apps/web/src/lib/pedagogy/masteryLesson.ts');
 const solutionSource = read('apps/web/src/lib/pedagogy/solutionSteps.ts');
 const learningSource = read('apps/web/src/lib/pedagogy/learningSources.ts');
@@ -56,16 +55,12 @@ const checks = [
 ];
 
 checks.push(
-  ['每輪至少新增 10% 教學單元', () => topics.every(({ topic }) => {
-    const baseline = topic.concepts.length + (topic.worked_examples?.length ?? 0) + (topic.practices?.length ?? (topic.practice ? 1 : 0));
-    return 6 >= Math.max(1, Math.ceil(baseline * 0.1));
-  }) && Array.from({ length: 7 }, (_, index) => `pack(${index + 1},`).every((token) => sevenIterationSource.includes(token))],
-  ['每輪至少五項品質優化', () => ['目標更清楚', '資訊更易讀', '認知負荷更低', '回饋更具體', '課綱與題目更緊密'].every((token) => sevenIterationSource.includes(token))],
-  ['七輪全頁路由與互動導覽', () => layout.includes('getSevenIterationPacks(') && layout.includes('iterationPacks.map((pack)') && layout.includes('id="seven-iterations"') && layout.includes("['seven-iterations'") && layout.includes('七輪深化')],
-  ['課綱能力與歷屆題證據', () => ['observe:', 'model:', 'verify:', 'transfer:', 'evidence:'].every((token) => sevenIterationSource.includes(token)) && sevenIterationSource.includes('mappedExamExcerpts[0]') && sevenIterationSource.includes('官方題目線索')],
+  ['無虛構專家背書', () => !/Expert Council|專家團隊審核|通過率 100%|台大學霸/.test(layout) && !exists('apps/web/src/lib/pedagogy/expertCouncil7x7.ts')],
+  ['無跨頁制式深化文字', () => !layout.includes('getSevenIterationPacks(') && !exists('apps/web/src/lib/pedagogy/sevenIterationEnrichment.ts')],
+  ['加深教材併入全部主題', () => read('apps/web/src/data/subjects.ts').includes('applyTopicDeepening(')],
   ['深入淺出單一教學路徑', () => ['plainStart', 'conceptBridge', 'curriculumAnchor', 'masteryEvidence'].every((token) => masterySource.includes(token)) && !/小學生版|國中生版/.test(layout + masterySource)],
   ['三個應用面與向量圖示', () => ['身邊', '現場', '決策'].every((token) => masterySource.includes(token)) && layout.includes('masteryLesson.applications.map') && ['Binoculars', 'Building2', 'Lightbulb', 'School'].every((token) => layout.includes(token))],
-  ['示範題逐步解釋原因', () => ['explainWhy', '先用白話重述', '畫出思考地圖', '｜為什麼：'].every((token) => solutionSource.includes(token))],
+  ['示範題逐步解釋原因', () => solutionSource.includes('｜為什麼：') && !/畫出思考地圖|解法回看|答案收束/.test(solutionSource)],
   ['真題六段深度解析', () => ['restate', 'clues', 'rule', 'correct', 'distractors', 'transfer'].every((token) => masterySource.includes(token) && layout.includes(`walkthrough.${token}`))],
   ['官方與教學研究來源', () => ['國家教育研究院', '技專校院入學測驗中心', 'Education Endowment Foundation', 'CAST UDL Guidelines'].every((token) => learningSource.includes(token))],
 );

@@ -728,7 +728,7 @@ export default function PhoneticsDictionaryPage() {
                 {showExplanation && (
                   <div className="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2 animate-fade-in-up">
                     <div className="flex items-center gap-1.5 font-bold text-xs text-teal-700 dark:text-teal-300">
-                      <HelpCircle className="size-4" /> 名師詳細解析：
+                      <HelpCircle className="size-4" /> 詳細解析：
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                       {quizQuestions[quizIndex].reason}

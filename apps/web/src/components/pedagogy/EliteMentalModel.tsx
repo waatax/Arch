@@ -25,14 +25,14 @@ export default function EliteMentalModel({ models, topicTitle }: EliteMentalMode
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
-                學霸思維透視鏡 · 降維打擊
+                解題心法
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-400/30">
-                <Sparkles className="size-3" /> 台大學霸解題視角
+                <Sparkles className="size-3" /> {models.length} 則
               </span>
             </div>
             <h3 id="elite-model-heading" className="font-serif text-lg sm:text-xl font-bold text-white">
-              {topicTitle} · 頂層心智模型與秒殺直覺
+              {topicTitle}：更快、更穩的想法
             </h3>
           </div>
         </div>
@@ -41,15 +41,15 @@ export default function EliteMentalModel({ models, topicTitle }: EliteMentalMode
           onClick={() => setIsExpanded(!isExpanded)}
           className="flex items-center gap-1.5 text-xs font-bold text-amber-300/80 hover:text-amber-200 transition-colors cursor-pointer px-3 py-1.5 rounded-xl border border-amber-500/30 bg-amber-950/40 hover:bg-amber-900/50"
           aria-expanded={isExpanded}
-          aria-label={isExpanded ? '收合學霸思維' : '展開學霸思維'}
+          aria-label={isExpanded ? '收合解題心法' : '展開解題心法'}
         >
-          <span>{isExpanded ? '收合心法' : '解鎖學霸心法'}</span>
+          <span>{isExpanded ? '收合心法' : '展開心法'}</span>
           <ChevronDown className={`size-4 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
         </button>
       </div>
 
       <p className="text-xs text-slate-300/90 leading-relaxed">
-        台大/建北學霸讀書不是死背公式，而是建立「極端值驗算法」、「量綱同性原理」與「第一性原理直覺」。看懂標準解法後，點開查看如何將題目降維秒殺。
+        先看懂上面的標準解法，再展開比較這裡的想法省下哪幾步、在什麼條件下才能用。
       </p>
 
       {isExpanded && (

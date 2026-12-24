@@ -596,7 +596,7 @@ export default function BasicTensesPassivePage() {
                     <div className="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 p-4 flex items-start gap-3">
                       <Lightbulb className="size-5 text-amber-600 shrink-0 mt-0.5" />
                       <div className="text-xs leading-relaxed text-amber-950 dark:text-amber-200">
-                        <strong className="font-bold block mb-0.5">💡 大師名師點撥：</strong>
+                        <strong className="font-bold block mb-0.5">💡 重點提醒：</strong>
                         {current.proTip}
                       </div>
                     </div>
@@ -737,7 +737,7 @@ export default function BasicTensesPassivePage() {
                   <div className="rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 p-4 space-y-2">
                     <div className="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold text-xs">
                       <Lightbulb className="size-4" />
-                      名師詳解說明：
+                      詳解說明：
                     </div>
                     <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
                       {quizQuestions[quizIndex].explanation}

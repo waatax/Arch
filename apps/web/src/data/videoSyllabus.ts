@@ -85,7 +85,7 @@ export const VIDEO_PRODUCTION_SPEC = {
       partNumber: 3,
       timeRange: '5:30 – 6:45',
       durationSec: 75,
-      title: 'Part 3｜考場致命陷阱 × 名師秒殺心智模型',
+      title: 'Part 3｜考場致命陷阱 × 解題心智模型',
       goal: '紅綠雙欄對照考生最常踩雷的錯誤直覺（Fatal Traps），植入一句話秒殺心法（Elite Mental Model）。',
     },
     {
@@ -196,12 +196,12 @@ export function buildTopicVideoEpisode(
       timeRange: '6:40 – 8:30',
       durationSec: 110,
       stageTitle: '應用變化與條件變形 × 致命陷阱與秒殺心法',
-      visualCue: '【條件變形矩陣＋紅綠 X 光排雷卡】拆解 3 大工程與考場應用變化（條件改變如何切換模型），並並列考生高頻致命陷阱與名師秒殺心智模型。',
+      visualCue: '【條件變形矩陣＋紅綠 X 光排雷卡】拆解 3 大工程與考場應用變化（條件改變如何切換模型），並並列考生高頻致命陷阱與解題心智模型。',
       narrationFocus: `當條件一變怎麼解？逐一演練 ${variations.length} 種應用變化與破題口訣「${deep.examTrend.killerTrick}」，再徹底排雷致命陷阱。`,
       keyElements: [
         ...variations.slice(0, 3).map((v, i) => `應用變化 ${i + 1}：${v}`),
         fatalTrapSummary,
-        `💡 名師心法：${mentalModelSummary}`,
+        `💡 解題心法：${mentalModelSummary}`,
       ],
     },
     {

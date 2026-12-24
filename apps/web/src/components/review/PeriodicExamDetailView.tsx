@@ -1809,13 +1809,13 @@ export default function PeriodicExamDetailView({ plan }: Props) {
             </span>
           </div>
 
-          {/* 若有名師零基礎逐步示範題 (workedExamples) */}
+          {/* 若有零基礎逐步示範題 (workedExamples) */}
           {plan.workedExamples && plan.workedExamples.length > 0 && (
             <div className="space-y-5">
               <div className="text-xs font-mono font-bold text-emerald-900 bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-300 flex items-center justify-between shadow-xs">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-emerald-600" />
-                  <span>【名師示範】零基礎破題思維與逐步計算大題（共 {plan.workedExamples.length} 題）</span>
+                  <span>【逐步示範】零基礎破題思維與逐步計算大題（共 {plan.workedExamples.length} 題）</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button

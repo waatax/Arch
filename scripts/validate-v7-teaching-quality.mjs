@@ -22,7 +22,7 @@ const topics = subjects.flatMap((subject) => subject.topics.map((topic) => ({ su
 const layout = read('apps/web/src/components/TopicPageLayout.tsx');
 const mastery = read('apps/web/src/lib/pedagogy/masteryLesson.ts');
 const solutions = read('apps/web/src/lib/pedagogy/solutionSteps.ts');
-const iterations = read('apps/web/src/lib/pedagogy/sevenIterationEnrichment.ts');
+const deepening = read('scripts/validate-topic-deepening.mjs');
 const sources = read('apps/web/src/lib/pedagogy/learningSources.ts');
 const failures = [];
 const check = (label, result) => {
@@ -49,10 +49,10 @@ check('白話到正式課綱四步橋接', ['plainStart', 'curriculumAnchor', 'c
 check('每頁三個應用面範例', mastery.includes('applications: [') && ['身邊', '現場', '決策'].every((token) => mastery.includes(token)) && layout.includes('masteryLesson.applications.map'));
 check('向量教學圖示與替代語意', ['Binoculars', 'BookOpenCheck', 'Building2', 'Lightbulb', 'School', 'SearchCheck'].every((token) => layout.includes(token)) && layout.includes('aria-hidden="true"'));
 check('五項可觀察精熟證據', ['不看課文', '能畫圖', '能完成一題', '能判斷一個錯誤', '遇到歷屆題'].every((token) => mastery.includes(token)));
-check('示範題逐步說明為什麼', ['explainWhy', '先用白話重述', '畫出思考地圖', '｜為什麼：', '放回現實檢核'].every((token) => solutions.includes(token)));
+check('示範題呈現作者步驟與理由，且無制式填充句', solutions.includes('｜為什麼：') && layout.includes('<SolutionStep') && !/畫出思考地圖|解法回看|答案收束|共用檢核提示/.test(solutions));
 check('歷屆題六段深度解析', ['restate', 'clues', 'rule', 'correct', 'distractors', 'transfer'].every((token) => mastery.includes(token) && layout.includes(`walkthrough.${token}`)));
 check('干擾選項不冒充官方解析', mastery.includes('不是官方答案') && layout.includes('官方標準答案'));
-check('七輪各有不同教學焦點', Array.from({ length: 7 }, (_, index) => `pack(${index + 1},`).every((token) => iterations.includes(token)));
+check('加深教材的數值由驗證器重算', deepening.includes('Function(') && deepening.includes('checks'));
 check('官方課綱與官方題本來源', ['國家教育研究院', '技專校院入學測驗中心', '官方命題依據', '官方歷屆題'].every((token) => sources.includes(token)));
 check('研究支持逐步示範與多重表徵', ['Education Endowment Foundation', 'CAST UDL Guidelines', '教學設計依據'].every((token) => sources.includes(token)));
 check('每頁狀態完成且路由唯一', topics.every(({ topic }) => topic.status === 'done') && new Set(topics.map(({ subject, topic }) => `${subject.slug}/${topic.slug}`)).size === topics.length);

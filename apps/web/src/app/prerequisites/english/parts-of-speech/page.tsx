@@ -931,7 +931,7 @@ export default function PartsOfSpeechPage() {
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
                   {quizScore >= 5
-                    ? '太優秀了！你已經具備統測英文名師等級的「詞性秒殺力」，克漏字填空再也難不倒你！'
+                    ? '太優秀了！你已經掌握「詞性秒殺力」，克漏字填空再也難不倒你！'
                     : '很棒的練習！詞性反射神經需要持續鍛鍊，隨時回顧上面的「字尾秒殺表」與「積木車廂架構」，保證大幅提升答題速度！'}
                 </p>
 

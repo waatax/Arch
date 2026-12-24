@@ -22,16 +22,10 @@ export default function Footer() {
               面向台灣高工建築科學生的開放學習基地。整合 108 課綱技術型高中土木與建築群大綱、大學 5 年制建築學士 (B.Arch) 課綱、四技二專統測歷屆 925 道全真題、動態圖解實驗室、營造工程現場檢驗手冊與本機優先的無障礙自主學習架構。
             </p>
             <div className="rounded-xl border border-emerald-200/50 bg-emerald-50/50 p-3 dark:border-emerald-900/30 dark:bg-emerald-950/20">
-              <p className="mb-2 text-[10px] font-bold tracking-wider text-emerald-800 dark:text-emerald-400">7 大領域專家團隊品質背書 (EXPERT COUNCIL VERIFIED)</p>
-              <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-emerald-700 dark:text-emerald-500">
-                <span>E1: 課綱與升學策劃</span>
-                <span>E2: 工程力學與材料審核</span>
-                <span>E3: 技術高中現場教學</span>
-                <span>E4: 認知科學與數位評量</span>
-                <span>E5: 全端與極致離線架構</span>
-                <span>E6: Android 性能體驗</span>
-                <span className="col-span-2">E7: 建築美學與無障礙 WCAG 2.2 AA</span>
-              </div>
+              <p className="mb-1 text-xs font-bold text-emerald-800 dark:text-emerald-400">內容怎麼查核</p>
+              <p className="text-xs leading-relaxed text-emerald-800 dark:text-emerald-400">
+                加深教材的數值答案由程式重新計算核對。本站內容尚未經學校教師審定，若與課本、老師或現行法規不同，請以後者為準。
+              </p>
             </div>
             <div className="flex flex-wrap gap-2 text-xs font-mono">
               <span className="px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-slate-600 dark:text-slate-400">

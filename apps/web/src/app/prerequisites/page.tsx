@@ -368,7 +368,7 @@ export default function PrerequisitesHubPage() {
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/30 border border-amber-200/80 dark:border-amber-900/60 space-y-4">
           <div className="flex items-center gap-2.5 text-amber-900 dark:text-amber-200 font-extrabold text-base">
             <Lightbulb className="size-5 text-amber-600 dark:text-amber-400" />
-            <span>為什麼需要 Step-0 先備跳板？（教育心理學與名師設計理念）</span>
+            <span>為什麼需要 Step-0 先備跳板？（學習心理學與設計理念）</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
             <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/60 dark:border-amber-900/60 space-y-1">
@@ -390,7 +390,7 @@ export default function PrerequisitesHubPage() {
                 <CheckCircle2 className="size-3.5 text-emerald-600" />
                 <span>3. 雙向回憶與閉環回饋</span>
               </div>
-              <p>每個先備頁面均附設名師隨堂實戰測驗與名師思路解剖，確認掌握後一鍵跳轉核心課綱，學習成就感滿分！</p>
+              <p>每個先備頁面均附設隨堂測驗與解題思路拆解，確認掌握後一鍵跳轉核心課綱，學習成就感滿分！</p>
             </div>
           </div>
         </div>

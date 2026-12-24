@@ -564,7 +564,7 @@ export default function ArchitecturePathwayPage() {
                   </div>
                   <div className="border-t border-slate-200 dark:border-slate-800 pt-2 space-y-1">
                     <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider font-bold block">
-                      推薦名師經典書目
+                      延伸閱讀書目
                     </span>
                     <ul className="space-y-1 text-[11px] text-slate-600 dark:text-slate-400">
                       {currentPathwaySubject.recommendedBooks.map((book, bIdx) => (

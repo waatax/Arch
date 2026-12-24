@@ -1176,20 +1176,7 @@ html.arch-lite .bg-blueprint-subtle {
     max-height: none !important;
   }
 
-  /* 知識亮點與掌握度檢核紙本最佳化 */
-  .knowledge-highlights-card {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-    border: 0.8pt solid #d97706 !important;
-    background: #fffbeb !important;
-    padding: 8pt 10pt !important;
-    margin: 8pt 0 12pt !important;
-  }
-  .knowledge-highlights-card article {
-    border: 0.5pt solid #cbd5e1 !important;
-    padding: 5pt 7pt !important;
-    background: #ffffff !important;
-  }
+  /* 掌握度檢核紙本最佳化 */
   .mastery-checklist {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
@@ -1218,7 +1205,6 @@ html.arch-lite .bg-blueprint-subtle {
 
   /* ══ 模式三：題目練習卷（只留題目與作答欄） ══ */
   html[data-print-mode="quiz"] #interest-hook,
-  html[data-print-mode="quiz"] #knowledge-highlights,
   html[data-print-mode="quiz"] #application-mastery,
   html[data-print-mode="quiz"] #seven-iterations,
   html[data-print-mode="quiz"] #principles,

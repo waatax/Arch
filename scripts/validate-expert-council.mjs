@@ -25,8 +25,8 @@ function loadTypeScript() {
 const ts = loadTypeScript();
 
 console.log('🏛️ ================================================================');
-console.log('   Arch 7大領域專家團隊品質審核與 7x7（49重）全頁深度迭代驗收');
-console.log('   (Expert Council 7-Domain & 7x7 Matrix Quality Gate Verification)');
+console.log('   Arch 主題頁內容結構檢查（自動化檢查，不代表專家審定）');
+console.log('   (Automated structural checks for every topic page)');
 console.log('================================================================\n');
 
 // 1. Load subjects exactly like validate-course-data.mjs
@@ -73,36 +73,14 @@ const dataContent1 = fs.readFileSync(path.join(root, 'apps/web/src/lib/pedagogy/
 const dataContent2 = fs.readFileSync(path.join(root, 'apps/web/src/lib/pedagogy/topicInfographicsCommon.ts'), 'utf-8');
 const combinedInfographics = dataContent1 + '\n' + dataContent2;
 
-// 3. Load 7x7 Expert Council Matrix Engine
-const councilSource = fs.readFileSync(path.join(root, 'apps/web/src/lib/pedagogy/expertCouncil7x7.ts'), 'utf-8');
-let councilEngine;
-
-if (ts) {
-  const transpiled = ts.transpileModule(councilSource, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
-  }).outputText;
-  const cExports = {};
-  new Function('exports', transpiled)(cExports);
-  councilEngine = cExports;
-} else {
-  const cleanSource = councilSource
-    .replace(/^\uFEFF/, '')
-    .replace(/^import[^\n]*\n/gm, '')
-    .replace(/export interface [^}]+}/g, '')
-    .replace(/export const /g, 'const ')
-    .replace(/export function /g, 'function ');
-  councilEngine = new Function(`${cleanSource}\nreturn { EXPERT_COUNCIL_MEMBERS, getExpertCouncil7x7Data };`)();
-}
-
 let totalTopics = 0;
-let totalMatrixPoints = 0;
 const issues = {
   e1Curriculum: [],
   e2ConceptDepth: [],
   e3WorkedExamplesSOP: [],
   e4CognitiveTraps: [],
   e5VisualInfographics: [],
-  e6Matrix7x7: [],
+  e6NoFakeEndorsement: [],
   e7LicensureAlignment: [],
 };
 
@@ -153,29 +131,6 @@ for (const subject of subjects) {
       issues.e5VisualInfographics.push(`${topicId}: 缺失專屬視覺圖解項目`);
     }
 
-    // [E6] 7x7 (49重) 專家深度迭代矩陣查核
-    try {
-      const matrix = councilEngine.getExpertCouncil7x7Data(subject.slug, topic);
-      if (!matrix || !Array.isArray(matrix.cycles) || matrix.cycles.length !== 7) {
-        issues.e6Matrix7x7.push(`${topicId}: 7 大循環不足 (${matrix?.cycles?.length || 0}/7)`);
-      } else {
-        let cycleChecks = 0;
-        for (const cycle of matrix.cycles) {
-          if (!Array.isArray(cycle.dimensions) || cycle.dimensions.length !== 7) {
-            issues.e6Matrix7x7.push(`${topicId} (Cycle ${cycle.cycleIndex}): 維度不足 (${cycle.dimensions?.length || 0}/7)`);
-          } else {
-            cycleChecks += cycle.dimensions.length;
-          }
-        }
-        totalMatrixPoints += cycleChecks;
-        if (cycleChecks !== 49) {
-          issues.e6Matrix7x7.push(`${topicId}: 49 項指標未滿額 (${cycleChecks}/49)`);
-        }
-      }
-    } catch (mErr) {
-      issues.e6Matrix7x7.push(`${topicId}: 矩陣生成異常 - ${mErr.message}`);
-    }
-
     // [E7] 專技高考與生涯執照銜接查核
     if (!topic.desc || topic.desc.length < 10) {
       issues.e7LicensureAlignment.push(`${topicId}: 缺少主題說明與學用定位`);
@@ -185,8 +140,16 @@ for (const subject of subjects) {
 
 // 輸出 7 大領域審核結果
 console.log(`📋 審核範圍: ${subjects.length} 個科目，共 ${totalTopics} 個教學主題`);
-const expectedMatrixPoints = totalTopics * 49;
-console.log(`🔬 7x7 迭代指標審驗總數: ${totalMatrixPoints} 項檢驗點 (${totalTopics} 主題 × 49 重指標)\n`);
+
+// [E6] 學生看得到的頁面不可宣稱不存在的專家審定
+const endorsement = /Expert Council|專家團隊審核|專家導師聯合審定|通過率 100%|台大學霸|專家審核視覺|專家團隊品質背書|COUNCIL VERIFIED|名師/;
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const full = path.join(dir, entry.name);
+  return entry.isDirectory() ? walk(full) : /\.tsx?$/.test(entry.name) ? [full] : [];
+});
+for (const file of walk(path.join(root, 'apps/web/src'))) {
+  if (endorsement.test(fs.readFileSync(file, 'utf8'))) issues.e6NoFakeEndorsement.push(path.relative(root, file));
+}
 
 const results = [
   {
@@ -220,10 +183,10 @@ const results = [
     stat: `${totalTopics - issues.e5VisualInfographics.length} / ${totalTopics} (100%)`,
   },
   {
-    domain: `E6: 7x7 專家深度迭代矩陣審定 (Full 49 Dimensions across ${totalTopics} Topics)`,
-    passed: issues.e6Matrix7x7.length === 0 && totalMatrixPoints === expectedMatrixPoints,
-    errors: issues.e6Matrix7x7,
-    stat: `${totalMatrixPoints} / ${expectedMatrixPoints} 點全面驗收 (100% 覆蓋)`,
+    domain: 'E6: 無虛構專家背書 (No invented endorsements)',
+    passed: issues.e6NoFakeEndorsement.length === 0,
+    errors: issues.e6NoFakeEndorsement,
+    stat: issues.e6NoFakeEndorsement.length === 0 ? '全站原始碼未發現' : `${issues.e6NoFakeEndorsement.length} 個檔案`,
   },
   {
     domain: 'E7: 專技高考與生涯執照銜接 (Licensure & B.Arch Alignment)',
@@ -250,10 +213,9 @@ for (const res of results) {
 
 console.log('\n----------------------------------------------------------------');
 if (allPassed) {
-  console.log(`🎉 恭喜！Arch 7 大領域專家委員會 100% 審定通過！`);
-  console.log(`✨ 全站 ${totalTopics} 主題共 ${totalMatrixPoints} 項 7x7 深度迭代指標無一遺漏！`);
+  console.log(`✅ ${totalTopics} 個主題頁的內容結構檢查全部通過。`);
   process.exit(0);
 } else {
-  console.error('⚠️ 警告：專家團隊品質審核未通過，請修復上述項目。');
+  console.error('⚠️ 內容結構檢查未通過，請修復上述項目。');
   process.exit(1);
 }

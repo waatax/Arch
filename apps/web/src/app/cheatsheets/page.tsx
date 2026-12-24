@@ -25,6 +25,7 @@ interface FormulaCard {
   id: string;
   category: 'mechanics' | 'materials' | 'surveying' | 'drafting' | 'math' | 'english';
   subjectName: string;
+  topicHref?: string;
   title: string;
   formula: string;
   variables: Array<{ symbol: string; meaning: string; unit: string }>;
@@ -40,6 +41,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'm1',
     category: 'mechanics',
     subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/force-equilibrium',
     title: '靜力平衡方程式 (Equilibrium Equations)',
     formula: '∑Fx = 0, ∑Fy = 0, ∑M = 0',
     variables: [
@@ -56,6 +58,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'm2',
     category: 'mechanics',
     subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/stress-strain',
     title: '虎克定律與軸向桿件伸長量 (Axial Deformation)',
     formula: 'ΔL = (P · L) / (E · A)',
     variables: [
@@ -74,6 +77,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'm3',
     category: 'mechanics',
     subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/stress-strain',
     title: '梁之最大彎曲正應力 (Flexural Stress Formula)',
     formula: 'σ_max = (M · y) / I = M / S',
     variables: [
@@ -92,6 +96,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'm4',
     category: 'mechanics',
     subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/shear-properties',
     title: '矩形梁之最大橫向剪應力 (Beam Shear Stress)',
     formula: 'τ_max = 1.5 · (V / A) = 3V / 2bh',
     variables: [
@@ -122,6 +127,60 @@ const cheatsheetData: FormulaCard[] = [
     examTips: '有效長度係數 K：兩端鉸接 K=1.0；兩端固定 K=0.5；一端固定一端鉸接 K=0.7；一端固定一端自由 K=2.0。',
     caution: '挫屈永遠沿「慣性矩最小的弱軸」方向發生，計算必須取 I_min。',
     latexCopy: 'P_{cr} = \\frac{\\pi^2 E I}{(K L)^2}',
+    topicHref: '/subjects/mechanics/structural-failures',
+  },
+  {
+    id: 'm6',
+    category: 'mechanics',
+    subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/plane-stress',
+    title: '平面應力莫爾圓主應力與最大剪應力 (Mohr\'s Circle)',
+    formula: 'σ₁,₂ = (σx+σy)/2 ± √[((σx-σy)/2)² + τxy²], τ_max = R',
+    variables: [
+      { symbol: 'C', meaning: '莫爾圓圓心平均正應力 (σx + σy) / 2', unit: 'MPa' },
+      { symbol: 'R', meaning: '莫爾圓半徑，數值恆等於面內最大剪應力 τ_max', unit: 'MPa' },
+      { symbol: 'σ₁, σ₂', meaning: '最大與最小主應力（所在主平面上剪應力為零）', unit: 'MPa' },
+      { symbol: '2θp', meaning: '莫爾圓上轉角恆為實體微元轉角 θ 的 2 倍', unit: '度' },
+    ],
+    examFrequency: 5,
+    examTips: '先畫出 X(σx, τxy) 與 Y(σy, -τxy) 兩點定出直徑與圓心 C，用 3-4-5 或 5-12-13 勾股三角形即可秒得半徑 R 與主應力。',
+    caution: '單軸拉伸（σy=0, τxy=0）時最大剪應力發生於 45° 斜面，大小為 σx/2；純剪狀態主應力為 +τ 與 -τ。',
+    latexCopy: '\\sigma_{1,2} = \\frac{\\sigma_x + \\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}, \\quad \\tau_{\\max} = R',
+  },
+  {
+    id: 'm7',
+    category: 'mechanics',
+    subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/centroid',
+    title: '平行軸定理與基本截面慣性矩 (Parallel-Axis & Inertia)',
+    formula: 'Ix = Ixc + A·d², I_rect = bh³/12, I_circle = πd⁴/64',
+    variables: [
+      { symbol: 'Ixc', meaning: '截面對於自身形心軸的慣性矩（恆為所有平行軸中最小）', unit: 'mm⁴ 或 cm⁴' },
+      { symbol: 'A', meaning: '分塊截面積', unit: 'mm² 或 cm²' },
+      { symbol: 'd', meaning: '分塊形心軸至目標參考軸（或組合形心軸）之垂直距離', unit: 'mm 或 cm' },
+      { symbol: 'r = √(I/A)', meaning: '迴轉半徑（控制長柱細長比 λ = KL/r）', unit: 'mm 或 cm' },
+    ],
+    examFrequency: 5,
+    examTips: '求 T 型或 I 型組合梁慣性矩固定兩步驟：先用 ȳ = Σ(Ai·yi)/ΣAi 定出組合形心軸，再逐塊套用 Ixc + Ai·di² 累加。',
+    caution: '絕對不可從一條非形心軸（如底邊）直接跳到另一條非形心軸！必須先退回形心軸 Ixc 再平移。',
+    latexCopy: 'I_x = I_{xc} + A d^2, \\quad I_{\\text{rect}} = \\frac{bh^3}{12}, \\quad I_{\\text{circle}} = \\frac{\\pi d^4}{64}',
+  },
+  {
+    id: 'm8',
+    category: 'mechanics',
+    subjectName: '專業（一）工程力學',
+    topicHref: '/subjects/mechanics/beam',
+    title: '靜定梁典型最大剪力與彎矩速查 (Beam SFD/BMD Extremes)',
+    formula: '簡支集中 PL/4 | 簡支均布 wL²/8 | 懸臂集中 PL | 懸臂均布 wL²/2',
+    variables: [
+      { symbol: 'V_max', meaning: '最大剪力（簡支 P/2 或 wL/2；懸臂 P 或 wL）', unit: 'kN' },
+      { symbol: 'M_max', meaning: '最大彎矩（發生於剪力 V = 0 或固定端處）', unit: 'kN·m' },
+      { symbol: 'dV/dx = -w', meaning: '剪力圖斜率等於載重強度；彎矩圖斜率 dM/dx = V', unit: '微分關係' },
+    ],
+    examFrequency: 5,
+    examTips: '口訣：「載重降一次、剪力畫直線、彎矩畫拋物線；剪力過零點必出彎矩極值」。均布載重簡支梁最大彎矩 wL²/8 每年必用。',
+    caution: '懸臂梁承受向下載重時全梁皆為負彎矩（頂部受拉、底部受壓），主筋應配置於梁頂部！',
+    latexCopy: 'M_{\\text{SS,P}} = \\frac{PL}{4}, \\; M_{\\text{SS,w}} = \\frac{wL^2}{8}, \\; M_{\\text{CB,P}} = PL, \\; M_{\\text{CB,w}} = \\frac{wL^2}{2}',
   },
 
   // --- Materials ---
@@ -129,6 +188,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'mat1',
     category: 'materials',
     subjectName: '專業（一）材料與試驗',
+    topicHref: '/subjects/materials/concrete',
     title: '混凝土水灰比與強度法則 (Abrams Water-Cement Ratio)',
     formula: 'W/C = 水重量 / 水泥重量, fc\' ∝ 1 / (W/C)',
     variables: [
@@ -154,6 +214,43 @@ const cheatsheetData: FormulaCard[] = [
     examTips: '標準細骨材（砂）之 FM 值規範通常介於 2.3 ~ 3.1 之間；粗骨材 FM 通常在 6.0 ~ 8.0 之間。',
     caution: '計算時包含 7 個標準篩（不含底盤），務必注意是「累積留存」而非各篩單獨留存。',
     latexCopy: '\\text{FM} = \\frac{\\sum (\\text{Cumulative Retained \\%})}{100}',
+    topicHref: '/subjects/materials/concrete',
+  },
+  {
+    id: 'mat3',
+    category: 'materials',
+    subjectName: '專業（一）材料與試驗',
+    topicHref: '/subjects/materials/basic-properties',
+    title: '粒料面乾內飽和 (SSD) 含水率與拌合用水修正',
+    formula: '吸水率 A = (W_SSD - W_OD)/W_OD | 表面含水率 Ws = (W_wet - W_SSD)/W_SSD',
+    variables: [
+      { symbol: 'W_OD', meaning: '105°C 烘乾至恆重之絕乾重（計算吸水率之分母）', unit: 'g' },
+      { symbol: 'W_SSD', meaning: '面乾內飽和重（混凝土配比設計標準基準重）', unit: 'g' },
+      { symbol: 'W_wet', meaning: '現場濕潤粒料實測總重', unit: 'g' },
+      { symbol: '有效吸水', meaning: '當現場粒料為氣乾狀態時，拌合水須額外補足其缺水量', unit: 'kg/m³' },
+    ],
+    examFrequency: 5,
+    examTips: '工地粒料過濕（含表面水）須「減水加料」；粒料過乾（低於 SSD）須「加水減料」，才能守住設計水灰比 W/C。',
+    caution: '嚴格區分分母：吸水率以烘乾重 W_OD 為分母，表面含水率（有效含水率）則以面乾內飽和重 W_SSD 為分母！',
+    latexCopy: 'A = \\frac{W_{\\text{SSD}} - W_{\\text{OD}}}{W_{\\text{OD}}}, \\quad W_s = \\frac{W_{\\text{wet}} - W_{\\text{SSD}}}{W_{\\text{SSD}}}',
+  },
+  {
+    id: 'mat4',
+    category: 'materials',
+    subjectName: '專業（一）材料與試驗',
+    topicHref: '/subjects/materials/cement-composition',
+    title: '卜特蘭水泥四大礦物 (C₃S / C₂S / C₃A / C₄AF) 特性對照',
+    formula: '早強 C₃S | 晚強低熱 C₂S | 最快放熱怕硫 C₃A | 顯色助熔 C₄AF',
+    variables: [
+      { symbol: 'C₃S (矽酸三鈣)', meaning: '含量約 50%，主導 7~28 天早期強度，水化快、放熱次高', unit: '主力強度' },
+      { symbol: 'C₂S (矽酸二鈣)', meaning: '含量約 25%，主導 28 天後晚期強度，水化熱最低（第 IV 型最多）', unit: '低熱晚強' },
+      { symbol: 'C₃A (鋁酸三鈣)', meaning: '水化最快、放熱最大、最易受硫酸鹽侵蝕（第 V 型須 ≤ 5%）', unit: '放熱/抗硫瓶頸' },
+      { symbol: 'C₄AF (鐵鋁酸四鈣)', meaning: '決定水泥呈灰綠色，白水泥即大幅降低氧化鐵含量', unit: '呈色助熔' },
+    ],
+    examFrequency: 5,
+    examTips: '連結 CNS 61 五型水泥：早強第 III 型提高 C₃S；巨積低熱第 IV 型提高 C₂S；海港抗硫酸鹽第 V 型嚴限 C₃A ≤ 5%。',
+    caution: '石膏 (CaSO₄·2H₂O) 係為抑制 C₃A 瞬間閃凝而添加（約 3~5%），但過量反而會造成硬化後體積膨脹龜裂。',
+    latexCopy: '\\text{C}_3\\text{S (Early)} \\; | \\; \\text{C}_2\\text{S (Late/Low Heat)} \\; | \\; \\text{C}_3\\text{A (Fast/Sulfate Weak)}',
   },
 
   // --- Surveying ---
@@ -161,6 +258,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 's1',
     category: 'surveying',
     subjectName: '專業（二）測量實習',
+    topicHref: '/subjects/surveying/elevation-and-leveling',
     title: '水準測量儀高法與高差法 (Leveling HI & Rise/Fall)',
     formula: 'HI = Elev_A + BS, Elev_B = HI - FS, ΔH = BS - FS',
     variables: [
@@ -189,6 +287,42 @@ const cheatsheetData: FormulaCard[] = [
     examTips: '羅盤儀法則假設「測角與量距之精度相當」，各邊之坐標改正量與「該邊邊長佔總周長之比例」成正比。',
     caution: '改正數正負號永遠與閉合差符號相反（即 - W）。',
     latexCopy: 'C_{\\Delta x_i} = - \\frac{L_i}{\\sum L} W_x, \\quad C_{\\Delta y_i} = - \\frac{L_i}{\\sum L} W_y',
+    topicHref: '/subjects/surveying/coordinate-computation',
+  },
+  {
+    id: 's3',
+    category: 'surveying',
+    subjectName: '專業（二）測量實習',
+    topicHref: '/subjects/surveying/indirect-distance-elevation',
+    title: '傾斜視距測量與兩差改正 (Stadia & Curvature-Refraction)',
+    formula: 'D = K·s·cos²α, Δh = ½·K·s·sin2α, C_cr = +0.0675·D_km²',
+    variables: [
+      { symbol: 'K, C', meaning: '乘常數（通常 K = 100）與加常數（內對焦望遠鏡 C = 0）', unit: '無單位 / m' },
+      { symbol: 's', meaning: '水準尺上絲減下絲讀數之夾距 (U - L)', unit: 'm' },
+      { symbol: 'α', meaning: '視準軸之垂直仰俯角（仰角為正、俯角為負）', unit: '度' },
+      { symbol: 'C_cr', meaning: '地球曲率差與大氣折光差淨改正值（長距三角高程必加）', unit: 'm' },
+    ],
+    examFrequency: 5,
+    examTips: '記憶鏈：斜距 S = Ks·cosα（乘一次 cosα），水平距 D = S·cosα = Ks·cos²α（乘兩次 cosα）；高差 V = ½Ks·sin2α。',
+    caution: '水準測量前後視距相等時兩差自動抵銷；但單向長距離三角高程（>200 m）必須加計 +0.0675 D_km² 改正！',
+    latexCopy: 'D = K s \\cos^2\\alpha, \\quad \\Delta h = \\frac{1}{2} K s \\sin 2\\alpha, \\quad C_{cr} = +0.0675\\, D_{\\text{km}}^2',
+  },
+  {
+    id: 's4',
+    category: 'surveying',
+    subjectName: '專業（二）測量實習',
+    topicHref: '/subjects/surveying/area-and-error',
+    title: '坐標鞋帶法面積與誤差傳播定律 (Shoelace & Error Propagation)',
+    formula: '2A = |Σ(Ei·Ni+1 - Ni·Ei+1)| | mz = √[Σ(∂f/∂xi · mi)²]',
+    variables: [
+      { symbol: 'A', meaning: '閉合多邊形基地真實面積（最後務必除以 2）', unit: 'm²' },
+      { symbol: 'mz', meaning: '函數觀測量 Z 的傳播中誤差（獨立觀測方差相加）', unit: '同 Z 單位' },
+      { symbol: 'm_avg', meaning: '等精度重複觀測 n 次之平均值中誤差 m₀ / √n', unit: '精度提升 √n 倍' },
+    ],
+    examFrequency: 5,
+    examTips: '常考誤差口訣：「相加減取平方和開根號（√(m₁²+m₂²)）；乘常數 k 直接乘 k 倍；n 次平均除 √n」。坪數換算：1 坪 ≈ 3.3058 m²。',
+    caution: '坐標法求面積常忘記「首點須重複列於末行」以及最後「除以 2」；單次中誤差分母為 n-1，平均值分母為 n(n-1)。',
+    latexCopy: 'A = \\frac{1}{2}\\left|\\sum_{i=1}^{n}(E_i N_{i+1} - N_i E_{i+1})\\right|, \\quad m_z = \\sqrt{\\sum \\left(\\frac{\\partial f}{\\partial x_i} m_i\\right)^2}',
   },
 
   // --- Drafting ---
@@ -196,6 +330,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'd1',
     category: 'drafting',
     subjectName: '專業（二）製圖實習',
+    topicHref: '/subjects/drafting/lines-and-lettering',
     title: 'CNS 11567 建築製圖線型與線寬階層 (Line Hierarchy)',
     formula: '粗線 (0.5mm) : 中線 (0.35mm) : 細線 (0.25mm) : 極細線 (0.18mm)',
     variables: [
@@ -223,6 +358,24 @@ const cheatsheetData: FormulaCard[] = [
     examTips: '由 A0 至 A4，每次沿長邊對折即可得到下一級尺寸，長寬比例保持不變。施工圖最常採用 A1 與 A3。',
     caution: '長度尺寸記牢：A0 (841×1189) → A1 (594×841) → A2 (420×594) → A3 (297×420) → A4 (210×297)。',
     latexCopy: 'A_n : \\text{Aspect Ratio } \\sqrt{2} : 1, \\quad A_0 = 841 \\times 1189\\text{ mm}',
+    topicHref: '/subjects/drafting/drafting-fundamentals',
+  },
+  {
+    id: 'd3',
+    category: 'drafting',
+    subjectName: '專業（二）製圖實習',
+    topicHref: '/subjects/drafting/building-codes-far',
+    title: '建蔽率、容積率與比例尺平方律 (BCR, FAR & Scale Law)',
+    formula: 'BCR = A_bldg / A_site | FAR = ΣA_floor / A_site | A_real = A_map · S²',
+    variables: [
+      { symbol: '建蔽率 BCR', meaning: '建築面積佔基地面積之最大比率（決定建築平面覆蓋率）', unit: '%' },
+      { symbol: '容積率 FAR', meaning: '總樓地板面積（不含免計容積）佔基地面積比率', unit: '%' },
+      { symbol: 'S (比例分母)', meaning: '如 1:200 之 S = 200；長度成 S 倍，面積成 S² 倍', unit: '倍數' },
+    ],
+    examFrequency: 5,
+    examTips: '計算最大可建層數：先求單層最大面積 = 基地×建蔽率，再以總容積 ÷ 單層建築面積，結果「無條件捨去」得完整標準層數。',
+    caution: '建築面積依《建築技術規則》以外牆「中心線」水平投影計算！若題目給外牆外緣寬度，每向須先減去一個牆厚。',
+    latexCopy: '\\text{BCR} = \\frac{A_{\\text{bldg}}}{A_{\\text{site}}}, \\quad \\text{FAR} = \\frac{\\sum A_{\\text{floor}}}{A_{\\text{site}}}, \\quad A_{\\text{real}} = A_{\\text{map}} \\cdot S^2',
   },
 
   // --- Mathematics C ---
@@ -230,6 +383,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'math1',
     category: 'math',
     subjectName: '統測共同科目 數學（C）',
+    topicHref: '/subjects/math-c/vectors',
     title: '平面向量內積與夾角 (Vector Dot Product)',
     formula: 'u · v = |u| |v| cos θ = ux·vx + uy·vy',
     variables: [
@@ -257,12 +411,31 @@ const cheatsheetData: FormulaCard[] = [
     examTips: '建築拱圈、懸臂曲面最常用幾何模型。統測重點在於由方程式快速讀出對稱軸與頂點。',
     caution: '雙曲線與橢圓焦距關係式勿混淆：橢圓 a² = b² + c²，雙曲線 c² = a² + b²。',
     latexCopy: '\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1, \\quad a^2 = b^2 + c^2',
+    topicHref: '/subjects/math-c/geometry',
+  },
+  {
+    id: 'math3',
+    category: 'math',
+    subjectName: '統測共同科目 數學（C）',
+    topicHref: '/subjects/math-c/calculus',
+    title: '多項式微積分極值、切線與圍面積 (Calculus Extrema & Area)',
+    formula: 'd/dx(xⁿ) = n·xⁿ⁻¹ | ∫_a^b [f(x) - g(x)] dx',
+    variables: [
+      { symbol: 'f\'(x₀)', meaning: '曲線在點 x₀ 處之切線斜率（一階導數）', unit: '斜率' },
+      { symbol: 'f\'\'(x₀)', meaning: '二階導數判別凹向：>0 凹向上（極小），<0 凹向下（極大）', unit: '凹向' },
+      { symbol: '∫_a^b (上-下)', meaning: '兩曲線所圍面積（必先解交點並區分上下函數）', unit: '面積' },
+    ],
+    examFrequency: 5,
+    examTips: '工程最佳化（如木梁矩形斷面抗彎最大化、無蓋水箱最大容積）一律列單變數多項式，令 f\'(x) = 0 並檢驗邊界端點值。',
+    caution: '求「圖形圍成總面積」與求「定積分數值」不同：函數落在 x 軸下方時定積分為負，求總面積須分段加絕對值！',
+    latexCopy: '\\frac{d}{dx}(x^n) = n x^{n-1}, \\quad \\text{Area} = \\int_a^b |f(x) - g(x)|\\,dx',
   },
   // --- English Pocket Review (東大隨身讀精華) ---
   {
     id: 'eng-1',
     category: 'english',
     subjectName: '共同科目 英語文（隨身讀）',
+    topicHref: '/subjects/english/vocabulary-phrases',
     title: '統測不規則動詞三態變化大表 (Irregular Verbs Master Matrix)',
     formula: 'AAA(cost-cost-cost) | ABB(build-built-built) | ABC(choose-chose-chosen)',
     variables: [
@@ -281,6 +454,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'eng-2',
     category: 'english',
     subjectName: '共同科目 英語文（隨身讀）',
+    topicHref: '/subjects/english/translation-writing',
     title: '統測非選擇題 20 大黃金句型 (Top 20 Golden Sentence Patterns)',
     formula: 'It is + adj + (for sb) to V | so + adj/adv + that + S + V',
     variables: [
@@ -299,6 +473,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'eng-3',
     category: 'english',
     subjectName: '共同科目 英語文（隨身讀）',
+    topicHref: '/subjects/english/cloze-passage-structure',
     title: '統測高頻四大天王轉折語矩陣 (Transition Words Matrix)',
     formula: '因果 (therefore) | 轉折 (however) | 遞進 (furthermore) | 舉例 (for example)',
     variables: [
@@ -316,6 +491,7 @@ const cheatsheetData: FormulaCard[] = [
     id: 'eng-4',
     category: 'english',
     subjectName: '共同科目 英語文（隨身讀）',
+    topicHref: '/subjects/english/vocabulary-phrases',
     title: '統測常考易混淆字與成對字速查 (Confusing Word Pairs)',
     formula: 'affect (動詞) vs effect (名詞) | adapt (適應) vs adopt (採納)',
     variables: [
@@ -346,6 +522,25 @@ const cheatsheetData: FormulaCard[] = [
     examTips: '統測克漏字命中率最高的題目類型！看到空格前後的動詞或介系詞，即可反射推測出固定搭配，答題速度翻倍。',
     caution: 'look forward to 中的 to 是介系詞，後面必須接動名詞 (V-ing) 或名詞，絕對不可接原形動詞！',
     latexCopy: '\\text{look forward to } + V\\text{-ing}',
+    topicHref: '/subjects/english/grammar-patterns',
+  },
+  {
+    id: 'eng-6',
+    category: 'english',
+    subjectName: '共同科目 英語文（隨身讀）',
+    topicHref: '/subjects/english/grammar-mastery',
+    title: '統測假設語氣三時態與否定倒裝句型 (Subjunctive & Inversion)',
+    formula: '與現在相反: If S + were/Ved, S + would V | 倒裝: Were S..., Had S + p.p....',
+    variables: [
+      { symbol: '與現在事實相反', meaning: 'If I were an architect, I would design a net-zero school.', unit: 'be 動詞一律用 were' },
+      { symbol: '與過去事實相反', meaning: 'If they had checked the drawing, the error would not have occurred.', unit: 'had p.p. → would have p.p.' },
+      { symbol: '省略 If 倒裝', meaning: 'Were I you / Had he arrived earlier / Should it rain tomorrow', unit: '助動詞/Were 移句首' },
+      { symbol: '意志動詞虛擬', meaning: 'insist / suggest / recommend / vital that S + (should) + V 原形', unit: '不隨人稱加 s' },
+    ],
+    examFrequency: 5,
+    examTips: '看到題幹句首為 Were / Had / Should 且句尾為句點而非問號，立刻判定為「省略 If 的條件倒裝句」，依主句時態對應作答。',
+    caution: 'insist/suggest 若表「堅持某客觀事實／暗示」時不用原形虛擬式，依真實時態作答；僅表「建議要求應做某事」才用原形動詞。',
+    latexCopy: '\\text{Had } S + \\text{p.p.},\\; S + \\text{would have p.p.} \\; | \\; \\text{suggest that } S + (\\text{should}) + V',
   },
 ];
 
@@ -390,7 +585,7 @@ export default function CheatsheetsPage() {
       <header className="space-y-4 text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 dark:border-amber-900/80 bg-amber-50/80 dark:bg-amber-950/40 px-3.5 py-1 text-xs font-mono font-bold text-amber-700 dark:text-amber-300">
           <IconFastFormula className="size-4 text-amber-600 dark:text-amber-400" />
-          Arch V8.02 統測考點高頻速查指南 (Cheatsheets)
+          Arch V10.3 統測考點高頻速查指南（共 {cheatsheetData.length} 張公式卡）
         </div>
         <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl">
           考前衝刺必備：全科目高頻公式卡與圖例大全
@@ -547,10 +742,13 @@ export default function CheatsheetsPage() {
             <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs font-mono">
               <span className="text-slate-400">完整章節推導詳解</span>
               <Link
-                href={`/subjects/${card.category === 'english' ? 'english' : card.category === 'mechanics' ? 'mechanics' : card.category === 'materials' ? 'materials' : card.category === 'surveying' ? 'surveying' : card.category === 'math' ? 'math-c' : 'drafting'}`}
+                href={
+                  card.topicHref ??
+                  `/subjects/${card.category === 'english' ? 'english' : card.category === 'mechanics' ? 'mechanics' : card.category === 'materials' ? 'materials' : card.category === 'surveying' ? 'surveying' : card.category === 'math' ? 'math-c' : 'drafting'}`
+                }
                 className="text-blue-600 dark:text-blue-400 font-bold hover:underline inline-flex items-center gap-1"
               >
-                進入章節學習 →
+                {card.topicHref ? '直達對應專章 →' : '進入章節學習 →'}
               </Link>
             </div>
           </article>

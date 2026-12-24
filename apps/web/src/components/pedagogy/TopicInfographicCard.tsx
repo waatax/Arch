@@ -72,7 +72,7 @@ export default function TopicInfographicCard({
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                   <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
-                  專家審核視覺
+                  主題圖解
                 </span>
               </div>
               <h2 id="topic-infographic-title" className="mt-1 font-serif text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
@@ -202,7 +202,7 @@ export default function TopicInfographicCard({
             <div className="flex items-center gap-2">
               <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
               <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                專家精選核心心法 (Expert Council Key Takeaways)
+                看完這張圖要記得的三件事
               </h4>
             </div>
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">

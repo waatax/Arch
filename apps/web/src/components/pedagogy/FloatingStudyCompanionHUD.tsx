@@ -170,7 +170,7 @@ export default function FloatingStudyCompanionHUD({
     { id: 'stage-concepts', label: '2. 核心原理三欄', desc: '概念／事實／程序精講與快測' },
     { id: 'stage-worked-traps', label: '3. 示範與避坑', desc: '掙扎保護例題、決策樹與陷阱' },
     { id: 'stage-exam-practice', label: '4. 實戰與費曼', desc: '統測真題遙測與費曼驗收' },
-    { id: 'stage-advanced', label: '5. 影音與深化', desc: '影片分鏡、法規與七輪深化' },
+    { id: 'stage-advanced', label: '5. 影音與深化', desc: '影片分鏡、案例與法規' },
     { id: 'scratchpad-notes', label: '6. 隨堂便籤', desc: '私房筆記與公式速寫' },
     { id: 'sources', label: '7. 研究來源', desc: '官方題本與規範標準' },
   ];

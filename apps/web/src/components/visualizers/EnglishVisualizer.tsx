@@ -569,7 +569,7 @@ export default function EnglishVisualizer({ topicSlug }: EnglishVisualizerProps)
 
                   {/* Exam Tip Alert */}
                   <div className="text-xs p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200">
-                    💡 <strong>統測名師提醒：</strong> {data.examTip}
+                    💡 <strong>作答提醒：</strong> {data.examTip}
                   </div>
                 </div>
               </div>
