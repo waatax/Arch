@@ -10,10 +10,10 @@ export default function TopicExamCoverage({ counts }: { counts: { year: number; 
         ))}
       </ul>
       <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-        依網站已連結的題目計數，包含跨章題。
+        含跨章題。
       </p>
-      <a href="#exam-type-analysis" className="mt-2 inline-block text-sm font-semibold text-indigo-800 underline dark:text-indigo-300">
-        查看題型與解題所需的知識
+      <a href="#exam-teaching" className="mt-2 inline-block text-sm font-semibold text-indigo-800 underline dark:text-indigo-300">
+        看逐題教學
       </a>
     </aside>
   );

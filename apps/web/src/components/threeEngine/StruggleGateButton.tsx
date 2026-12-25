@@ -73,12 +73,12 @@ export default function StruggleGateButton({
           ) : lockSeconds > 0 && !started ? (
             <>
               <Lock className="size-3.5" aria-hidden="true" />
-              {revealLabel}（啟用第一性原理掙扎保護）
+              {revealLabel}（先自己想一下）
             </>
           ) : lockSeconds > 0 && remaining > 0 ? (
             <>
               <Clock className="size-3.5 animate-pulse" aria-hidden="true" />
-              自主推導中 {mins}:{String(secs).padStart(2, '0')}（先別偷看詳解）
+              先自己算 {mins}:{String(secs).padStart(2, '0')}
             </>
           ) : (
             <>
@@ -95,7 +95,7 @@ export default function StruggleGateButton({
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <ShieldCheck className="size-3" aria-hidden="true" />
-            我已先列式推導過，直接展開核對
+            我算過了，直接看
           </button>
         )}
       </div>
@@ -103,7 +103,7 @@ export default function StruggleGateButton({
       {started && !isRevealed && remaining > 0 && (
         <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs leading-relaxed text-amber-950 dark:text-amber-100">
           <strong className="font-mono text-amber-800 dark:text-amber-300">
-            第一性原理線索（不給步驟，先自己動筆推導）：
+            先想這條原則：
           </strong>{' '}
           {axiomHint}
         </div>

@@ -5,9 +5,9 @@ import { Printer } from 'lucide-react';
 export type PrintMode = 'full' | 'tables' | 'quiz';
 
 const PRINT_MODES: { mode: PrintMode; label: string; hint: string }[] = [
-  { mode: 'full', label: '完整講義', hint: '觀念解說 + 重點表 + 情境對話 + 例題與練習，適合課堂發放' },
-  { mode: 'tables', label: '重點速記表', hint: '只輸出標題與重點整理表格，適合考前速刷與隨身讀' },
-  { mode: 'quiz', label: '題目練習卷', hint: '只輸出例題、練習與歷屆題並附作答欄，詳解不印出' },
+  { mode: 'full', label: '完整講義', hint: '全部內容' },
+  { mode: 'tables', label: '重點速記表', hint: '只有標題與整理表' },
+  { mode: 'quiz', label: '題目練習卷', hint: '題目與作答欄，不印詳解' },
 ];
 
 /** 在按下列印前設定列印模式；瀏覽器列印對話框關閉後自動還原。 */
@@ -51,11 +51,8 @@ export function PrintControls({ compact = false }: { compact?: boolean }) {
           <Printer className="size-3.5" />
         </span>
         <div>
-          <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            A4 Handout Export
-          </p>
           <h2 id="print-controls-title" className="font-serif text-lg font-bold text-slate-900 dark:text-white">
-            列印複習講義（三種紙本版型）
+            列印本章
           </h2>
         </div>
       </div>
@@ -75,8 +72,7 @@ export function PrintControls({ compact = false }: { compact?: boolean }) {
       </div>
 
       <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-        列印小提示：紙張選 <strong>A4 直向</strong>、邊界選「預設」、勾選「背景圖形」可保留表格線；
-        若要留頁碼與日期，請在列印對話框開啟「頁首及頁尾」。另存 PDF 亦適用同一版型。
+        紙張選 A4 直向，勾選「背景圖形」可保留表格線。
       </p>
     </section>
   );

@@ -25,32 +25,14 @@ function specificCheck(step: string) {
   return '';
 }
 
-/**
- * 為自我練習題生成具針對性的三階破題提示；若原始 hints 含通用樣板句則自動升級為題目專屬提示。
- */
-export function buildPracticeHints(item: PracticeItem, topicTitle?: string): string[] {
-  const existing = (item.hints ?? []).map((h) => h.trim()).filter(Boolean);
-  const hasGeneric = existing.some((h) =>
-    /分析題目核心條件與|先判斷空格所需之詞性或句型語法功能|將已知數值代入公式並注意單位換算/.test(h),
-  );
-  if (existing.length >= 2 && !hasGeneric) {
-    return existing;
-  }
-
-  const rawSteps = (item.steps ?? []).map((s) => s.split('｜為什麼：')[0].trim()).filter(Boolean);
-  const firstStep = compact(rawSteps[0] ?? '', 84);
-  const secondStep = compact(rawSteps[1] ?? rawSteps[0] ?? '', 84);
-  const qSnippet = compact(item.question, 64);
-
-  return [
-    `第 1 步（審題與條件定位）：先從「${qSnippet}」圈出已知數據、關鍵專有名詞與提問方向（注意單位與正負號）。`,
-    firstStep
-      ? `第 2 步（核心公式／定律切入）：本題破題關鍵為「${firstStep}」。`
-      : `第 2 步（核心公式／定律切入）：對照《${topicTitle ?? '本章'}》核心公式或規範定義列出關係式。`,
-    rawSteps.length > 1
-      ? `第 3 步（推導與驗算收斂）：接著依「${secondStep}」完成計算或選項排除，並檢核答案量綱。`
-      : `第 3 步（推導與驗算收斂）：將條件代入關係式求得結果，並反推檢查是否完全符合題幹限制。`,
-  ];
+/** 練習題提示：優先用作者寫的提示；沒有時取該題解法的前兩步（至少保留最後一步不透露）。 */
+export function buildPracticeHints(item: PracticeItem): string[] {
+  const written = (item.hints ?? [])
+    .map((hint) => hint.trim())
+    .filter((hint) => hint && !/分析題目核心條件與|先判斷空格所需之詞性或句型語法功能|將已知數值代入公式並注意單位換算/.test(hint));
+  if (written.length) return written;
+  const moves = (item.steps ?? []).map((step) => step.split('｜為什麼：')[0].trim()).filter(Boolean);
+  return moves.slice(0, Math.min(2, Math.max(0, moves.length - 1))).map((move) => compact(move, 84));
 }
 
 /** 把塞了好幾個動作的長步驟拆開，一行只做一件事（不拆含 HTML 或 LaTeX 的步驟）。 */

@@ -44,10 +44,10 @@ check('每頁至少三個正式觀念', topics.every(({ topic }) => topic.concep
 if (shallowConcepts.length) console.log(`  需加深：${shallowConcepts.slice(0, 20).join('、')}`);
 check('每頁具示範題與自主練習', topics.every(({ topic }) => topic.worked_examples?.length >= 1 && (topic.practices?.length || topic.practice)));
 check('每頁具專屬主題圖', topics.every(({ subject, topic }) => exists(`apps/web/public/learning-visuals/${subject.slug}/${topic.slug}.webp`)));
-check('單一深入淺出版本', layout.includes('先用一句白話抓住') && !/小學生版|國中生版/.test(layout + mastery));
+check('單一深入淺出版本', layout.includes('<ChapterStart') && !/小學生版|國中生版/.test(layout + mastery));
 check('白話到正式課綱四步橋接', ['plainStart', 'curriculumAnchor', 'conceptBridge', '正式化'].every((token) => mastery.includes(token)));
-check('每頁三個應用面範例', mastery.includes('applications: [') && ['身邊', '現場', '決策'].every((token) => mastery.includes(token)) && layout.includes('masteryLesson.applications.map'));
-check('向量教學圖示與替代語意', ['Binoculars', 'BookOpenCheck', 'Building2', 'Lightbulb', 'School', 'SearchCheck'].every((token) => layout.includes(token)) && layout.includes('aria-hidden="true"'));
+check('每頁三個應用面範例', mastery.includes('applications: [') && ['身邊', '現場', '決策'].every((token) => mastery.includes(token)) && layout.includes('<RealLifeVariationsPanel'));
+check('頁面只放本章專屬內容，不套用跨章模板', !/landmarkCase|cnsAndCodes|bilingualTerms|decisionFlow|masteryLesson\.applications|concept-modeling\.png/.test(layout));
 check('五項可觀察精熟證據', ['不看課文', '能畫圖', '能完成一題', '能判斷一個錯誤', '遇到歷屆題'].every((token) => mastery.includes(token)));
 check('示範題呈現作者步驟與理由，且無制式填充句', solutions.includes('｜為什麼：') && layout.includes('<SolutionStep') && !/畫出思考地圖|解法回看|答案收束|共用檢核提示/.test(solutions));
 check('歷屆題六段深度解析', ['restate', 'clues', 'rule', 'correct', 'distractors', 'transfer'].every((token) => mastery.includes(token) && layout.includes(`walkthrough.${token}`)));

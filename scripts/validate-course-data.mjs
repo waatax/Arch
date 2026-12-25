@@ -366,10 +366,11 @@ if (!topicLayout.includes('getLearningSources(subject.slug)') || !learningSource
 if (!resourcesPage.includes('補充解題研究') || !(resourcesPage.includes('官方一級來源') || resourcesPage.includes('國家考試一級來源')) || !(resourcesPage.includes('最後查核 2026-08-11') || resourcesPage.includes('最後查核 2026-08-21'))) {
   errors.push('統測學習資源專區缺少來源分級、補充解析或查核日期');
 }
-for (const requiredVisual of ['concept-modeling.png', 'solution-verification.png']) {
-  if (!topicLayout.includes(requiredVisual)) {
-    errors.push(`所有學習頁必須實際呈現 OpenAI 教學圖：${requiredVisual}`);
-  }
+for (const block of ['<ChapterStart', '<ChooseMethodTable', '<HalfWorkedExample', '<ChapterExitCheck']) {
+  if (!topicLayout.includes(block)) errors.push(`所有學習頁必須呈現學習流程環節：${block}`);
+}
+for (const template of ['landmarkCase', 'cnsAndCodes', 'bilingualTerms', 'decisionFlow', 'concept-modeling.png']) {
+  if (topicLayout.includes(template)) errors.push(`主題頁不可套用跨章共用模板：${template}`);
 }
 const interestHookIndex = topicLayout.indexOf('id="interest-hook"');
 const progressIndex = topicLayout.indexOf('Chapter Learning Progress Bar');

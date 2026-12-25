@@ -38,7 +38,7 @@ if (process.argv.includes('--built')) {
   const read = (route) => readFile(path.join(repoRoot, 'apps', 'web', 'out', route, 'index.html'), 'utf8');
   for (const route of routes) {
     const html = await read(`subjects/${route}`);
-    for (const id of ['scenario', 'visual-learning-title', 'stage-concepts', 'stage-exam-practice']) {
+    for (const id of ['scenario', 'chapter-start', 'stage-concepts', 'stage-exam-practice', 'exit-check']) {
       assert.ok(html.includes(`id="${id}"`), `Missing section ${id} in ${route}`);
     }
   }

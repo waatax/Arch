@@ -56,7 +56,7 @@ export default function TopicScratchpadNotes({
   subjectTitle,
 }: TopicScratchpadNotesProps) {
   const [content, setContent] = useState('');
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -163,11 +163,8 @@ export default function TopicScratchpadNotes({
             <PenTool className="size-4.5" />
           </div>
           <div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 block">
-              Personal Study Scratchpad
-            </span>
             <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              隨堂速記便籤 · 私房直覺與考點筆記
+              我的筆記
             </h3>
           </div>
         </div>
@@ -197,7 +194,7 @@ export default function TopicScratchpadNotes({
             <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
               <span className="flex items-center gap-1">
                 <Sparkles className="size-3 text-amber-500" />
-                點擊快速插入常用建築與力學符號：
+                插入符號：
               </span>
               <span>{content.length} 字</span>
             </div>
@@ -236,7 +233,7 @@ export default function TopicScratchpadNotes({
               value={content}
               onChange={handleContentChange}
               rows={5}
-              placeholder={`在此記錄針對【${topicTitle}】的心得、記憶口訣或考前易錯提醒...\n（所有內容會自動保存在您的瀏覽器中，換頁或重新整理都不會消失）`}
+              placeholder={`寫下「${topicTitle}」的重點或容易錯的地方。`}
               className="w-full rounded-2xl border border-amber-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/70 p-4 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 leading-relaxed shadow-inner resize-y"
             />
           </div>
@@ -244,7 +241,7 @@ export default function TopicScratchpadNotes({
           {/* 底部操作欄 */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-mono">
             <span className="text-[11px] text-slate-400">
-              💡 提示：按 Tab 或使用上方符號快捷鍵，打造您專屬的技術工筆記本。
+              筆記只存在這台裝置的瀏覽器。
             </span>
 
             <div className="flex items-center gap-2">

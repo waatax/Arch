@@ -37,6 +37,6 @@ export function SiteCheck({ subject, topic, chapter, title }: {
       </details>
       <div className="hidden print:block"><div className="h-12 border-b border-dashed" />核對用 · {pair[1]}</div>
     </>}
-    <p className="mt-2 text-xs leading-5">答對但說不出理由，先圈起來。訂正時寫出第一個錯誤和修正依據，明天遮答重做，一週後混入別章題目再測。</p>
+    {title && <p className="mt-2 text-xs leading-5">答對但說不出理由，先圈起來。訂正時寫出第一個錯誤和修正依據，明天遮答重做，一週後混入別章題目再測。</p>}
   </aside>;
 }

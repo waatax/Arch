@@ -1269,13 +1269,13 @@ export const mechanicsVisuals: TopicVisualMap = {
     {
       concept: '皮帶與纜繩摩擦',
       kind: 'chart',
-      title: '纜繩摩擦：T₂/T₁ = e^{μβ} 隨接觸角指數成長',
+      title: '纜繩摩擦：緊邊與鬆邊張力比 = e^(μβ) 隨接觸角指數成長',
       caption: '接觸角 β 必須用弧度；半圈 β = π，一圈 β = 2π。',
       svg: lineChart({
         w: 520,
         h: 290,
         x: { min: 0, max: 2 * Math.PI, ticks: [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2, 2 * Math.PI], label: '接觸角 β (rad)', fmt: (v) => ['0', 'π/2', 'π', '3π/2', '2π'][Math.round(v / (Math.PI / 2))] },
-        y: { min: 1, max: 7, ticks: [1, 2, 3, 4, 5, 6, 7], label: 'T₂ / T₁' },
+        y: { min: 1, max: 7, ticks: [1, 2, 3, 4, 5, 6, 7], label: 'T緊 / T鬆' },
         series: [
           { name: 'μ = 0.2', tone: 'blue', points: Array.from({ length: 41 }, (_, i) => { const b = (2 * Math.PI * i) / 40; return [b, Math.exp(0.2 * b)] as Pt; }) },
           { name: 'μ = 0.3', tone: 'red', points: Array.from({ length: 41 }, (_, i) => { const b = (2 * Math.PI * i) / 40; return [b, Math.exp(0.3 * b)] as Pt; }) },
@@ -1285,7 +1285,7 @@ export const mechanicsVisuals: TopicVisualMap = {
       table: { headers: ['接觸角 β', 'μ = 0.2', 'μ = 0.3'], rows: [['π/2', '1.37', '1.60'], ['π（半圈）', '1.87', '2.57'], ['2π（一圈）', '3.51', '6.59']] },
       takeaways: [
         '多繞一圈，能撐住的張力比就再乘一次 $e^{2\\pi\\mu}$，所以船纜繞樁幾圈就能拉住大船。',
-        '例：μ = 0.2、β = π、T₁ = 100 N ⇒ $T_2 = 100e^{0.628} \\approx 187.5$ N。',
+        '例：μ = 0.2、β = π、鬆邊 100 N ⇒ 緊邊 $= 100e^{0.628} \\approx 187.5$ N。',
       ],
     },
     {

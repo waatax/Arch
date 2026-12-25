@@ -66,17 +66,14 @@ export default function TopicFeynmanExitCheck({
 
   return (
     <section
-      aria-label="費曼直覺驗收站"
+      aria-label="用自己的話講一遍"
       className="print:hidden lesson-deferred-section rounded-3xl border border-emerald-200/90 dark:border-emerald-900/60 bg-gradient-to-br from-emerald-50/50 via-white to-teal-50/40 dark:from-emerald-950/25 dark:via-slate-900 dark:to-teal-950/20 p-5 sm:p-7 space-y-4 shadow-xs"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-            MODULE 6 · FEYNMAN INTUITION CHECK · 離開前破除解釋深度錯覺
-          </span>
           <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex items-center gap-2">
             <MessageSquareText className="size-5 text-emerald-600" aria-hidden="true" />
-            費曼白板驗收：你能用白話講透「{topicTitle}」嗎？
+            用自己的話講一遍
           </h3>
         </div>
         <button
@@ -89,14 +86,14 @@ export default function TopicFeynmanExitCheck({
           }`}
         >
           {savedToQBook ? <Check className="size-3.5" /> : <BookPlus className="size-3.5" />}
-          {savedToQBook ? '已存入問題筆記本 (SRS)' : '加入問題筆記本'}
+          {savedToQBook ? '已存入問題筆記本' : '加入問題筆記本'}
         </button>
       </div>
 
       <form onSubmit={handleCheck} className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-            ① 不看上面課文，用一句白話寫出底層因果機制
+            不看課文，用一句白話說明本章的道理
             <textarea
               rows={2}
               value={explanation}
@@ -106,7 +103,7 @@ export default function TopicFeynmanExitCheck({
             />
           </label>
           <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-            ② 舉一個建築工地或日常生活的具體應用例子
+            舉一個工地或生活中的例子
             <textarea
               rows={2}
               value={example}
@@ -123,13 +120,13 @@ export default function TopicFeynmanExitCheck({
             disabled={!explanation.trim()}
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
           >
-            檢驗直覺深度（偵測術語跳躍）
+            檢查有沒有跳過的地方
           </button>
           <Link
             href="/workbench?module=feynman"
             className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline"
           >
-            前往完整費曼＆AI 蘇格拉底追問室 →
+            更多說明練習 →
           </Link>
         </div>
       </form>

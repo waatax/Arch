@@ -2,14 +2,12 @@
 
 import React, { useState } from 'react';
 import { 
-  Sparkles, 
   Layers, 
   Lightbulb, 
   CheckCircle2, 
   ChevronDown, 
   ChevronUp, 
   BookmarkCheck,
-  Compass
 } from 'lucide-react';
 import { topicInfographicsMap } from '@/lib/pedagogy/topicInfographicsData';
 import { commonTopicInfographicsMap } from '@/lib/pedagogy/topicInfographicsCommon';
@@ -21,17 +19,6 @@ interface TopicInfographicCardProps {
   topicSlug: string;
   className?: string;
 }
-
-const conceptTypeBadgeMap: Record<string, { label: string; color: string }> = {
-  'equilibrium-vector': { label: '向量平衡與力系解析', color: 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200 border-blue-200 dark:border-blue-800' },
-  'structural-stress': { label: '結構應力與極限破壞', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 border-rose-200 dark:border-rose-800' },
-  'material-reaction': { label: '材料水化與化學相變', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800' },
-  'survey-geometry': { label: '大地坐標與幾何閉合', color: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 border-amber-200 dark:border-amber-800' },
-  'drafting-projection': { label: 'CNS 正投影與空間圖學', color: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 border-indigo-200 dark:border-indigo-800' },
-  'flowchart-logic': { label: '思維決策樹與邏輯推論', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200 border-purple-200 dark:border-purple-800' },
-  'comparative-matrix': { label: '對照矩陣與特徵分類', color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200 border-teal-200 dark:border-teal-800' },
-  'environmental-physics': { label: '建築物理與環境熱工', color: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200 border-sky-200 dark:border-sky-800' },
-};
 
 export default function TopicInfographicCard({
   subjectSlug,
@@ -47,11 +34,6 @@ export default function TopicInfographicCard({
     return null;
   }
 
-  const badgeInfo = conceptTypeBadgeMap[infographic.conceptType] || {
-    label: '專業圖解',
-    color: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700',
-  };
-
   return (
     <section 
       aria-labelledby="topic-infographic-title"
@@ -65,16 +47,6 @@ export default function TopicInfographicCard({
               <span>{infographic.icon}</span>
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold tracking-wide ${badgeInfo.color}`}>
-                  <Compass className="size-3" />
-                  {badgeInfo.label}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                  <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
-                  主題圖解
-                </span>
-              </div>
               <h2 id="topic-infographic-title" className="mt-1 font-serif text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
                 {infographic.title}
               </h2>
@@ -90,7 +62,7 @@ export default function TopicInfographicCard({
             className="inline-flex self-end items-center gap-1.5 rounded-xl border border-indigo-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50 dark:border-indigo-800 dark:bg-slate-800 dark:text-indigo-300 dark:hover:bg-slate-700 sm:self-center"
             aria-expanded={isExpanded}
           >
-            <span>{isExpanded ? '收合視覺圖解' : '展開視覺圖解'}</span>
+            <span>{isExpanded ? '收合' : '展開'}</span>
             {isExpanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
           </button>
         </div>
@@ -103,7 +75,7 @@ export default function TopicInfographicCard({
             <div className="rounded-2xl border border-indigo-200/90 bg-indigo-500/[0.04] p-4 dark:border-indigo-900/60 dark:bg-indigo-950/30">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
                 <BookmarkCheck className="size-4 text-indigo-600 dark:text-indigo-400" />
-                <span>核心定量關係與幾何公式</span>
+                <span>公式</span>
               </div>
               <div className="mt-2 font-mono text-sm font-bold text-indigo-950 dark:text-indigo-200 sm:text-base">
                 <MathText content={infographic.formulaBanner} />
@@ -142,11 +114,11 @@ export default function TopicInfographicCard({
               <div className="flex items-center gap-2">
                 <Lightbulb className="size-4 text-amber-600 dark:text-amber-400" />
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  關鍵視覺特徵與空間解析點 (Visual Highlights)
+                  圖中重點
                 </h4>
               </div>
               <span className="text-[11px] font-mono text-indigo-600/80 dark:text-indigo-400/80">
-                點擊任一卡片可同步聚焦上方向量圖解
+                點卡片可標出圖中位置
               </span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -183,14 +155,6 @@ export default function TopicInfographicCard({
                         {highlight.desc}
                       </p>
                     </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <span className={`text-[10px] font-mono font-semibold ${isActive ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-400 dark:text-slate-500'}`}>
-                        {isActive ? '● 圖解聚焦中' : '點擊聚焦圖解'}
-                      </span>
-                      <span className="text-[10px] font-bold text-slate-300 dark:text-slate-600">
-                        POINT #{index + 1}
-                      </span>
-                    </div>
                   </button>
                 );
               })}
@@ -202,7 +166,7 @@ export default function TopicInfographicCard({
             <div className="flex items-center gap-2">
               <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
               <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                看完這張圖要記得的三件事
+                看完圖要記得
               </h4>
             </div>
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">

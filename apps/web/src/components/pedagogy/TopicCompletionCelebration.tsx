@@ -101,32 +101,29 @@ export default function TopicCompletionCelebration({
             <ShieldCheck className="size-6" aria-hidden="true" />
           </div>
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block">
-              WHITE-HAT RETURN · 能力證據結算與白帽回歸
-            </span>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              以真實能力證據封存【{topic.title}】
+              完成這一章
             </h3>
           </div>
         </div>
 
         <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/60 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 self-start sm:self-auto">
-          已核對 {checkedConcepts}/{topic.concepts.length} 觀念{hasFeynman ? ' · 已通過費曼驗收' : ''}
+          已核對 {checkedConcepts}/{topic.concepts.length} 觀念{hasFeynman ? ' · 已用自己的話說明' : ''}
         </span>
       </div>
 
       {!claimed ? (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl">
-            拒絕空洞打卡點數：勾選至少一項你剛才親自做到的能力證據，並寫下一句自己的心得，再將本章正式歸檔為個人知識資產並排入 1/7/21 間隔複習。
+            勾選你真的做到的項目，系統會排定之後的複習。
           </p>
 
           <div className="grid gap-2.5 sm:grid-cols-3 text-xs">
             {(
               [
-                ['explain', '我能不看課本，用白話講出本章核心因果'],
-                ['solve', '我能獨立算完或畫出至少一道示範／真題'],
-                ['checkTrap', '我已辨識出本章最容易扣分的單位或觀念陷阱'],
+                ['explain', '不看課本，能說明本章的道理'],
+                ['solve', '能獨立完成至少一題'],
+                ['checkTrap', '知道本章最容易錯在哪裡'],
               ] as const
             ).map(([key, label]) => (
               <label
@@ -154,7 +151,7 @@ export default function TopicCompletionCelebration({
             type="text"
             value={takeaway}
             onChange={(e) => setTakeaway(e.target.value)}
-            placeholder="選填白帽回歸筆記：這一章讓我以後在考場或工地多了一項什麼真實能力？"
+            placeholder="選填：這一章我學會了什麼？"
             className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-4 py-2.5 text-sm text-slate-900 dark:text-white"
           />
 
@@ -167,8 +164,8 @@ export default function TopicCompletionCelebration({
             <Sparkles className="size-4 text-amber-200" aria-hidden="true" />
             <span>
               {canClaim
-                ? '確認能力證據 · 點亮本章技能星宿與藍圖構件'
-                : '請先勾選至少 1 項上方能力證據'}
+                ? '完成本章'
+                : '請先勾選至少一項'}
             </span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
@@ -177,7 +174,7 @@ export default function TopicCompletionCelebration({
         <div className="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 p-5 space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-sm">
             <CheckCircle2 className="size-5 text-emerald-600" aria-hidden="true" />
-            <span>已將【{topic.title}】歸檔至個人知識資產</span>
+            <span>已將【{topic.title}】標記完成</span>
             {rewardLandmark && (
               <span className="font-mono text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-md border border-amber-200 dark:border-amber-800">
                 🏛️ 已解鎖【{rewardLandmark}】藍圖構件
@@ -230,7 +227,7 @@ export default function TopicCompletionCelebration({
             >
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-blue-100 block">
-                  NEXT CHAPTER
+                  接著讀
                 </span>
                 <h4 className="font-serif text-base font-bold">下一章：{nextTopic.title}</h4>
                 <p className="text-xs text-blue-100/90 line-clamp-1 max-w-xl">{nextTopic.desc}</p>
@@ -245,7 +242,7 @@ export default function TopicCompletionCelebration({
       )}
 
       <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>三引擎能力證據歸檔 · 108 課綱技術高中建築科</span>
+        <span></span>
         <button
           type="button"
           onClick={() => {
@@ -253,7 +250,7 @@ export default function TopicCompletionCelebration({
               navigator
                 .share({
                   title: `${topic.title} | Arch 建築學習基地`,
-                  text: `我剛在 Arch 透過費曼直覺與真題驗證完成了【${subject.title} · ${topic.title}】！`,
+                  text: `我剛在 Arch 讀完【${subject.title} · ${topic.title}】！`,
                   url: window.location.href,
                 })
                 .catch(() => {});

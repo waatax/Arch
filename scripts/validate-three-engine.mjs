@@ -131,22 +131,24 @@ check(
 
 // 5. Validate TopicPageLayout Three-Engine cognitive order & Anti-Hollow-EXP Guardrail #1
 const topicLayoutSrc = read('apps/web/src/components/TopicPageLayout.tsx');
-const posMetalearning = topicLayoutSrc.indexOf('<TopicMetalearningBar');
+const posMetalearning = topicLayoutSrc.indexOf('<ChapterStart');
 const posIntuition = topicLayoutSrc.indexOf('id="stage-intuition"');
 const posConcepts = topicLayoutSrc.indexOf('id="stage-concepts"');
 const posWorked = topicLayoutSrc.indexOf('id="stage-worked-traps"');
 const posPractice = topicLayoutSrc.indexOf('id="stage-exam-practice"');
 const posFeynman = topicLayoutSrc.indexOf('<TopicFeynmanExitCheck');
 const posAdvanced = topicLayoutSrc.indexOf('id="stage-advanced"');
+const posExitCheck = topicLayoutSrc.indexOf('<ChapterExitCheck');
 
 check(
-  '章節頁符合三引擎認知順序 (後設學習 → 直覺 → 三欄觀念 → 掙扎保護例題 → 遙測實戰 → 費曼驗收 → 進階)',
+  '章節頁順序：目標與起點檢查 → 現象 → 觀念 → 選方法與示範 → 練習與真題 → 離章檢核 → 自己講一遍 → 補充',
   posMetalearning > 0 &&
     posMetalearning < posIntuition &&
     posIntuition < posConcepts &&
     posConcepts < posWorked &&
     posWorked < posPractice &&
-    posPractice < posFeynman &&
+    posPractice < posExitCheck &&
+    posExitCheck < posFeynman &&
     posFeynman < posAdvanced
 );
 check(

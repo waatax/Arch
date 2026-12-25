@@ -1187,7 +1187,14 @@ html.arch-lite .bg-blueprint-subtle {
   }
 
   /* ══ 模式二：重點速記表（只留標題與表格） ══ */
+  /* 收合的答案在紙本上直接印出 */
+  .path-answer > summary { display: none !important; }
+  .path-answer::details-content { content-visibility: visible; block-size: auto; }
+
   html[data-print-mode="tables"] #interest-hook,
+  html[data-print-mode="tables"] #chapter-start,
+  html[data-print-mode="tables"] #half-worked,
+  html[data-print-mode="tables"] #exit-check,
   html[data-print-mode="tables"] #application-mastery,
   html[data-print-mode="tables"] #seven-iterations,
   html[data-print-mode="tables"] #worked,
@@ -1204,6 +1211,7 @@ html.arch-lite .bg-blueprint-subtle {
   }
 
   /* ══ 模式三：題目練習卷（只留題目與作答欄） ══ */
+  html[data-print-mode="quiz"] .path-answer,
   html[data-print-mode="quiz"] #interest-hook,
   html[data-print-mode="quiz"] #application-mastery,
   html[data-print-mode="quiz"] #seven-iterations,
