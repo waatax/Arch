@@ -200,14 +200,14 @@ export default function PeriodicExamHub() {
                 108 課綱與各大高工段考真題交叉比對
               </span>
               <span className="rounded-full bg-amber-600/10 px-3 py-1 text-xs font-mono font-bold text-amber-700 dark:text-amber-300 border border-amber-600/20">
-                均一教育平台階梯技能樹
+                階梯式技能樹
               </span>
             </div>
             <h1 className="font-serif text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
               高工各科段考衝刺預備講義與真題對照庫
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-              聚焦 <strong>高一至高三</strong>，特別深化 <strong>高二（國立台中高工建築科指標進度）</strong> 之第一次段考、第二次段考與期末考。完整編列教材章節知識點、考前 10 分鐘公式卡、名校考卷真題交叉剖析與均一階梯精熟檢核。
+              聚焦 <strong>高一至高三</strong>，特別深化 <strong>高二（國立台中高工建築科指標進度）</strong> 之第一次段考、第二次段考與期末考。完整編列教材章節知識點、考前 10 分鐘公式卡、名校考卷真題交叉剖析與階梯精熟檢核。
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export default function PeriodicExamHub() {
           </div>
           <div className="rounded-2xl bg-white/80 dark:bg-slate-800/80 p-3.5 border border-amber-100 dark:border-amber-900/40">
             <span className="text-amber-600 dark:text-amber-400 font-bold block text-[11px]">C · Check 檢核</span>
-            <span className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 block">均一風格階梯掌握度追蹤</span>
+            <span className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-0.5 block">階梯式掌握度追蹤</span>
           </div>
           <div className="rounded-2xl bg-white/80 dark:bg-slate-800/80 p-3.5 border border-rose-100 dark:border-rose-900/40">
             <span className="text-rose-600 dark:text-rose-400 font-bold block text-[11px]">A · Action 精進</span>
@@ -247,7 +247,7 @@ export default function PeriodicExamHub() {
           </div>
         </div>
 
-        {/* 均一風格熟練度儀表板 */}
+        {/* 階梯式熟練度儀表板 */}
         <div className="mt-6 rounded-2xl bg-indigo-900/5 dark:bg-indigo-950/40 p-4 border border-indigo-200/60 dark:border-indigo-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-indigo-600 p-2.5 text-white">
@@ -297,7 +297,7 @@ export default function PeriodicExamHub() {
               <span>🖨️ 整理完畢・全科可列印段考衝刺講義下載與速覽專區</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              每份講義均符合實體出版標準：具備<strong>學生填寫欄、考前破題心法、核心概念與向量圖解、逐步 SOP 示範題、名校段考真題、公式卡、均一檢核點與手寫錯題筆記欄</strong>。
+              每份講義均符合實體出版標準：具備<strong>學生填寫欄、考前破題心法、核心概念與向量圖解、逐步 SOP 示範題、名校段考真題、公式卡、檢核點與手寫錯題筆記欄</strong>。
             </p>
           </div>
           
@@ -679,7 +679,7 @@ export default function PeriodicExamHub() {
                               </div>
 
                               <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1 pt-1">
-                                <span>均一對應精熟指標：</span>
+                                <span>對應能力：</span>
                                 <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{point.junyiMasterySkill}</span>
                               </div>
                             </div>
@@ -791,13 +791,13 @@ export default function PeriodicExamHub() {
                       </div>
                     )}
 
-                    {/* 4. 均一風格段考前階梯自我檢核清單 */}
+                    {/* 4. 段考前階梯自我檢核清單 */}
                     <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 sm:p-5 space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                           <h4 className="font-serif font-bold text-slate-900 dark:text-white text-sm">
-                            均一階梯精熟檢核點（考前劃勾確認）
+                            階梯精熟檢核點（考前劃勾確認）
                           </h4>
                         </div>
                         <span className="text-[11px] font-mono text-slate-400">

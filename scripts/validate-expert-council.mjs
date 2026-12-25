@@ -142,7 +142,7 @@ for (const subject of subjects) {
 console.log(`📋 審核範圍: ${subjects.length} 個科目，共 ${totalTopics} 個教學主題`);
 
 // [E6] 學生看得到的頁面不可宣稱不存在的專家審定
-const endorsement = /Expert Council|專家團隊審核|專家導師聯合審定|通過率 100%|台大學霸|專家審核視覺|專家團隊品質背書|COUNCIL VERIFIED|名師/;
+const endorsement = /Expert Council|專家團隊審核|專家導師聯合審定|通過率 100%|台大學霸|專家審核視覺|專家團隊品質背書|COUNCIL VERIFIED|名師|均一(教育|階梯|風格|對應|檢核)/;
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const full = path.join(dir, entry.name);
   return entry.isDirectory() ? walk(full) : /\.tsx?$/.test(entry.name) ? [full] : [];

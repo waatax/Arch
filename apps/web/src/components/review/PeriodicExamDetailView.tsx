@@ -1181,7 +1181,7 @@ export default function PeriodicExamDetailView({ plan }: Props) {
     </div>
   `).join('')}
 
-  <h2 class="section-title">肆、均一階梯能力精熟自主檢核</h2>
+  <h2 class="section-title">肆、階梯能力精熟自主檢核</h2>
   <div class="card">
     <div class="grid-2">
       ${plan.preExamChecklist.map((item) => `
@@ -1605,12 +1605,12 @@ export default function PeriodicExamDetailView({ plan }: Props) {
             </div>
           </div>
 
-          {/* 均一階梯能力精熟自我檢核清單 */}
+          {/* 階梯能力精熟自我檢核清單 */}
           <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-slate-900 flex items-center gap-1.5">
                 <Target className="h-3.5 w-3.5 text-indigo-600" />
-                <span>均一階梯精熟檢核點（考前逐條劃勾）</span>
+                <span>階梯精熟檢核點（考前逐條劃勾）</span>
               </span>
               <span className="font-mono text-indigo-700 font-bold text-[11px]">
                 {completedCount} / {plan.preExamChecklist.length} 完成 ({progressPercent}%)
@@ -1786,7 +1786,7 @@ export default function PeriodicExamDetailView({ plan }: Props) {
                   </div>
 
                   <div className="text-[11px] font-mono text-slate-500 flex items-center gap-1 pt-1 border-t border-slate-100">
-                    <span>均一教育平台能力指標技能：</span>
+                    <span>對應能力：</span>
                     <span className="text-indigo-700 font-bold">{point.junyiMasterySkill}</span>
                   </div>
                 </article>

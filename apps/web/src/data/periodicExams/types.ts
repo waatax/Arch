@@ -40,7 +40,7 @@ export interface ExamKnowledgePoint {
   keyFormulaOrRule?: string; // 公式或核心法則
   cramTips: string[]; // 考前速記口訣 / 30 秒秒殺點
   trapWarning: string; // 段考致命扣分陷阱
-  junyiMasterySkill: string; // 均一教育平台精熟指標技能名稱
+  junyiMasterySkill: string; // 本題組對應的能力名稱
 }
 
 export interface ExamPaperCrossReference {
@@ -90,7 +90,7 @@ export interface PeriodicExamPlan {
   cramFormulaCards: CramFormulaCard[];
   workedExamples?: ExamWorkedExample[]; // 零基礎必備示範題逐步解題
   crossReferencedQuestions: ExamPaperCrossReference[];
-  preExamChecklist: string[]; // 均一風格階梯檢核清單
+  preExamChecklist: string[]; // 階梯式檢核清單
 }
 
 export interface PeriodicExamFilter {

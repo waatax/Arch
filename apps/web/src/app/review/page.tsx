@@ -76,7 +76,7 @@ export default function ReviewIndexPage() {
                 國立台中高工建築科指標對照
               </span>
               <span className="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-600/20">
-                均一階梯精熟檢核
+                階梯精熟檢核
               </span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
