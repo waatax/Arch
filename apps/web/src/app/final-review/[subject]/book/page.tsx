@@ -1,3 +1,4 @@
+import { PaperDrills } from '@/components/finalReview/PaperDrills';
 import type { Metadata } from 'next';
 import { SiteCheck } from '@/components/SiteCheck';
 import Link from 'next/link';
@@ -5,7 +6,7 @@ import { notFound } from 'next/navigation';
 import MathText from '@/components/MathText';
 import { PrintButton } from '@/components/finalReview/ReviewInteractive';
 import { EXAM_YEARS, FINAL_REVIEW_SUBJECTS, getFinalReviewSubject } from '@/data/finalReview';
-import { chapterQuestions } from '@/data/finalReview/questions.server';
+import { chapterQuestions, chapterWorkedExamples, outlineItems } from '@/data/finalReview/questions.server';
 
 type Params = Promise<{ subject: string }>;
 
@@ -22,12 +23,14 @@ const LABELS = ['A', 'B', 'C', 'D'];
 export default async function FinalReviewBookPage({ params }: { params: Params }) {
   const subject = getFinalReviewSubject((await params).subject);
   if (!subject) notFound();
+  const usedExamples = new Set<string>();
   const unit = subject.outlinePrefix ? '章' : '單元';
 
   return (
     <div className="fr-page">
       <div className="fr-book-toolbar">
         <Link href={`/final-review/${subject.slug}`}>← 回{subject.title}目錄</Link>
+        <a href="./handout.pdf" download>下載整科 PDF</a>
         <PrintButton label="列印整科，或另存 PDF" />
       </div>
       <article className="fr-book">
@@ -42,10 +45,18 @@ export default async function FinalReviewBookPage({ params }: { params: Params }
 
         {subject.chapters.map((c) => {
           const questions = chapterQuestions(subject.slug, c.no);
+          const { examples: candidates, topicTitle } = chapterWorkedExamples(subject, c);
+          const examples = candidates.filter(ex => {
+            if (usedExamples.has(ex.question)) return false;
+            usedExamples.add(ex.question);
+            return true;
+          });
+          const items = outlineItems(subject, c);
           return (
             <section key={c.no} id={`ch-${c.no}`} className="fr-book-chapter">
               <h2>第 {c.no} {unit}　{c.title}</h2>
               <p className="fr-book-meta"><MathText content={c.focus} /></p>
+              {items.length > 0 && <p className="fr-scope"><strong>範圍自查</strong>　{items.map(item => <span key={item.code}>□ {item.label}　</span>)}</p>}
               <h3>在真實建築中</h3>
               <p>{c.onSite}</p>
               <h3>重點</h3>
@@ -58,14 +69,13 @@ export default async function FinalReviewBookPage({ params }: { params: Params }
             <SiteCheck subject={subject.slug} chapter={c.no} />
               <h3>容易錯的地方</h3>
               <ul className="fr-traps">{c.traps.map((t) => <li key={t}><MathText content={t} /></li>)}</ul>
-              <h3>演練題</h3>
-              {c.drills.map((q, i) => (
-                <div key={q.stem} className="fr-book-q">
-                  {q.context ? <p className="fr-drill-context"><MathText content={q.context} /></p> : null}
-                  <div>{i + 1}.　<MathText content={q.stem} /></div>
-                  <ol>{q.options.map((o, k) => <li key={o}>({LABELS[k]}) <MathText content={o} /></li>)}</ol>
-                </div>
-              ))}
+              {examples.map((ex,i) => <div className="fr-demo" key={i}>
+                <h3>延伸示範 {i+1} · {topicTitle}</h3>
+                <MathText content={ex.question} />
+                <ol>{ex.steps.map((step,k) => <li key={k}><MathText content={step} /></li>)}</ol>
+                <strong>核對　</strong><MathText content={ex.answer} />
+              </div>)}
+              <PaperDrills chapter={c} />
               {questions.length ? (
                 <>
                   <h3>對應真題</h3>

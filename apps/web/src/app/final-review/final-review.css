@@ -221,9 +221,9 @@
   .fr-layout { display: block; }
   .fr-section { margin-top: 1.4rem; }
   .fr-drill, .fr-exam, .fr-formula, .fr-book-q, .fr-chapter-row { break-inside: avoid; }
-  .fr-book-chapter { break-before: page; padding-top: 0; }
+  .fr-book-chapter { padding-top: 5mm; }
   .fr-book-chapter > h2, .fr-section-head { break-after: avoid; }
-  .fr-book-cover { padding-top: 22vh; border-bottom: 2px solid #111827; }
+  .fr-book-cover { padding: 0 0 3mm; border-bottom: 2px solid #111827; }
   .fr-book { max-width: none; font-size: 10.5pt; line-height: 1.6; }
   .fr-concept[open] summary::after, .fr-concept summary::after { content: ''; }
   .fr-formula { background: transparent !important; }
@@ -231,4 +231,38 @@
   /* 全站 @media print 會隱藏 button；演練題作答區在紙本改看書冊頁 */
   .fr-option { border-color: #9ca3af !important; }
   .fr-grade-A { color: #111827 !important; border-color: #111827 !important; }
+}
+
+.fr-tag { color: var(--fr-accent); font-size: .84em; margin-right: .5em; }
+.fr-scope { font-size: .9em; line-height: 1.65; }
+.fr-demo { border-left: 3px solid var(--fr-accent); padding: .2em 1em; margin: 1em 0; overflow-wrap: anywhere; }
+.fr-demo h3 { margin-top: 0; }
+.fr-demo ol { list-style: decimal; padding-left: 1.5em; }
+.fr-book-q ol.fr-long { display: block; }
+.fr-book-q li { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .fr-book-q ol { display: block; }
+  .fr-book-toc { columns: 1; }
+  .fr-book-toolbar { flex-wrap: wrap; gap: .7rem; }
+}
+@media print {
+  .fr-book h3, .fr-book-meta, .fr-demo > :nth-child(2) { break-after: avoid; }
+  .fr-book h3 { margin: 2.6mm 0 1mm; font-size: 11pt; }
+  .fr-book p, .fr-demo ol { margin-block: 1mm; }
+  .fr-book-toc { margin-top: 2mm; }
+  .fr-book-cover h1 { font-size: 21pt; }
+  .fr-book li, .fr-book-answers p { break-inside: avoid; }
+  .fr-book .fr-essentials li, .fr-book .fr-traps li { padding-block: 1mm; line-height: 1.55; margin: 0; }
+  .fr-book .fr-essentials li::before { top: 1mm; }
+  .fr-demo, .fr-book-q { margin: 2mm 0; }
+  .fr-book-answers { padding-top: 0; }
+  .fr-book-q ol { font-size: 10pt; }
+  nextjs-portal { display: none !important; }
+}
+
+@media print {
+  .fr-book .fr-book-chapter { break-before: auto; break-inside: auto; margin-top: 0; }
+  .fr-book > .fr-book-cover { margin: 0; }
+  .fr-book .fr-demo li { margin: .3em 0; }
+  .fr-book .fr-demo h3 { break-after: avoid; }
 }

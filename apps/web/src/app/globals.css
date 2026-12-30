@@ -1694,3 +1694,17 @@ html.arch-lite .bg-blueprint-subtle {
   .boost-quiz { display: none !important; }
   .key-card { break-inside: avoid; background: transparent; }
 }
+
+.study-check .study-path { display: flex; gap: .25em .6em; flex-wrap: wrap; list-style: none; margin: .45em 0; padding: 0; }
+.study-check .study-path li { display: flex; align-items: center; gap: .6em; font-size: .94em; font-weight: 600; }
+.study-path svg { color: currentColor; flex-shrink: 0; }
+@media print {
+  .study-check { margin-block: 2mm; padding: 2mm 3mm; line-height: 1.5; }
+  .study-check .study-path { margin-block: 1mm; }
+  .term-handout .handout-unit { padding: 3mm; margin-block: 3mm; }
+  .handout-unit > * + * { margin-top: 2mm; }
+  .handout-unit-heading, .handout-exercise-label, .handout-knowledge h4 { break-after: avoid; }
+  .handout-case, .handout-past-papers { break-inside: auto; }
+}
+
+@media print { aside.study-check { display: block !important; } }

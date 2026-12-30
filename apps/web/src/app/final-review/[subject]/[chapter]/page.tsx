@@ -1,3 +1,4 @@
+import { PaperDrills } from '@/components/finalReview/PaperDrills';
 import type { Metadata } from 'next';
 import { SiteCheck } from '@/components/SiteCheck';
 import Link from 'next/link';
@@ -99,6 +100,11 @@ export default async function FinalReviewChapterPage({ params }: { params: Param
             <SiteCheck subject={subject.slug} chapter={chapter.no} />
           </section>
 
+          <div className="hidden print:block">
+            <PaperDrills chapter={chapter} />
+            <h3>核對與訂正</h3>
+            {chapter.drills.map((q,i) => <p key={i}>{i+1}. ({'ABCD'[q.answer]})　<MathText content={q.why} /></p>)}
+          </div>
           <section id="drills" className="fr-section fr-no-print" aria-labelledby="h-drills">
             <div className="fr-section-head"><h2 id="h-drills">演練題</h2><p>由基礎到鑑別，答完立刻看解析</p></div>
             <DrillSet drills={chapter.drills} storageKey={`${subject.slug}/${chapter.no}`} />
