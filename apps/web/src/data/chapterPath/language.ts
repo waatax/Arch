@@ -41,7 +41,7 @@ export const chinesePath: ChapterPathMap = {
     ['「子時」是現在的幾點？', '晚上 11 點到凌晨 1 點。', '一個時辰是 2 小時，從子時開始推。'],
     [['看到弱冠、不惑', '年齡代稱：20 歲、40 歲'], ['主張兼愛非攻', '墨家'], ['把園外的山納入景色', '借景']],
     ['2026 年是丙午年。推算 2030 年的干支。', ['天干順序：甲乙丙丁戊己庚辛壬癸', '地支順序：子丑寅卯辰巳午未申酉戌亥'], [['丙往後數 4 個？', '庚'], ['午往後數 4 個？結果？', '戌；2030 年是庚戌年。']]],
-    [['《史記》屬於經、史、子、集的哪一部？', '史部。', 5], ['對聯貼在門上，上聯在面對門的哪一側？（傳統直書）', '右側。', 6], ['《營造法式》是哪個朝代的書？內容是什麼？', '北宋；官方建築的規範與工料標準。', 10]],
+    [['《史記》屬於經、史、子、集的哪一部？', '史部。', 5], ['對聯貼在門上，上聯在面對門的哪一側？（傳統直書）', '右側。', 6], ['《營造法式》是哪個朝代的書？內容是什麼？', '北宋；官方建築的規範與工料標準。', 9]],
   ),
 };
 
@@ -58,14 +58,14 @@ export const englishPath: ChapterPathMap = {
     ['She ___ (go) to school every day. 填什麼？', 'goes，第三人稱單數現在式。', '先練「找主詞 → 找時間 → 決定動詞」這三步。'],
     [['有 since、for', '現在完成式'], ['有 yesterday、ago', '過去簡單式'], ['enjoy、finish、avoid 之後', 'V-ing']],
     ['改正：He has finished the report yesterday.', ['主詞 He，動詞 has finished', '時間訊號 yesterday 是已結束的過去'], [['該用什麼時態？', '過去簡單式。'], ['正確句子？', 'He finished the report yesterday.']]],
-    [['Each of the students ___ (have) a book. 填什麼？', 'has，主詞是單數 each。', 9], ['The movie was boring / bored，哪個對？', 'boring，事物「令人」無聊用 -ing。', 12], ['stop to smoke 和 stop smoking 差在哪裡？', '停下來去抽菸；戒菸或停止抽菸。', 18]],
+    [['Each of the students ___ (have) a book. 填什麼？', 'has，主詞是單數 each。', 9], ['The movie was boring / bored，哪個對？', 'boring，事物「令人」無聊用 -ing。', 12], ['stop to smoke 和 stop smoking 差在哪裡？', '停下來去抽菸；戒菸或停止抽菸。', 17]],
   ),
   'conversation-daily-use': path(
     ['由問句的關鍵字找到正確回應', '用禮貌的方式請求與拒絕', '辨認對話發生的地點'],
     ['How are you? 和 How do you do? 都是問身體好不好嗎？', '不是；How do you do? 是初次見面的正式問候。', '先把功能句和字面意思分開記。'],
     [['How long', '回答一段時間'], ['How often', '回答頻率'], ['Would you mind…?', '答應要說 Not at all']],
     ['A: Would you mind turning down the music? B: ______ 你願意配合，該怎麼回答？', ['mind 是「介意」', '願意配合 = 不介意'], [['選 Yes, of course 還是 No, not at all？', 'No, not at all.'], ['回答後還可以補一句什麼？', "I'm sorry. I'll turn it down right away."]]],
-    [['How soon will the bus come? 可以回答 Twice a day 嗎？', '不行，那是頻率；應答 In ten minutes。', 15], ['想婉拒邀約，除了 I can\'t，還要說什麼才有禮貌？', '先感謝，再給理由，或提出下次再約。', 16], ['For here or to go? 通常在哪裡聽到？', '速食店或咖啡店。', 3]],
+    [['How soon will the bus come? 可以回答 Twice a day 嗎？', '不行，那是頻率；應答 In ten minutes。', 14], ['想婉拒邀約，除了 I can\'t，還要說什麼才有禮貌？', '先感謝，再給理由，或提出下次再約。', 15], ['For here or to go? 通常在哪裡聽到？', '速食店或咖啡店。', 3]],
   ),
   'reading-comprehension': path(
     ['分辨主旨題、細節題、推論題', '回到原文找出依據的句子', '判斷代名詞指誰'],
@@ -79,21 +79,21 @@ export const englishPath: ChapterPathMap = {
     ['beam 和 column，哪個是梁、哪個是柱？', 'beam 是梁，column 是柱。', '先把 beam、column、slab、wall、foundation 五個字記熟。'],
     [['看到 plan、elevation、section', '平面圖、立面圖、剖面圖'], ['看到 reinforced', '加了鋼筋或補強的'], ['看到全大寫縮寫', '先看圖例，再推全名']],
     ['翻譯：The slab is 150 mm thick and supported by four beams.', ['slab = 樓板', 'thick 前面接尺寸，表示厚度'], [['supported by 是什麼意思？', '由……支撐。'], ['全句？', '這塊樓板厚 150 mm，由四根梁支撐。']]],
-    [['PPE 是什麼？舉兩個例子。', '個人防護具；helmet（安全帽）、harness（安全帶）。', 6], ['MEP 指哪三種系統？', '機械、電氣、給排水。', 16], ['a 3-meter-high wall 為什麼 meter 不加 s？', '數字與單位合成形容詞時，單位用單數。', 14]],
+    [['PPE 是什麼？舉兩個例子。', '個人防護具；helmet（安全帽）、harness（安全帶）。', 6], ['MEP 指哪三種系統？', '機械、電氣、給排水。', 15], ['a 3-meter-high wall 為什麼 meter 不加 s？', '數字與單位合成形容詞時，單位用單數。', 14]],
   ),
   'grammar-clauses': path(
     ['判斷關係代名詞用 who、which、that 還是 what', '把關係子句減化成分詞片語', '正確使用 because 與 because of'],
     ['The man ___ lives next door is a teacher. 填什麼？', 'who（或 that），先行詞是人，且當主詞。', '先練圈出先行詞，再看空格後面缺什麼。'],
     [['前面沒有先行詞', 'what'], ['有逗號', '不能用 that'], ['後面是名詞，不是完整句子', '用 because of、despite 等介系詞']],
     ['合併：The bridge was built in 1935. It is still in use.（用關係子句）', ['先行詞 the bridge 是物', '第二句的主詞 It 就是 the bridge'], [['合併後的句子？', 'The bridge, which was built in 1935, is still in use.'], ['減化後？', 'The bridge, built in 1935, is still in use.']]],
-    [['I don\'t know where is he. 錯在哪裡？', '間接問句用直述語序：where he is。', 2], ['The boss had the wall ___ (paint). 填什麼？', 'painted，牆是被油漆。', 17], ['Although it rained, but we went out. 錯在哪裡？', 'although 與 but 只能用一個。', 13]],
+    [['I don\'t know where is he. 錯在哪裡？', '間接問句用直述語序：where he is。', 2], ['The boss had the wall ___ (paint). 填什麼？', 'painted，牆是被油漆。', 16], ['Although it rained, but we went out. 錯在哪裡？', 'although 與 but 只能用一個。', 13]],
   ),
   'reading-infographics': path(
     ['先讀標題、單位、註解再作答', '用正確介系詞描述增減', '交叉比對兩份文件找答案'],
     ['由 50 增加到 80，是 increased by 30 還是 increased to 30？', 'by 30（增加的量）或 to 80（到達的量）。', 'by 與 to 的差別先弄清楚，圖表題就對一半。'],
     [['看到星號 *', '答案常藏在註解的例外條件'], ['問 the most、the least', '逐一比較，不憑印象'], ['Email 配時刻表', '先從 Email 找條件，再去表中找']],
     ['票價表：Adult 300 元，Student 200 元，*10% off for groups of 10 or more. 8 名學生與 2 名大人一起買票，總價多少？', ['人數 8 + 2 = 10，達到團體門檻', '原價 = 8 × 200 + 2 × 300 = 2200 元'], [['折扣後？', '2200 × 0.9 = 1980 元'], ['若少一名學生，還有折扣嗎？', '沒有，只剩 9 人。']]],
-    [['The number remained steady 是什麼意思？', '數量維持不變。', 14], ['Keep out of reach of children 常出現在哪裡？', '藥品或清潔劑標籤，意思是放在兒童拿不到的地方。', 10], ['Notice 裡的 effective June 1 是什麼意思？', '6 月 1 日起生效。', 2]],
+    [['The number remained steady 是什麼意思？', '數量維持不變。', 12], ['Keep out of reach of children 常出現在哪裡？', '藥品或清潔劑標籤，意思是放在兒童拿不到的地方。', 10], ['Notice 裡的 effective June 1 是什麼意思？', '6 月 1 日起生效。', 2]],
     [['(8*200+2*300)*0.9', 1980]],
   ),
   'cloze-passage-structure': path(
@@ -101,7 +101,7 @@ export const englishPath: ChapterPathMap = {
     ['however 和 therefore，哪個表示轉折、哪個表示結果？', 'however 轉折；therefore 結果。', '先把轉折、因果、遞進、舉例四類各記兩個字。'],
     [['四個選項是同一個字的變化', '考詞性或時態'], ['四個選項都是連接副詞', '先決定前後句關係'], ['句子裡有 this、these、such', '它前面一定有所指的內容']],
     ['The old school was small. ______, it had a large playground. 選 Therefore / However / For example。', ['前句：學校小', '後句：操場大，與「小」相反'], [['前後句是什麼關係？', '轉折。'], ['答案？', 'However']]],
-    [['空格在 a 和名詞之間，通常填什麼詞性？', '形容詞。', 12], ['Despite 後面可以直接接完整句子嗎？', '不行，要接名詞或 V-ing；接句子用 although。', 14], ['look forward to 後面接什麼？', 'V-ing 或名詞。', 5]],
+    [['空格在 a 和名詞之間，通常填什麼詞性？', '形容詞。', 12], ['Despite 後面可以直接接完整句子嗎？', '不行，要接名詞或 V-ing；接句子用 although。', 13], ['look forward to 後面接什麼？', 'V-ing 或名詞。', 5]],
   ),
   'grammar-mastery': path(
     ['由時間判斷假設語氣用哪一型', '寫出否定副詞開頭的倒裝句', '用 must have、should have 表達對過去的推測與遺憾'],
@@ -129,6 +129,6 @@ export const englishPath: ChapterPathMap = {
     ['「這本書我看過了」翻成英文，主詞是誰？', 'I，I have read this book.', '中文的開頭不一定是主詞，先找「誰做了什麼」。'],
     [['中文有「因為……所以」', '英文只用一個連接詞'], ['「有」一棵樹', 'There is，不是 have'], ['重組題', '先找動詞，再決定主詞，最後放修飾語']],
     ['翻譯：因為下大雨，工程延後了三天。', ['主詞：the project', '動作：被延後，用被動 was delayed'], [['「因為下大雨」怎麼寫？', 'because of the heavy rain'], ['全句？', 'The project was delayed for three days because of the heavy rain.']]],
-    [['重組：is / to / it / important / wear / a helmet', 'It is important to wear a helmet.', 3], ['I very like it 錯在哪裡？', 'very 不能修飾動詞；改成 I like it very much.', 16], ['寫完英文句子，至少檢查哪三件事？', '主詞動詞一致、時態、大小寫與標點。', 11]],
+    [['重組：is / to / it / important / wear / a helmet', 'It is important to wear a helmet.', 3], ['I very like it 錯在哪裡？', 'very 不能修飾動詞；改成 I like it very much.', 15], ['寫完英文句子，至少檢查哪三件事？', '主詞動詞一致、時態、大小寫與標點。', 11]],
   ),
 };

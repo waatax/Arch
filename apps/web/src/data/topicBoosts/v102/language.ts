@@ -65,24 +65,6 @@ export const chineseV102: SubjectBoostMap = {
           ['賀詞辨析', '新居落成：美輪美奐、華廈開新'],
         ],
       ),
-      c(
-        '喜慶、開業、居室與哀輓題辭速查：建築落成與職涯常用辭彙',
-        ['CH2.4.2', 'CH2.3.2'],
-        '建築科學生畢業進職場或考統測，最常考**祝賀題辭的正確場合歸屬**：(1) **新居落成／建築竣工**：美輪美奐、棟宇維新、華廈開新、竹苞松茂、里仁為美；(2) **商店開業／事務所成立**：駿業宏開、大展鴻圖、近悅遠來、鴻猷大展；(3) **婚嫁喜慶**：天作之合、百年好合、宜室宜家（女嫁用「于歸之喜、之子于歸」）；(4) **祝壽**：男壽用「松柏長青、南極星輝」、女壽用「慈竹長春、萱堂日永」、雙壽用「椿萱並茂」；(5) **哀輓**：男喪「典型夙昔、哲人其萎」、女喪「彤管流芳、坤儀足式」、師長「教澤永懷、立雪神傷」！',
-        ['應用場合', '正確代表題辭', '最常混搭陷阱'],
-        [
-          ['新居／建築落成', '美輪美奐、竹苞松茂、華廈開新', '「美輪美奐」專形容建築高大華美，不用於風景食物'],
-          ['生子／生女', '弄璋之喜（男）／弄瓦之喜（女）', '璋為玉器（男）、瓦為紡磚（女）勿寫反'],
-          ['醫療診所開業', '杏林春暖、華佗再世、仁心仁術', '「杏壇」指教育界、「杏林」才是醫界！'],
-          ['教育界／退休', '春風化雨、杏壇之光、桃李滿門', '勿將「杏林」送給老師'],
-        ],
-        [
-          ['杏壇 vs 杏林', '杏壇＝教育界、杏林＝醫療界'],
-          ['美輪美奐', '專頌建築物宏偉華美（新居落成）'],
-          ['弄璋弄瓦', '生男弄璋、生女弄瓦'],
-          ['椿萱意象', '椿樹喻父、萱草喻母'],
-        ],
-      ),
     ],
     quiz: [
       q('學生寄信感謝建築系指導老師的悉心指導，信封中路收信人欄應寫「陳大明老師 ＿＿」，空格中選用哪一個啟封詞最為得體？', ['敬啟', '道啟', '膝下', '惠存'], 1, '對師長寄信封套應使用「道啟」或「鈞啟」；「敬啟」意為請對方恭敬開啟，屬不敬失禮誤用；「膝下」為對父母之提稱語。'),
@@ -90,42 +72,6 @@ export const chineseV102: SubjectBoostMap = {
   },
   'linguistics': {
     concepts: [
-      c(
-        '統測高頻修辭辨識矩陣：借代、轉化、映襯、雙關與排比一次釐清',
-        ['CH1.3.1', 'CH1.3.2'],
-        '修辭辨析是統測國文穩拿分的關鍵，辨別五組最常混肴的修辭：(1) **借代 vs 譬喻**：譬喻有本體與喻體的「相似聯想」（像、如、是），**借代是「直接以相關特徵取代本體」**（如用「朱門」代豪門、「干戈」代戰爭、「杏壇」代教育）；(2) **轉化（擬人、擬物、形象化）**：賦予無生命建築物人類情感或將抽象化為具體動作（如「梁柱在夜色裡沉思」、「把陽光切成幾何薄片」）；(3) **映襯**：把相反觀點並列突顯張力（如「朱門酒肉臭，路有凍死骨」）；(4) **層遞**：按大小、輕重、遠近依序推進；(5) **設問**：有問無答稱「懸問」、問而自答稱「提問」、答案在反面稱「激問（反詰）」！',
-        ['修辭格', '核心判斷線索', '建築與文學例句'],
-        [
-          ['借代', '不出現本體，用局部／特徵／專名取代', '「朱門」代豪宅、「布衣」代平民'],
-          ['轉化（形象化）', '物擬人、人擬物、虛化實', '「清水模牆面靜靜吞嚥午後喧囂」'],
-          ['映襯', '兩相反概念緊密對照', '「越是宏大的穹頂，越顯出人影的渺小」'],
-          ['激問（反詰）', '疑問句式，答案已明擺在反面', '「不注重耐震施工，豈能保障生命安全？」'],
-        ],
-        [
-          ['借代無喻詞', '無相似比喻，靠密切相關性取代'],
-          ['設問三類', '懸問留白、提問自答、激問反義'],
-          ['排比門檻', '三句以上結構相似語氣連貫'],
-          ['互文足義', '「秦時明月漢時關」前後互相補充'],
-        ],
-      ),
-      c(
-        '統測易錯形音義與常見病句四大類型：冗贅、搭配不當與歧義',
-        ['CH1.1.1', 'CH1.1.2'],
-        '現代語文測驗常以「下列文句何者用字完全正確／語意最通順」出題。字形防雷口訣看部首本義：**「按部就班」**（部隊的部，非步驟之步）、**「再接再厲」**（磨石厲，非勵）、**「迫不及待」**（來不及，非急）、**「一籌莫展」**（竹籌，非愁）、**「美輪美奐」**（輪高大、奐眾多，非倫／煥）！病句快篩四檢查：(1) **語意冗贅重複**（如「切忌不要忘記」、「約莫三十餘人左右」）；(2) **主語殘缺或中途易轍**（如「經過建築師設計，使這棟老屋煥然一新」缺主詞！）；(3) **動賓搭配不當**（如「發揚建築品質」應改「提升」）；(4) **否定失當**（雙重否定變肯定，如「難免不發生意外」意思寫反！）。',
-        ['病句類型', '典型錯誤句例', '精準修改方式'],
-        [
-          ['雙重否定誤用', '施工切忌不要疏忽安全細節', '刪去「不要」→ 施工切忌疏忽安全細節'],
-          ['介詞掩蓋主語', '透過綠建築設計，讓室溫降低三度', '刪「透過」或「讓」，使主詞明確'],
-          ['詞語冗贅疊床', '基地面積大約將近五百坪左右', '「大約、將近、左右」三留一即可'],
-          ['成語誤用對象', '設計師對這張草圖「如數家珍」地批判', '「如數家珍」為對熟悉事物娓娓道來，非批判'],
-        ],
-        [
-          ['部首辨義', '按「部」就班、再接再「厲」'],
-          ['否定陷阱', '切忌、防止、避免後不可再加「不」'],
-          ['成語防雷', '「炙手可熱」多喻權勢氣焰盛'],
-          ['謙敬詞位', '「拋磚引玉」只用於自謙不評他人'],
-        ],
-      ),
     ],
     quiz: [
       q('下列各句中的成語與用字，何者完全正確且使用得當？', ['工地監造必須按步就班落實檢核，絕不可掉以輕心', '新落成的市立圖書館外觀美輪美奐，結合自然採光成為城市地標', '他對建築法規一愁莫展，決定先從基礎平面圖重頭學起', '這份施工計畫切忌不要遺漏防颱排水措施'], 1, '「美輪美奐」專指建築物高大華美且用字正確；其餘應改為「按部就班」、「一籌莫展」、刪去「不要」。'),
@@ -151,23 +97,6 @@ export const chineseV102: SubjectBoostMap = {
           ['先題後文', '長題組先讀題幹鎖定找證據目標'],
         ],
       ),
-      c(
-        '非連續性文本（圖表、雷達圖、時間軸）交叉判讀四檢核',
-        ['CH2.2.2', 'CH2.1.3'],
-        '108 課綱統測極偏愛把文字搭配統計圖、雷達圖、流程圖或公告表單出成題組（甚至連 115 年國文寫作都結合雷達圖！）。判讀非連續文本必做四項檢核：(1) **標題與時間範圍**：先看資料統計的是哪一年、哪個族群；(2) **軸線單位與起點**：檢查縱軸是否從 0 開始、單位是「千人」還是「百分比」、是「累計值」還是「單年增量」；(3) **極值與反轉點**：找出最高、最低、交會或趨勢翻轉處；(4) **圖文互證**：選項若寫「圖表顯示甲原因導致乙趨勢」，須檢查圖表本身是否只有呈現「相關」而真正原因須回到文字說明確認！',
-        ['圖表檢核項', '必查細節', '常見誤讀案例'],
-        [
-          ['圖表標題與註腳', '調查母體、樣本條件與例外註記', '忽略「不含公部門」等附註而錯判全體'],
-          ['坐標單位與比例', '百分比 vs 絕對數量', '把市占率上升誤解為總產量必然增加'],
-          ['雷達圖各向度', '頂點代表最高分、面積代表綜合表現', '誤把單一向度最高當作整體各項皆優'],
-        ],
-        [
-          ['看圖先看框', '先讀標題、軸單位、圖例、註腳'],
-          ['相關非因果', '單純折線同步不自動證明因果'],
-          ['比例與總量', '分母變動時比例與總數方向可相反'],
-          ['跨頁對應', '文字段落常補充圖表未畫的條件'],
-        ],
-      ),
     ],
     quiz: [
       q('閱讀統測非連續性文本圖表題時，若短文寫「甲街區中午有 30 人經過遮雨廊道，傍晚僅 12 人經過」，據此推出「傍晚行人比中午更不喜歡走遮雨廊道」，這項推論主要犯了何種邏輯疏失？', ['將長度與面積的單位換算完全寫錯', '缺乏各時段總行人母數與天氣條件對照', '把折線圖數據誤當成圓餅圖百分比', '文章中過度使用反詰激問修辭手法'], 1, '傍晚人數少可能是總體行人基數原本就少（例如 12/15 = 80% 反高於 30/60 = 50%），未查分母與降雨條件即下結論屬過度推論。'),
@@ -191,24 +120,6 @@ export const chineseV102: SubjectBoostMap = {
           ['細節勝口號', '一個真實場景勝過十句空洞名言'],
           ['回應圖表', '遇雷達圖或引文必明確援引分析'],
           ['建築人題材', '實作模型、老屋觀察是極佳獨家素材'],
-        ],
-      ),
-      c(
-        '111–115 年統測寫作真題題型解碼：從「經驗反思」到「圖表整合」',
-        ['CH3.2.1', 'CH3.3.1'],
-        '回顧近五年統測國文寫作命題脈絡，呈現鮮明的「**生活情境＋思辨轉折**」趨勢：111 年〈心眼〉考辨析謹慎防備與算計的界線；112 年〈選項多的自由或負擔〉考決策兩難與取捨；113 年結合閱讀題組「IKEA 效應」考親手投入如何改變價值評價；114 年〈人際邊界〉考界線受挑戰後的覺察與調整；115 年結合雷達圖考「物品價值如何隨時間改變」。高工建築科考生極佔優勢：舉凡**親手鋸木製模產生的情感價值（IKEA 效應）**、**保留或拆除老屋的價值演變**、**設計定案時選項過多的取捨**，都是天然且毫不撞題的滿分級素材庫！',
-        ['近五年統測寫作主題', '命題核心考驗', '建築科獨家高分取材方向'],
-        [
-          ['115 物品價值隨時間改變', '時間軸對比＋回應雷達圖向度', '祖父舊木工刨刀或老磚瓦從實用轉為情感文化價值'],
-          ['114 人際邊界', '具體界線衝突事件＋溝通調整', '專題分組製模時的分工界線與尊重同伴創意'],
-          ['113 親手投入與 IKEA 效應', '扣緊引文＋正反效果反思', '熬夜手做 1:50 建築模型：成就感與不願割捨缺陷的盲點'],
-          ['112 選項多是自由或負擔', '決策案例＋立場論證', '材料與設計草圖方案過多時的收斂取捨原則'],
-        ],
-        [
-          ['避免偏題', '每一段都應有一句話回扣題目核心'],
-          ['時間變化', '「改變」題必同時寫出前期與後期對照'],
-          ['雙面思辨', '看見正面效應也檢視盲點更能拿高分'],
-          ['時間控管', '選擇題限 45 分，預留 50 分寫作文'],
         ],
       ),
     ],
@@ -280,24 +191,6 @@ export const englishV102: SubjectBoostMap = {
           ['字根表核心', 'struct 建、spect 看、port 運'],
           ['字尾定詞性', '-tion 名、-ive/-al 形、-ize 動'],
           ['否定字首', 'un-/in-/im-/dis-/ir-/il-'],
-        ],
-      ),
-      c(
-        '統測高頻動詞片語 12 組必背群組：turn、put、look、take 一次區分',
-        ['EN1.3.2', 'EN1.3.3'],
-        '統測字彙與克漏字常考動詞片語（Phrasal Verbs），最常把同一個動詞配四種介副詞當選項：(1) **put 家族**：`put off`（延期 = postpone）、`put out`（撲滅火）、`put up with`（忍受 = tolerate）；(2) **turn 家族**：`turn down`（拒絕／調小聲）、`turn out`（結果證明是）、`turn in`（繳交）；(3) **look 家族**：`look into`（調查）、`look up to`（敬仰）、`look down on`（輕視）、`look forward to + V-ing`（期待）；(4) **take 家族**：`take over`（接管）、`take place`（發生，無被動！）、`take turns`（輪流）、`take advantage of`（善用／佔便宜）！',
-        ['核心動詞', '高頻片語', '精準同義字／中文'],
-        [
-          ['put', 'put off / put out / put up with', 'postpone 延期 / extinguish 撲滅 / tolerate 忍受'],
-          ['turn', 'turn down / turn out / turn up', 'reject 拒絕 / prove to be 結果是 / appear 出現'],
-          ['look', 'look into / look after / look up to', 'investigate 調查 / take care of 照顧 / admire 景仰'],
-          ['take', 'take place / take over / take part in', 'happen 發生 / control 接管 / participate in 參與'],
-        ],
-        [
-          ['無被動動詞', 'take place / happen / occur 絕不用被動'],
-          ['put off', '= postpone = delay（後接 V-ing）'],
-          ['turn down', '雙義：拒絕提議／調降音量'],
-          ['give in/up', 'give up 放棄；give in 屈服讓步'],
         ],
       ),
     ],
@@ -393,42 +286,6 @@ export const englishV102: SubjectBoostMap = {
   },
   'reading-comprehension': {
     concepts: [
-      c(
-        '統測英文閱讀「主旨題、細節題、NOT 反向題與詞義推論題」四套刀法',
-        ['EN3.1', 'EN3.2', 'EN3.3'],
-        '統測閱讀測驗（113 年起 14 題、28 分）決勝關鍵在於「**分題型用對策略、不從頭到尾逐字硬譯**」：(1) **主旨題（Main Idea / Best Title）**：讀首段尾句、各段第一句（Topic Sentence）與末段結論，剔除「太窄（只講單一例子）」與「太寬（超出文章範疇）」選項；(2) **細節定位題**：用題幹專有名詞、數字、年代快速掃讀（Scanning）定位原句，尋找**同義改寫（Paraphrase）**；(3) **NOT true / NOT mentioned 反向題**：把四個選項當四張查核卡，逐一標記在原文第幾行找到，切記 `NOT mentioned as a reason` 是問「**沒被用來當原因**」，不是那個詞沒出現過！；(4) **推論題（infer / imply）**：選離原文「一步之遙」的邏輯必然，刪去過度腦補！',
-        ['閱讀題型', '破題定位區', '核心防錯規則'],
-        [
-          ['主旨／標題題', '首段＋各段首句＋末段結論', '刪去只提單一段落細節的「以偏概全」選項'],
-          ['細節事實題', '掃讀專名／數字回原文前後句', '正解多為同義改寫，照抄原文反常偷偷改條件'],
-          ['NOT / EXCEPT 題', '逐項回文打勾消去三個正確者', '圈出題幹 NOT，防看太快誤選第一個正確項'],
-          ['生字猜義題', '看同位語、破折號、舉例與轉折詞', '將四個選項代回原句檢查邏輯是否順暢'],
-        ],
-        [
-          ['同義改寫', '統測正解愛用同義字替換原句'],
-          ['反向圈記', '看到 NOT / EXCEPT 先畫大圈警惕'],
-          ['段落重心', 'However / But 之後常是作者真正觀點'],
-          ['配速策略', '每篇閱讀限 5–7 分鐘，先掃題幹'],
-        ],
-      ),
-      c(
-        '同義改寫（Paraphrase）與指代詞（it / they / this / former）追蹤術',
-        ['EN3.4', 'EN3.5'],
-        '為什麼明明看懂文章，選項卻還是二選一猜錯？關鍵就在**同義改寫（Paraphrasing）**與**指代關係（Reference）**！命題委員常把原文的 `cost a fortune` 改寫成選項 `expensive`、把 `lack of sunlight` 改寫成 `insufficient natural light`、把 `drop by half` 改寫成 `decrease by 50%`。而面對 `What does "it / they / the former" refer to?` 時，先看**單複數一致性**（`they` 絕不可能指單數名詞！），再往**前一句的主詞與受詞**代入原句讀通順，並注意 `the former` 指前者、`the latter` 指後者！',
-        ['原文常見表達', '統測選項典型改寫', '解讀技巧'],
-        [
-          ['cut down on / drop sharply', 'reduce / decrease significantly', '動詞片語改為單一正式動詞'],
-          ['play a vital role in', 'be essential / important to', '慣用語改為核心形容詞'],
-          ['the former … the latter', '前者 … 後者', '依序對應前句出現的兩個名詞'],
-          ['not only A but also B', 'both A and B', '句型結構等效轉換'],
-        ],
-        [
-          ['數的一致', 'this/it 找單數或整句；these/they 找複數'],
-          ['否定改寫', 'hardly / rarely / fail to = 否定意味'],
-          ['雙重否定', 'not uncommon = common（常見）'],
-          ['原字陷阱', '原文原字重組卻改掉反義詞常是誘答'],
-        ],
-      ),
     ],
     quiz: [
       q('In a reading passage, "The two towers share a base; the former houses offices, while the latter serves as a museum." What does "the latter" refer to?', ['The shared base', 'The first tower', 'The second tower', 'The office workers'], 2, 'the former 指前者（第一座塔），the latter 指後者（第二座塔）。'),
@@ -436,24 +293,6 @@ export const englishV102: SubjectBoostMap = {
   },
   'vocabulary-professional': {
     concepts: [
-      c(
-        '建築工程與工地現場必背 24 個專業英文核心詞：結構、材料與製圖',
-        ['EN1.3.4', 'EN1.4.1'],
-        '建築科學生不論應考 PVQC 建築專業英文、閱讀國際建築案例或看懂 AutoCAD/Revit 英文介面，都必須熟記三大工程詞庫：(1) **結構與力學**：`beam`（梁）、`column`（柱）、`slab`（樓板）、`truss`（桁架）、`foundation`（基礎）、`tension / compression / shear`（拉／壓／剪力）、`equilibrium`（平衡）；(2) **材料與施工**：`reinforced concrete (RC)`（鋼筋混凝土）、`aggregate`（粒料）、`slump test`（坍度試驗）、`formwork`（模板）、`scaffolding`（鷹架）、`curing`（養護）；(3) **製圖與測量**：`elevation`（立面／高程）、`section`（剖面）、`scale`（比例尺）、`benchmark`（水準點）、`azimuth`（方位角）！',
-        ['專業領域', '高頻核心英文詞彙', '中文精準對照'],
-        [
-          ['結構與力學', 'beam, column, slab, truss, load, tension, shear', '梁、柱、樓板、桁架、載重、拉力、剪力'],
-          ['材料與試驗', 'cement, aggregate, mortar, slump, curing, ductility', '水泥、粒料、砂漿、坍度、養護、延性'],
-          ['製圖與設計', 'plan, elevation, section, perspective, blueprint, facade', '平面、立面、剖面、透視、藍圖、建築立面'],
-          ['施工與安全', 'foundation, formwork, scaffolding, helmet, harness', '基礎、模板、鷹架、安全帽、安全背帶'],
-        ],
-        [
-          ['RC 全名', 'Reinforced Concrete（鋼筋混凝土）'],
-          ['PPE 全名', 'Personal Protective Equipment（防護具）'],
-          ['facade', '建築外觀主立面（法文外來語）'],
-          ['curing', '混凝土「養護」，非醫療治癒！'],
-        ],
-      ),
       c(
         '建築規範與圖說常用英文縮寫解碼：FAR、BCR、HVAC、MEP 與 GL/FL',
         ['EN1.4.1', 'EN1.3.4'],
@@ -523,23 +362,6 @@ export const englishV102: SubjectBoostMap = {
   'reading-infographics': {
     concepts: [
       c(
-        '時刻表、票價表與方案註腳（*）交叉查核法：113–115 統測必考實戰',
-        ['EN3.6', 'EN3.7'],
-        '近三年統測英文閱讀測驗最愛考**高鐵時刻表（113-29）、手機資費方案表（114-31）與企業營收比較圖（115-33）**！高分關鍵是建立「**三核對紀律**」：(1) **先核對列與欄名稱**：特別留意行駛日（Daily / Mon–Fri / Sat–Sun）、價格單位（NT$ / USD / billion）與時間跨度（per hour vs total 3 hours）；(2) **必讀角落星號（*）與底端附註（Note）**：學生優惠、兒童免票、最低消費或限時加價幾乎全藏在表格下方小字；(3) **交叉對話還原角色條件**：當考題把表格與兩人對話綁在一起時，直接在紙上畫小表寫出甲與乙「原本方案、預算上限、最終決定」，絕不憑腦袋硬記！',
-        ['實務圖表類型', '頭號命題陷阱位置', '速解動作'],
-        [
-          ['交通時刻表', '行駛日（Daily vs Sat）與起訖站差時', '直接用「抵達 − 出發」算出精確分鐘數'],
-          ['資費／票價／優惠券', '底部星號 * 註解與適用對象限制', '先掃所有 * 號條件，再排除不合資格方案'],
-          ['統計折線／長條／圓餅圖', '縱軸起點、年份配對與總量平均加權', '逐一核對每個年份數值是否與選項對調'],
-        ],
-        [
-          ['先看星號 *', '表格下方的附註幾乎必出一題'],
-          ['區分時長時刻', '出發時刻 ≠ 行車耗時（須相減）'],
-          ['加權平均', '總次數 ÷ 總小時，勿平均分段率'],
-          ['百分比用語', 'increase by 20%（增幅）vs to 20%（終值）'],
-        ],
-      ),
-      c(
         '圖表變化與數據描述英文核心句型：by、to、sharply、steadily 精準判讀',
         ['EN3.6', 'EN1.4.1'],
         '英文數據圖表題常考「圖表折線走勢」與「英文句意」互相配對，錯一個介系詞就全盤皆輸：(1) **`increase/drop by + 數值`** 表示「增加／減少了（差額）」；**`increase/drop to + 數值`** 表示「上升／下降到（最終落點）」；(2) **程度副詞對照折線斜率**：`dramatically / sharply / rapidly`（陡峭急變）、`steadily / gradually`（平穩漸變）、`slightly`（微幅變動）、`remain stable / level off`（持平不變）、`reach a peak`（達最高峰）；(3) **比例倍數**：`double`（變 2 倍）、`triple`（變 3 倍）、`account for / make up 30%`（佔比 30%）、`twice as high as`（是…的兩倍高）！',
@@ -564,24 +386,6 @@ export const englishV102: SubjectBoostMap = {
   },
   'cloze-passage-structure': {
     concepts: [
-      c(
-        '綜合測驗（克漏字）五大必考空格型態與三秒定位法則',
-        ['EN2.9', 'EN3.8'],
-        '統測克漏字（113 年起 8 題、16 分）從來不是亂挖空，而是精準鎖定五大考點：先看四個選項長相，就能秒知這題在考什麼！(1) **四選項同字根不同字尾** → 考**詞性（Word Form）**，只看空格前後 3 個字即可定詞性（冠詞＋形＋名；副詞修飾動／形）；(2) **四選項皆轉折詞（However / Therefore / Besides / Otherwise）** → 考**前後句邏輯關係**，讀懂前句與後句是否反轉或因果；(3) **四選項為同一動詞不同時態／語態** → 查主詞單複數、主動被動與整段時間軸；(4) **四選項皆不同介系詞** → 考**固定搭配（Collocation）**；(5) **四選項詞性相同意義不同** → 考**上下文語意呼應**！',
-        ['選項特徵', '考查類型', '最快破題鎖定法'],
-        [
-          ['create / creative / creation / creatively', '詞性判斷', '分析空格在句中擔任主、動、形、副哪個成分'],
-          ['However / Therefore / Moreover / Otherwise', '轉折邏輯', '比對前後兩句語氣：順向因果、逆向轉折或遞進'],
-          ['build / built / was built / has been built', '動詞時態與語態', '先判主詞主動或被動，再看時間副詞與並列動詞'],
-          ['in / on / at / for / with / of', '介系詞固定搭配', '回看空格前動詞／形容詞（如 consist of, rely on）'],
-        ],
-        [
-          ['先看選項分類', '文法題看局部、文意題看整句上下文'],
-          ['標點防呆', 'however/therefore 前用句點或分號'],
-          ['平行結構', 'and / or / but 兩側詞性與時態須對稱'],
-          ['整段時態', '敘事故事多採統一過去式，切忌亂跳'],
-        ],
-      ),
       c(
         '篇章結構與轉折詞標點規範：however、although、despite 不再混用',
         ['EN2.10', 'EN3.8'],
@@ -624,24 +428,6 @@ export const englishV102: SubjectBoostMap = {
           ['沒有若是', 'Without / But for + N（要不是…）'],
         ],
       ),
-      c(
-        '否定副詞倒裝、分裂強調句與助動詞 + have p.p. 對過去推測',
-        ['EN2.12', 'EN2.13'],
-        '統測進階文法三大必考高頻結構：(1) **否定副詞置句首必倒裝**：當 `Never, Seldom, Hardly, Little, Not only, Only + 副詞` 移到句首強調時，主句立刻變「**助動詞 / be + 主詞 + 原形動詞**」（例：`Not only did the design save energy, but it also won first prize.`）；(2) **It is/was + 被強調部分 + that/who 分裂強調句**：把 `It is ... that` 拿掉後，剩下字詞必能拼回完整正常句子；(3) **情態助動詞 + have p.p. 對過去推測與後悔**：`must have p.p.`（過去**一定**…）、`can\'t have p.p.`（過去**不可能**…）、`should have p.p.`（當時**本應該做卻沒做**，表懊悔！）、`needn\'t have p.p.`（當時本不必做卻做了）！',
-        ['高階文法句型', '標準結構公式', '經典範例'],
-        [
-          ['否定副詞倒裝', 'Never / Not only + aux/be + S + V', 'Never have I seen such a sleek timber span.'],
-          ['分裂強調句', 'It is/was [強調項] that/who [其餘]', 'It was the drainage issue that caused the leak.'],
-          ['must have p.p.', '對過去極有把握的肯定推測', 'The floor is wet; it must have rained last night.'],
-          ['should have p.p.', '對過去未做的遺憾責備', 'You should have double-checked the scale.'],
-        ],
-        [
-          ['Not only 倒裝', '前子句倒裝、後子句正常語序'],
-          ['Only 倒裝前提', 'Only 修飾副詞才倒裝，修飾主詞不倒'],
-          ['should have', '本應該做卻沒做（與事實相反）'],
-          ['must have 否定', '否定過去推測用 can\'t have p.p.，不用 mustn\'t'],
-        ],
-      ),
     ],
     quiz: [
       q('The concrete slab cracked soon after pouring. The crew ____ the proper curing steps during the hot afternoon.', ['must follow', 'should have followed', 'needn\'t follow', 'had followed'], 1, 'should have + p.p. 表示「當時本應該做卻沒做」，符合樓板開裂後檢討當初未落實養護步驟之語意。'),
@@ -649,42 +435,6 @@ export const englishV102: SubjectBoostMap = {
   },
   'workplace-communication': {
     concepts: [
-      c(
-        '職場商務 Email 黃金四段式與禮貌請求語氣分級',
-        ['EN1.5.7', 'EN1.5.8'],
-        '建築事務所、工程顧問與跨國建材採購幾乎全靠英文 Email 往來，也是統測生活與職場閱讀題組的常客。一封專業 Email 包含標準四結構：(1) **主旨（Subject）**：精準寫出專案編號、議題與期限（如 `RFI #04: Window Spec Clarification – Due May 12`）；(2) **稱呼與開頭目的**：`Dear Ms. Lin,` 接 `I am writing to inquire about / confirm / follow up on ...`；(3) **具體條列重點與附件指引**：`Please find attached the revised floor plan (Rev. B).`；(4) **明確行動呼籲與敬語**：`Could you please confirm by Friday?` 接 `Best regards, / Sincerely,`。職場用語切忌命令式 `Send me the file now`，改用 `Would you mind sending...` 或 `I would appreciate it if you could...` 展現專業度！',
-        ['商務 Email 區段', '高頻實用句型', '對應情境'],
-        [
-          ['開頭說明來意', 'I am writing to follow up on / confirm …', '追蹤詢價、確認會議或報修進度'],
-          ['提示附件檔案', 'Attached please find … / Please see the attached …', '寄送 CAD 圖檔、報價單或施工日誌'],
-          ['禮貌請求協助', 'I would appreciate it if you could … / Could you please …', '向業主、建築師或廠商要求補件'],
-          ['延期與致歉', 'We apologize for the delay / We regret to inform you …', '通知交期延後、變更工期或取消預約'],
-        ],
-        [
-          ['附件動詞', 'attach (v.) / attachment (n.) 必認'],
-          ['by vs until', 'by Friday 截稿前；until 持續到週五'],
-          ['reschedule', '重新排定會議或工期時間'],
-          ['詢價報價', 'inquire 詢價；quote 報價單'],
-        ],
-      ),
-      c(
-        '會議溝通、工地安全通報與工程合約關鍵條款英文',
-        ['EN1.5.9', 'EN1.5.10'],
-        '統測職場對話與商業公告常涉及會議延期、訂單核對、安全標示與合約條款。必背四大職場語境關鍵字：(1) **會議與排程**：`agenda`（議程）、`minutes`（會議紀錄，非分鐘！）、`postpone`（延期）、`move up`（提前）、`cancel`（取消）；(2) **訂單與帳務**：`invoice`（請款發票）、`receipt`（收據）、`refund`（退款）、`warranty`（保固）、`out of stock`（缺貨）；(3) **安全規定**：`mandatory`（強制規定的）、`authorized personnel only`（限授權人員進入）、`in case of emergency`（遇緊急狀況）；(4) **合約驗收**：`specification (spec)`（規格書）、`inspection`（驗收檢查）、`defect`（瑕疵缺失）、`comply with`（遵守規範）！',
-        ['職場高頻字', '精準職場字義', '統測常考陷阱對比'],
-        [
-          ['minutes', '會議紀錄（複數形）', '常被誤解為時間「分鐘」'],
-          ['move up / put off', '提前（原定日程）/ 延後', 'move up 是往前移早，不是往後推！'],
-          ['warranty / guarantee', '產品保固期 / 保證', '維修公告必查是否仍在保固期內'],
-          ['mandatory / optional', '強制必須的 / 可自由選配的', '安全帽配戴為 mandatory，非 optional'],
-        ],
-        [
-          ['minutes', '職場語境常指「會議紀錄」'],
-          ['comply with', '= follow / obey 遵守安全或建築法規'],
-          ['in stock', '有現貨；out of stock 缺貨'],
-          ['sign off on', '正式核准簽名放行圖說或驗收'],
-        ],
-      ),
     ],
     quiz: [
       q('In the project email, the manager wrote: "Due to the client\'s early flight, we have to move up Thursday\'s design review to Wednesday afternoon." What does "move up" mean here?', ['Cancel the meeting completely', 'Postpone the meeting to next week', 'Reschedule the meeting to an earlier time', 'Move the meeting to a higher floor'], 2, 'move up 在排程語境中意為「提前（將會議或截止日往前調整）」，與 put off（延後）正好相反。'),
@@ -708,23 +458,6 @@ export const englishV102: SubjectBoostMap = {
           ['態度看形容詞', '圈出文章中的褒貶詞與轉折後句'],
           ['事實可查證', '數字與歷史事件為 Fact；價值評判為 Opinion'],
           ['刪極端詞', '冷嘲熱諷或漠不關心多半不是統測正解'],
-        ],
-      ),
-      c(
-        '永續議題（SDGs）、都市熱島與智慧建築高階閱讀背景字庫',
-        ['EN3.9', 'EN1.4.1'],
-        '近五年統測英文長篇閱讀高度青睞**氣候變遷、再生能源、循環經濟、AI 科技與高齡無障礙城市**等 108 課綱跨領域素養文章！預先掌握這些主題核心詞群，閱讀速度立刻倍增：(1) **氣候與永續**：`carbon footprint`（碳足跡）、`emission`（排放）、`renewable`（可再生的）、`sustainable`（永續的）、`urban heat island`（都市熱島）、`biodiversity`（生物多樣性）；(2) **建築與都市韌性**：`ventilation`（通風）、`insulation`（隔熱保溫）、`retrofit / renovate`（舊屋改造翻新）、`resilient`（具韌性的）；(3) **論證框架**：先提都市危機 → 再介紹創新對策 → 最後評估限制與未來展望（`limitation / challenge / prospect`）！',
-        ['素養高頻主題', '核心閱讀字群', '文章常見結構'],
-        [
-          ['淨零與碳排', 'carbon neutral, emission, fossil fuel, solar panel', '問題背景 → 減碳技術 → 成效與挑戰'],
-          ['都市與建築改造', 'urbanization, green roof, insulation, retrofit', '熱島問題 → 建築設計對策 → 實測數據'],
-          ['AI 與科技倫理', 'algorithm, automation, privacy, bias, regulate', '新科技應用 → 優點 → 風險與法規平衡'],
-        ],
-        [
-          ['retrofit', '既有建築節能或耐震「改造補強」'],
-          ['mitigate', '減緩（氣候災害或都市熱島衝擊）'],
-          ['feasible', '切實可行的（= practical / workable）'],
-          ['drawback', '缺點限制（= disadvantage / downside）'],
         ],
       ),
     ],

@@ -18,7 +18,8 @@ assert.deepEqual(indexedRoutes.sort(), [...routes].sort(), 'Every chapter needs 
 assert.deepEqual(Object.keys(textbookEditions).sort(), allSubjects.map(({ slug }) => slug).sort());
 
 const lessons = Object.values(scenarios).flat();
-const blocks = lessons.flatMap(({ principle, application }) => [principle, application]);
+assert.ok(lessons.every(({ variation }) => variation?.title && variation?.text), 'Every scenario needs a variation block');
+const blocks = lessons.flatMap(({ principle, application, variation }) => [principle, application, ...(variation ? [variation] : [])]);
 const questions = lessons.map(({ question }) => question);
 const original = allSubjects.flatMap(({ topics }) => topics.flatMap(({ concepts }) => concepts));
 assert.equal(new Set(blocks.map(({ text }) => text)).size, blocks.length, 'Duplicated lesson body');

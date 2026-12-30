@@ -48,24 +48,6 @@ export const chineseBoosts: SubjectBoostMap = {
   },
   'modern-literature': {
     concepts: [
-      c(
-        '臺灣現代文學的發展脈絡',
-        ['CH3.3.1'],
-        '把作家放回時代，作品的關懷就容易理解。**日治時期**新文學興起，以白話文反映殖民處境，**賴和**被稱為「臺灣新文學之父」，楊逵、呂赫若等以日文或中文創作。**一九五〇年代**以反共文學與懷鄉文學為主流。**一九六〇年代**現代主義興盛，受西方思潮影響，重視內心探索與形式實驗，白先勇等人創辦《現代文學》，詩壇有余光中、洛夫、瘂弦等。**一九七〇年代**鄉土文學回到土地與小人物，黃春明、王禎和為代表，並引發鄉土文學論戰。**一九八〇年代以後**走向多元：女性書寫、原住民文學、自然書寫、飲食與旅行文學並陳。',
-        ['時期', '主流', '代表作家'],
-        [
-          ['日治時期', '新文學、寫實與抗議', '賴和、楊逵'],
-          ['1950 年代', '反共、懷鄉', '林海音、琦君（懷舊散文）'],
-          ['1960 年代', '現代主義', '白先勇、余光中、洛夫'],
-          ['1970 年代', '鄉土文學', '黃春明、王禎和'],
-        ],
-        [
-          ['賴和', '臺灣新文學之父'],
-          ['現代主義', '內心、形式實驗'],
-          ['鄉土文學', '土地與小人物'],
-          ['1980 後', '多元書寫並陳'],
-        ],
-      ),
     ],
     quiz: [
       q('被稱為「臺灣新文學之父」的作家是誰？', ['賴和', '楊逵', '鍾理和', '吳濁流'], 0, '賴和以白話文創作，奠定臺灣新文學基礎。'),
@@ -126,24 +108,6 @@ export const chineseBoosts: SubjectBoostMap = {
   },
   'writing-expression': {
     concepts: [
-      c(
-        '知性題與情意題：兩種寫作任務的寫法差異',
-        ['CH2.2.1', 'CH2.4.1'],
-        '寫作題大致分兩類，下筆前要先判斷。**知性題**要求分析、評論或提出看法，重點是「說理清楚」：先用一兩句表明立場，再分點提出理由，每個理由配一個具體例子，最後回應可能的反對意見或提出作法；語氣客觀，避免只喊口號。**情意題**要求敘述經驗、抒發感受，重點是「具體動人」：選**一個**有細節的事件，用感官描寫讓讀者看見場景，寫出事件前後自己想法的轉變，結尾收在體悟而不是說教。兩類共同的要求是**緊扣題目關鍵詞**、段落分明、首尾呼應。常見失誤是把知性題寫成故事、把情意題寫成論說，或材料很多卻都只是條列，沒有任何一個寫深。',
-        ['項目', '知性題', '情意題'],
-        [
-          ['任務', '分析、評論、提出主張', '敘事、抒情、反思'],
-          ['核心', '論點明確、理由充分', '細節具體、情感真實'],
-          ['材料', '事例、數據、比較', '個人經驗、感官描寫'],
-          ['結尾', '總結主張或提出作法', '體悟與轉變'],
-        ],
-        [
-          ['先判斷', '題目要你說理還是抒情'],
-          ['知性', '立場、理由、例證'],
-          ['情意', '一件事寫深'],
-          ['共同', '扣題、分段、呼應'],
-        ],
-      ),
     ],
     quiz: [
       q('題目要求「就校園是否應全面禁用手機提出你的看法」，最適合的寫作方向為何？', ['敘述一次手機遺失的經過', '抒發對童年的懷念', '描寫手機外觀與功能', '表明立場並分點說明理由與例證'], 3, '這是知性題，重點在主張與論證。'),
@@ -152,24 +116,6 @@ export const chineseBoosts: SubjectBoostMap = {
   },
   'cultural-knowledge': {
     concepts: [
-      c(
-        '先秦諸子四家：儒、道、墨、法的主張比較',
-        ['CH3.3.1'],
-        '春秋戰國時代社會劇變，各家對「如何恢復秩序」提出不同答案。**儒家**（孔子、孟子、荀子）主張以**仁與禮**教化人心，重視倫理與德治；孟子主性善，荀子主性惡而強調後天學習。**道家**（老子、莊子）主張**順應自然、無為而治**，認為過多的人為造作正是混亂的根源，莊子更追求精神的逍遙自由。**墨家**（墨子）主張**兼愛、非攻**，提倡節用、尚賢，反對儒家的厚葬與繁禮，立場貼近平民。**法家**（韓非集大成）主張以**法、術、勢**治國，重視賞罰分明與君主權威，認為人性自利，不能依賴道德。秦以法家統一天下，漢武帝之後儒家成為主流。',
-        ['學派', '代表人物', '核心主張'],
-        [
-          ['儒家', '孔子、孟子、荀子', '仁、禮、德治'],
-          ['道家', '老子、莊子', '自然、無為、逍遙'],
-          ['墨家', '墨子', '兼愛、非攻、節用'],
-          ['法家', '韓非、商鞅', '法、術、勢與賞罰'],
-        ],
-        [
-          ['儒', '以德化民'],
-          ['道', '順其自然'],
-          ['墨', '兼愛非攻'],
-          ['法', '信賞必罰'],
-        ],
-      ),
     ],
     quiz: [
       q('主張「兼愛」「非攻」，並反對厚葬久喪的是哪一個學派？', ['儒家', '道家', '法家', '墨家'], 3, '墨家主張無差等的愛與反對侵略戰爭。'),
@@ -181,24 +127,6 @@ export const chineseBoosts: SubjectBoostMap = {
 export const englishBoosts: SubjectBoostMap = {
   'vocabulary-phrases': {
     concepts: [
-      c(
-        '動詞搭配詞：make、do、take、have 不能憑中文直譯',
-        ['EN1.3.3', 'EN1.3.2'],
-        '**搭配詞**（collocation）是英文裡習慣一起出現的字詞組合，選錯動詞雖然看得懂，卻不自然，也是統測字彙題與翻譯題的常見考點。大原則：**make** 強調「製造、產生出原本沒有的東西」，如 make a decision、make a mistake、make progress、make an appointment；**do** 強調「執行一項活動或工作」，如 do homework、do the dishes、do research、do one’s best；**take** 常接「需要花時間或採取的行動」，如 take a break、take a shower、take notes、take a picture、take medicine；**have** 接「經驗或擁有」，如 have a meeting、have a good time、have breakfast、have a cold。背單字時連同前面的動詞一起背，效果遠勝單背名詞。',
-        ['動詞', '語感', '常考搭配'],
-        [
-          ['make', '產生新事物', 'a decision、a mistake、progress、a plan'],
-          ['do', '執行工作或活動', 'homework、research、business、one’s best'],
-          ['take', '採取、花費', 'a break、notes、medicine、a picture'],
-          ['have', '經驗、擁有', 'a meeting、a good time、a cold'],
-        ],
-        [
-          ['make a mistake', '不可用 do'],
-          ['do homework', '不可用 make'],
-          ['take medicine', '吃藥不用 eat'],
-          ['背法', '動詞連名詞一起背'],
-        ],
-      ),
     ],
     quiz: [
       q('Before you ______ a decision, think about the cost carefully.', ['do', 'have', 'take', 'make'], 3, '固定搭配 make a decision。'),
@@ -207,24 +135,6 @@ export const englishBoosts: SubjectBoostMap = {
   },
   'grammar-patterns': {
     concepts: [
-      c(
-        '連綴動詞接形容詞、授與動詞的兩種寫法',
-        ['EN1.4.1'],
-        '兩類動詞的後接結構最常在選擇題設陷阱。**連綴動詞**（be、become、seem、look、sound、smell、taste、feel、get、turn）後面接的是**形容詞**，用來說明主詞的狀態，不是副詞：The plan sounds good.（不可用 well）、The soup tastes terrible. 若要接名詞，感官動詞要加 like：It looks like a bridge. **授與動詞**有兩個受詞，可以寫成兩種語序：「動詞 + 人 + 物」或「動詞 + 物 + 介系詞 + 人」。介系詞依動詞而定：give、send、show、lend、tell、teach 用 **to**；buy、make、cook、get 用 **for**；ask 用 **of**。當「物」是代名詞 it 或 them 時，只能用第二種寫法：Give it to me.',
-        ['類型', '結構', '例句'],
-        [
-          ['連綴動詞', '主詞 + 動詞 + 形容詞', 'The wall feels rough.'],
-          ['感官 + like', '動詞 + like + 名詞', 'It sounds like a good idea.'],
-          ['授與動詞（to）', 'give + 物 + to + 人', 'He showed the drawing to me.'],
-          ['授與動詞（for）', 'buy + 物 + for + 人', 'She bought a helmet for her brother.'],
-        ],
-        [
-          ['連綴動詞後', '形容詞，不用副詞'],
-          ['to 類', 'give、send、show、lend、tell'],
-          ['for 類', 'buy、make、cook、get'],
-          ['代名詞受詞', '只能說 give it to me'],
-        ],
-      ),
     ],
     quiz: [
       q('The new design looks ______ than the old one.', ['more beautifully', 'most beautifully', 'beautifully', 'more beautiful'], 3, 'look 為連綴動詞，後接形容詞比較級。'),
@@ -233,24 +143,6 @@ export const englishBoosts: SubjectBoostMap = {
   },
   'conversation-daily-use': {
     concepts: [
-      c(
-        '請求的禮貌層級與 Would you mind 的回答陷阱',
-        ['EN2.3', 'EN2.12'],
-        '提出請求時，句型越間接越禮貌：Can you…? 較隨意，Could you…? 與 Would you…? 較客氣，**Would you mind + V-ing…?** 與 I was wondering if you could… 最正式。對話題最常考的是 mind 的回答：**mind 的意思是「介意」**，所以表示「願意幫忙」要回答否定意義的 **Not at all.／Of course not.／No problem.**；若回答 Yes, I do. 反而是「我介意」，等於拒絕。請求別人允許自己做某事，用 Would you mind if I + 過去式？或 Do you mind if I + 現在式？婉拒時先道歉再說理由比較得體：I’m sorry, but… 或 I’d love to, but… 作答時要先判斷說話者是答應還是拒絕，再看後面一句是否與之呼應。',
-        ['句型', '禮貌程度', '答應的回答'],
-        [
-          ['Can you help me?', '一般', 'Sure.／No problem.'],
-          ['Could you help me?', '較客氣', 'Of course.／Certainly.'],
-          ['Would you mind helping me?', '很客氣', 'Not at all.／Of course not.'],
-          ['Do you mind if I sit here?', '請求許可', 'No, go ahead.'],
-        ],
-        [
-          ['mind', '介意'],
-          ['Not at all', '不介意 = 答應'],
-          ['Yes, I do', '介意 = 拒絕'],
-          ['婉拒', 'I’d love to, but…'],
-        ],
-      ),
     ],
     quiz: [
       q('A: Would you mind opening the window?  B: ______ It’s getting hot in here.', ['Yes, I would.', 'No, I can’t.', 'I’m afraid so.', 'Not at all.'], 3, '後句表示贊成開窗，應回答「不介意」。'),
@@ -311,24 +203,6 @@ export const englishBoosts: SubjectBoostMap = {
   },
   'grammar-clauses': {
     concepts: [
-      c(
-        'that、which 與 what：看「前面有沒有先行詞」',
-        ['EN1.4.1'],
-        '三者的選擇只要問兩個問題。第一，**空格前有沒有先行詞（名詞）**？有名詞，用關係代名詞 that 或 which；沒有名詞，用 **what**，因為 what 本身等於 the thing(s) that，已經包含先行詞。例如：This is the tool **that** I need.／This is **what** I need. 第二，that 與 which 的差別：**逗號後面**與**介系詞後面**只能用 which，不能用 that（the site, which is near the river…／the room in which we work）；而先行詞有最高級、序數、all、the only、anything 等字時，習慣用 that。此外，that 還可以引導名詞子句且不缺成分（I think that he is right），what 引導的子句則一定缺主詞或受詞。',
-        ['情況', '用字', '例句'],
-        [
-          ['有先行詞、一般情形', 'that／which', 'the bridge that was built in 2010'],
-          ['無先行詞', 'what', 'What he said is true.'],
-          ['逗號或介系詞之後', 'which', 'the house, which was built of wood'],
-          ['最高級、the only、all', 'that', 'the best plan that we have'],
-        ],
-        [
-          ['what', '= the thing that'],
-          ['前有名詞', '不可用 what'],
-          ['逗號後', '不可用 that'],
-          ['檢查', '子句有沒有缺成分'],
-        ],
-      ),
     ],
     quiz: [
       q('______ surprised the engineers was the strength of the old wooden beam.', ['What', 'Which', 'That', 'It'], 0, '前面沒有先行詞，且子句缺主詞，用 what。'),
@@ -337,24 +211,6 @@ export const englishBoosts: SubjectBoostMap = {
   },
   'reading-infographics': {
     concepts: [
-      c(
-        '數字變化的介系詞：by、to、from 與 at',
-        ['EN1.5.2', 'EN1.5.7'],
-        '圖表題常考的不是單字，而是數字後面那個小小的介系詞。**by 表示變化的幅度**：Sales increased **by** 20% 是「增加了 20%」。**to 表示變化後的結果**：Sales increased **to** 20% 是「增加到 20%」。**from A to B** 表示起點與終點。**at 表示停在某個數值**：Prices remained stable **at** 50 dollars. 名詞用法則是 an increase **of** 20%（幅度）與 an increase **in** sales（項目）。倍數的說法：twice **as** many **as**、three times larger **than**。分數讀法是分子基數、分母序數，分子大於一時分母加 s：one third、two thirds、three quarters。half 是二分之一，a quarter 是四分之一。',
-        ['介系詞', '意義', '例句'],
-        [
-          ['by', '變化幅度', 'Costs fell by 10%.'],
-          ['to', '變化後的數值', 'Costs fell to 10 million.'],
-          ['from…to…', '起點到終點', 'It rose from 30 to 45.'],
-          ['at', '維持在某值', 'It stayed at 45.'],
-        ],
-        [
-          ['增加了', 'increase by'],
-          ['增加到', 'increase to'],
-          ['名詞後', 'an increase of 20% in sales'],
-          ['三分之二', 'two thirds'],
-        ],
-      ),
     ],
     quiz: [
       q('The number of visitors rose from 200 to 250. In other words, it increased ______ 50.', ['by', 'to', 'at', 'in'], 0, 'by 表示增加的幅度。'),
@@ -486,24 +342,6 @@ export const englishBoosts: SubjectBoostMap = {
   },
   'translation-writing': {
     concepts: [
-      c(
-        '中譯英的四個中式英文陷阱',
-        ['EN1.4.1', 'EN2.7'],
-        '翻譯失分多半不是單字不會，而是把中文句構原樣搬過去。**陷阱一：連接詞成對使用。** 中文說「雖然……但是」「因為……所以」，英文一個句子只用一個連接詞：Although it was raining, we kept working.（不可再加 but）**陷阱二：「有」一律用 have。** 表示「某處存在某物」要用 There is／are：There are three windows in the room. **陷阱三：主詞不合邏輯。** 「這棟建築的價格很貴」不能說 The price is expensive，要說 The building is expensive 或 The price is high。**陷阱四：漏掉主詞或 be 動詞。** 中文可以省略主詞，英文不行；形容詞當述語時前面要有 be 動詞：He is busy.',
-        ['中文說法', '錯誤', '正確'],
-        [
-          ['雖然很累，但是他繼續畫圖', 'Although…, but he…', 'Although he was tired, he kept drawing.'],
-          ['教室裡有四十張桌子', 'Here has forty desks.', 'There are forty desks in the classroom.'],
-          ['價格很貴', 'The price is expensive.', 'The price is high.'],
-          ['因為下雨，所以工程延後', 'Because…, so…', 'Because it rained, the work was delayed.'],
-        ],
-        [
-          ['連接詞', '一句只用一個'],
-          ['存在', 'There is／are'],
-          ['price', '配 high／low'],
-          ['每句', '都要有主詞與動詞'],
-        ],
-      ),
     ],
     quiz: [
       q('下列哪一句的英文寫法正確？', ['Although it was late, he kept working.', 'Although it was late, but he kept working.', 'Because it was late, so he went home.', 'It was late, he went home.'], 0, 'although 與 but 不可並用；兩個句子之間需要連接詞。'),

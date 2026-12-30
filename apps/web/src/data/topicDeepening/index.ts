@@ -9,22 +9,43 @@ import { mechanicsDeepening } from './mechanics';
 import { chemistryDeepening, physicsDeepening } from './science';
 import { civicsDeepening, geographyDeepening, historyDeepening } from './social';
 import { surveyingDeepening } from './surveying';
+import { topicDeepeningV103Pro } from './v103Pro';
+import { topicDeepeningV103General } from './v103General';
 
-/** subjectSlug → topicSlug → 加深包（2 則迷思對照、1 題附理由示範、2 題換條件練習） */
+const v103All = { ...topicDeepeningV103Pro, ...topicDeepeningV103General };
+
+function mergeV103(subjectSlug: string, base: DeepeningMap): DeepeningMap {
+  const addons = v103All[subjectSlug];
+  if (!addons) return base;
+  const out: DeepeningMap = {};
+  for (const [slug, pack] of Object.entries(base)) {
+    const extra = addons[slug];
+    out[slug] = extra
+      ? {
+          ...pack,
+          practices: [...pack.practices, extra.practice],
+          checks: [...pack.checks, ...extra.checks],
+        }
+      : pack;
+  }
+  return out;
+}
+
+/** subjectSlug → topicSlug → 加深包（2 則迷思對照、1 題附理由示範、3 題換條件與綜合檢核練習） */
 export const topicDeepening: Record<string, DeepeningMap> = {
-  mechanics: mechanicsDeepening,
-  materials: materialsDeepening,
-  surveying: surveyingDeepening,
-  drafting: draftingDeepening,
-  'math-c': mathCDeepening,
-  physics: physicsDeepening,
-  chemistry: chemistryDeepening,
-  chinese: chineseDeepening,
-  english: englishDeepening,
-  history: historyDeepening,
-  geography: geographyDeepening,
-  civics: civicsDeepening,
-  extensions: extensionsDeepening,
+  mechanics: mergeV103('mechanics', mechanicsDeepening),
+  materials: mergeV103('materials', materialsDeepening),
+  surveying: mergeV103('surveying', surveyingDeepening),
+  drafting: mergeV103('drafting', draftingDeepening),
+  'math-c': mergeV103('math-c', mathCDeepening),
+  physics: mergeV103('physics', physicsDeepening),
+  chemistry: mergeV103('chemistry', chemistryDeepening),
+  chinese: mergeV103('chinese', chineseDeepening),
+  english: mergeV103('english', englishDeepening),
+  history: mergeV103('history', historyDeepening),
+  geography: mergeV103('geography', geographyDeepening),
+  civics: mergeV103('civics', civicsDeepening),
+  extensions: mergeV103('extensions', extensionsDeepening),
 };
 
 /**

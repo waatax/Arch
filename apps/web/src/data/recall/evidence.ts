@@ -1,3 +1,5 @@
+import { recallEvidenceV103 } from './evidenceV103';
+
 export interface RecallEvidence {
   title: string;
   columns: [string, string, string];
@@ -235,4 +237,5 @@ export const recallEvidence: Record<string, RecallEvidence> = {
     columns: ['路線', '完成人數', '完成者平均'],
     rows: [['舊路', '8／10', '50 秒'], ['新路', '9／10', '49 秒']],
   },
+  ...recallEvidenceV103,
 };

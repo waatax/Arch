@@ -366,24 +366,6 @@ export const mechanicsV102: SubjectBoostMap = {
         { formula: String.raw`$\Delta L = \sum \frac{N_i L_i}{E_i A_i},\quad \frac{\sigma_s}{\sigma_c} = \frac{E_s}{E_c}$` },
       ),
       c(
-        '廣義虎克定律與體積應變：三向受壓與蒲松效應',
-        ['ME9.5', 'ME9.6', 'ME9.7'],
-        '物體沿 $x$ 軸受拉伸長時，側向 $y, z$ 方向會因為**蒲松比 $\\nu = -\\varepsilon_{\\text{側}} / \\varepsilon_{\\text{軸}}$** 而同時收縮。當塊體同時承受三向正應力 $(\\sigma_x, \\sigma_y, \\sigma_z)$ 時，任一方向的總應變須依**廣義虎克定律**疊加三向影響：$\\varepsilon_x = \\frac{1}{E}[\\sigma_x - \\nu(\\sigma_y + \\sigma_z)]$（拉應力取正、壓應力取負）。將三向應變相加即得**體積應變** $e = \\frac{\\Delta V}{V} = \\varepsilon_x + \\varepsilon_y + \\varepsilon_z = \\frac{1 - 2\\nu}{E}(\\sigma_x + \\sigma_y + \\sigma_z)$。由此立刻推出兩條統測必考結論：等向性材料 $\\nu$ 上限為 $0.5$（不可壓縮材料如橡膠 $e = 0$）；受靜水壓 $-p$ 時體積模數 $K = \\frac{E}{3(1-2\\nu)}$。',
-        ['受力狀態', 'x 方向應變 εx', '體積應變 e = ΔV/V'],
-        [
-          ['單軸拉力 σx', 'σx / E', '((1 − 2ν) / E) · σx'],
-          ['雙軸應力 σx, σy', '(σx − ν σy) / E', '((1 − 2ν) / E) · (σx + σy)'],
-          ['三向均等靜水壓 −p', '−(1 − 2ν) p / E', '−3(1 − 2ν) p / E = −p / K'],
-        ],
-        [
-          ['蒲松比範圍', '工程材料 0 ≤ ν ≤ 0.5'],
-          ['鋼材參考值', 'ν ≈ 0.3；混凝土 ≈ 0.15–0.2'],
-          ['不可壓縮', 'ν = 0.5 時體積變化為零'],
-          ['符號防錯', '壓力代負值，雙負得正膨脹'],
-        ],
-        { formula: String.raw`$\varepsilon_x = \frac{1}{E}\left[\sigma_x - \nu(\sigma_y + \sigma_z)\right],\quad e = \frac{1-2\nu}{E}(\sigma_x + \sigma_y + \sigma_z)$` },
-      ),
-      c(
         '梁的彎曲應力公式與非對稱斷面拉壓極值',
         ['ME12.1', 'ME12.2'],
         '梁受正彎矩（彎成微笑形，中央下垂）時，**中性軸（必通過均質彈性斷面之形心）**以上纖維受壓、以下纖維受拉，彎曲正應力隨距中性軸距離 $y$ 呈線性分佈：$\\sigma = \\frac{M y}{I}$。若梁為矩形或工字形等**上下對稱斷面**，頂底最大拉壓應力大小相等；但建築常見的 **T 型梁或倒 T 型梁**形心不在正中央，頂緣距離 $c_{\\text{top}}$ 與底緣距離 $c_{\\text{bot}}$ 不相等！此時必須分別計算 $\\sigma_{\\text{top}} = M c_{\\text{top}}/I$ 與 $\\sigma_{\\text{bot}} = M c_{\\text{bot}}/I$，尤其對於抗壓強、抗拉弱的脆性材料（如鑄鐵、未配筋混凝土），往往由**受拉側最大應力**控制安全。',

@@ -25,7 +25,7 @@ export default function TopicInfographicCard({
   topicSlug,
   className = '',
 }: TopicInfographicCardProps) {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [activeHighlightIndex, setActiveHighlightIndex] = useState<number | null>(null);
   const key = `${subjectSlug}/${topicSlug}`;
   const infographic = topicInfographicsMap[key] || commonTopicInfographicsMap[key];
@@ -62,7 +62,7 @@ export default function TopicInfographicCard({
             className="inline-flex self-end items-center gap-1.5 rounded-xl border border-indigo-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50 dark:border-indigo-800 dark:bg-slate-800 dark:text-indigo-300 dark:hover:bg-slate-700 sm:self-center"
             aria-expanded={isExpanded}
           >
-            <span>{isExpanded ? '收合' : '展開'}</span>
+            <span>{isExpanded ? '收合圖解' : '展開總覽圖解'}</span>
             {isExpanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
           </button>
         </div>

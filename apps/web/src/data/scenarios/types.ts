@@ -2,6 +2,7 @@ export interface ScenarioLesson {
   topic: string;
   principle: { title: string; text: string };
   application: { title: string; text: string };
+  variation?: { title: string; text: string };
   question: { prompt: string; options: string[]; answer: number; explanation: string };
 }
 

@@ -1,3 +1,4 @@
+import { bridges } from './bridges';
 import type { ChapterContent, ChapterDeepening, Drill } from './types';
 import { mechanicsChapters } from './mechanics';
 import { materialsChapters } from './materials';
@@ -7,6 +8,15 @@ import { chineseChapters, englishChapters, mathCChapters } from './common';
 import { materialsDeepening, mechanicsDeepening } from './deepenProfessionalOne';
 import { draftingDeepening, surveyingDeepening } from './deepenProfessionalTwo';
 import { chineseDeepening, englishDeepening, mathCDeepening } from './deepenCommon';
+import {
+  mechanicsV103Drills,
+  materialsV103Drills,
+  surveyingV103Drills,
+  draftingV103Drills,
+  mathCV103Drills,
+  englishV103Drills,
+  chineseV103Drills,
+} from './deepenV103';
 
 export type { ChapterContent, Drill } from './types';
 export { EXAM_CHAPTER_MAP, EXAM_YEARS } from './examMap';
@@ -41,24 +51,36 @@ function shuffled(drill: Drill): Drill {
 }
 
 /** 補強題接在原題之後，既有作答紀錄（以題序為鍵）不會錯位。 */
-const assemble = (chapters: ChapterContent[], deepening: ChapterDeepening) =>
+const assemble = (
+  slug: string,
+  chapters: ChapterContent[],
+  deepening: ChapterDeepening,
+  v103Drills?: Record<number, Drill[]>,
+) =>
   chapters.map((c) => {
     const extra = deepening[c.no];
-    return { ...c, onSite: extra?.onSite, steps: extra?.steps, drills: [...c.drills, ...(extra?.drills ?? [])].map(shuffled) };
+    const v103 = v103Drills?.[c.no] ?? [];
+    return {
+      ...c,
+      essentials: [...c.essentials, bridges[slug][c.no - 1]],
+      onSite: extra?.onSite,
+      steps: extra?.steps,
+      drills: [...c.drills, ...(extra?.drills ?? []), ...v103].map(shuffled),
+    };
   });
 
 export const FINAL_REVIEW_SUBJECTS: FinalReviewSubject[] = [
-  { slug: 'mechanics', title: '基礎工程力學', paper: '專業科目（一）', outlinePrefix: 'ME', lede: '從自由體圖到莫爾圓，一條力的路徑貫穿 13 章。', chapters: assemble(mechanicsChapters, mechanicsDeepening) },
-  { slug: 'materials', title: '材料與試驗', paper: '專業科目（一）', outlinePrefix: 'MT', lede: '以試驗為主軸，把材料性質、規範與計算串起來。', chapters: assemble(materialsChapters, materialsDeepening) },
-  { slug: 'surveying', title: '測量實習', paper: '專業科目（二）', outlinePrefix: 'SV', lede: '外業操作加數值計算，近年更重視坐標與新興測繪。', chapters: assemble(surveyingChapters, surveyingDeepening) },
-  { slug: 'drafting', title: '製圖實習', paper: '專業科目（二）', outlinePrefix: 'DR', lede: '從投影原理到建築圖判讀，用圖面思考。', chapters: assemble(draftingChapters, draftingDeepening) },
+  { slug: 'mechanics', title: '基礎工程力學', paper: '專業科目（一）', outlinePrefix: 'ME', lede: '從自由體圖到莫爾圓，一條力的路徑貫穿 13 章。', chapters: assemble('mechanics', mechanicsChapters, mechanicsDeepening, mechanicsV103Drills) },
+  { slug: 'materials', title: '材料與試驗', paper: '專業科目（一）', outlinePrefix: 'MT', lede: '以試驗為主軸，把材料性質、規範與計算串起來。', chapters: assemble('materials', materialsChapters, materialsDeepening, materialsV103Drills) },
+  { slug: 'surveying', title: '測量實習', paper: '專業科目（二）', outlinePrefix: 'SV', lede: '外業操作加數值計算，近年更重視坐標與新興測繪。', chapters: assemble('surveying', surveyingChapters, surveyingDeepening, surveyingV103Drills) },
+  { slug: 'drafting', title: '製圖實習', paper: '專業科目（二）', outlinePrefix: 'DR', lede: '從投影原理到建築圖判讀，用圖面思考。', chapters: assemble('drafting', draftingChapters, draftingDeepening, draftingV103Drills) },
   {
     slug: 'math-c', title: '數學 C', paper: '共同科目', outlinePrefix: 'MC', lede: '15 單元的概念與情境應用，閱讀能力同樣影響得分。',
     chapterTopics: ['functions-graphs', 'trigonometry', 'vectors', 'algebra', 'lines-circles', 'sequences-series', 'permutations-combinations', 'trig-applications', 'exponents-logarithms', 'space-vectors', 'matrices', 'linear-programming', 'geometry', 'calculus', 'integration'],
-    chapters: assemble(mathCChapters, mathCDeepening),
+    chapters: assemble('math-c', mathCChapters, mathCDeepening, mathCV103Drills),
   },
-  { slug: 'english', title: '英文', paper: '共同科目', lede: '依統測題型編排：字彙、文法、對話、綜合、閱讀與非選。', chapters: assemble(englishChapters, englishDeepening) },
-  { slug: 'chinese', title: '國文', paper: '共同科目', lede: '語文知識、文本閱讀到寫作，以閱讀素養為核心。', chapters: assemble(chineseChapters, chineseDeepening) },
+  { slug: 'english', title: '英文', paper: '共同科目', lede: '依統測題型編排：字彙、文法、對話、綜合、閱讀與非選。', chapters: assemble('english', englishChapters, englishDeepening, englishV103Drills) },
+  { slug: 'chinese', title: '國文', paper: '共同科目', lede: '語文知識、文本閱讀到寫作，以閱讀素養為核心。', chapters: assemble('chinese', chineseChapters, chineseDeepening, chineseV103Drills) },
 ];
 
 export const getFinalReviewSubject = (slug: string) => FINAL_REVIEW_SUBJECTS.find((s) => s.slug === slug);
