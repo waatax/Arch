@@ -1675,7 +1675,7 @@ export const surveyingData: SubjectData = {
           ]
         },
         {
-          "heading": "多邊形多角形內角和與外角和理論公式",
+          "heading": "多邊形內角和與外角和理論公式",
           "outlineRefs": [
             "SV6.2"
           ],

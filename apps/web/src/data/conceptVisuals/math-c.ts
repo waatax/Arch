@@ -1083,7 +1083,7 @@ export const mathCVisuals: TopicVisualMap = {
       concept: '雙曲線：距離差為 2a',
       kind: 'table',
       title: '拋物線、橢圓與雙曲線幾何要素與標準式全比較表',
-      caption: '將二次曲線三姊妹的軌跡定義、標準方程式、参数平方關係、正焦弦長與漸近線並列對照。',
+      caption: '將二次曲線三姊妹的軌跡定義、標準方程式、參數平方關係、正焦弦長與漸近線並列對照。',
       table: {
         headers: ['二次曲線種類', '幾何軌跡定義', '中心在原點之標準式', '核心參數關係與特殊直線'],
         rows: [

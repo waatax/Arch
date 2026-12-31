@@ -789,7 +789,7 @@ export const extensionsData: SubjectData = {
       "eliteMentalModels": [
         {
           "technique": "BIM 單一真實資訊源與多維度演進模型 (3D → 7D Single Source of Truth)",
-          "explanation": "以參數化 3D 元件（幾何 + 屬性）為唯一核心：平立剖與明細表皆為同一資料庫之即時投影视图；向上疊加時間排程即為 4D、疊加數量成本即為 5D、疊加綠能永續為 6D、疊加營運維護為 7D。"
+          "explanation": "以參數化 3D 元件（幾何 + 屬性）為唯一核心：平立剖與明細表皆為同一資料庫之即時投影視圖；向上疊加時間排程即為 4D、疊加數量成本即為 5D、疊加綠能永續為 6D、疊加營運維護為 7D。"
         }
       ],
       "covered_question_ids": [],
@@ -1248,12 +1248,12 @@ export const extensionsData: SubjectData = {
           "outlineRefs": [
             "GR2.1"
           ],
-          "body": "透過將建築形體連結至環境模擬外掛（如 Ladybug 日照輻射、Butterfly CFD 風場、Karamba 結構應力），利用遺傳演算法 (Genetic Algorithm, 如 Galapagos 求解器)，在數千組可能之曲面或遮陽形體中，自動搜尋滿足「全年空調耗能最低」與「採光係數最高」的最佳幾何配置。"
+          "body": "性能驅動設計（Performance-Driven Design）將建築造型從純主觀美學轉化為可量化的物理演算流程：設計師先在 Rhino / Grasshopper 中定義可控幾何參數（**基因 Genome**，例如遮陽板傾角、天窗開孔率、量體旋轉角），再串接環境與結構分析外掛（如 **Ladybug / Honeybee** 計算年日照輻射與室內照度、**Butterfly** 模擬 CFD 氣流風場、**Karamba3D** 計算結構最大位移與應變能）輸出評估分數（**適應度函數 Fitness**）。隨後由遺傳演算法求解器（如單目標 **Galapagos** 或多目標柏拉圖前緣 **Wallacei / Octopus**）自動執行「生成族群 → 評估淘汰 → 基因交配突變 → 跨世代收斂」，在數千組候選方案中篩選出兼具「夏季遮熱節能、冬季自然採光與結構自重最輕」的最佳建築幾何解。"
         },
         {
           "heading": "AI 輔助建築競圖工作流 (AI-Assisted Competition Workflow)",
           "outlineRefs": [],
-          "body": "現代建築競圖工作流結合「3D 空間白模 (Massing Model) → ControlNet 深度圖/線稿約束 → 生成式 AI 質感生成 → Photoshop 局部細修 (Inpainting) → 結合平面圖/剖面圖圖面排版」，兼顧前瞻視覺震撼力與實體空間尺度合理性。"
+          "body": "專業建築團隊導入生成式 AI 並非僅靠單句文字抽卡（Text-to-Image），而是採**幾何受控的五階段設計工作流**：(1) **3D 空間白模建模（Massing Model）**：先以 Rhino / SketchUp / Revit 確立精確的基地退縮、結構柱網、樓層淨高與法規量體；(2) **幾何約束圖層輸出**：由 3D 鏡頭導出深度圖（Depth Map）、線稿邊緣（Canny / Lineart）或法線圖（Normal Map）；(3) **ControlNet 條件控圖渲染**：鎖定原始透視與比例不變形，快速迭代清水模、木構格柵、雙層玻璃帷幕等立面材質與不同日照時段氛圍；(4) **局部重繪與人工精修（Inpainting）**：修正人物尺度、反射失真與結構接頭合理性；(5) **工程圖面整合排版**：與真實平面、剖面、構造大樣與環境分析圖交叉對應，確保視覺提案在結構邏輯、施工性與建築法規上皆可落地。"
         }
       ],
       "worked_examples": [

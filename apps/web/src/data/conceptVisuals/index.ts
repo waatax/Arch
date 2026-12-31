@@ -46,6 +46,25 @@ import {
   civicsVisualsV103,
   extensionsVisualsV103,
 } from './v103/socialExt';
+import {
+  mechanicsVisualsV104,
+  materialsVisualsV104,
+  surveyingVisualsV104,
+} from './v104/proOne';
+import {
+  draftingVisualsV104,
+  mathCVisualsV104,
+} from './v104/proTwo';
+import {
+  chineseVisualsV104,
+  englishVisualsV104,
+  physicsVisualsV104,
+  chemistryVisualsV104,
+  historyVisualsV104,
+  geographyVisualsV104,
+  civicsVisualsV104,
+  extensionsVisualsV104,
+} from './v104/general';
 
 export type { ConceptVisual, ConceptVisualKind, ConceptVisualTable, TopicVisualMap } from './types';
 
@@ -60,21 +79,21 @@ function mergeVisualMaps(base: TopicVisualMap, ...extras: (TopicVisualMap | unde
   return out;
 }
 
-/** subjectSlug → topicSlug → visuals（整合 V10.1、V10.2 與 V10.3 統測建築向量圖解庫） */
+/** subjectSlug → topicSlug → visuals（整合 V10.1、V10.2、V10.3 與 V10.4 統測建築向量圖解庫） */
 export const conceptVisualRegistry: Record<string, TopicVisualMap> = {
-  mechanics: mergeVisualMaps(mechanicsVisuals, mechanicsVisualsV102, mechanicsVisualsV103),
-  materials: mergeVisualMaps(materialsVisuals, materialsVisualsV102, materialsVisualsV103),
-  surveying: mergeVisualMaps(surveyingVisuals, surveyingVisualsV102, surveyingVisualsV103),
-  drafting: mergeVisualMaps(draftingVisuals, draftingVisualsV102, draftingVisualsV103),
-  chinese: mergeVisualMaps(chineseVisuals, chineseVisualsV102, chineseVisualsV103),
-  english: mergeVisualMaps(englishVisuals, englishVisualsV102, englishVisualsV103),
-  'math-c': mergeVisualMaps(mathCVisuals, mathCVisualsV102, mathCVisualsV103),
-  physics: mergeVisualMaps(physicsVisuals, physicsVisualsV102, physicsVisualsV103),
-  chemistry: mergeVisualMaps(chemistryVisuals, chemistryVisualsV102, chemistryVisualsV103),
-  history: mergeVisualMaps(historyVisuals, socialVisualsV102.history, historyVisualsV103),
-  geography: mergeVisualMaps(geographyVisuals, socialVisualsV102.geography, geographyVisualsV103),
-  civics: mergeVisualMaps(civicsVisuals, socialVisualsV102.civics, civicsVisualsV103),
-  extensions: mergeVisualMaps(extensionsVisuals, extensionsVisualsV102, extensionsVisualsV103),
+  mechanics: mergeVisualMaps(mechanicsVisuals, mechanicsVisualsV102, mechanicsVisualsV103, mechanicsVisualsV104),
+  materials: mergeVisualMaps(materialsVisuals, materialsVisualsV102, materialsVisualsV103, materialsVisualsV104),
+  surveying: mergeVisualMaps(surveyingVisuals, surveyingVisualsV102, surveyingVisualsV103, surveyingVisualsV104),
+  drafting: mergeVisualMaps(draftingVisuals, draftingVisualsV102, draftingVisualsV103, draftingVisualsV104),
+  chinese: mergeVisualMaps(chineseVisuals, chineseVisualsV102, chineseVisualsV103, chineseVisualsV104),
+  english: mergeVisualMaps(englishVisuals, englishVisualsV102, englishVisualsV103, englishVisualsV104),
+  'math-c': mergeVisualMaps(mathCVisuals, mathCVisualsV102, mathCVisualsV103, mathCVisualsV104),
+  physics: mergeVisualMaps(physicsVisuals, physicsVisualsV102, physicsVisualsV103, physicsVisualsV104),
+  chemistry: mergeVisualMaps(chemistryVisuals, chemistryVisualsV102, chemistryVisualsV103, chemistryVisualsV104),
+  history: mergeVisualMaps(historyVisuals, socialVisualsV102.history, historyVisualsV103, historyVisualsV104),
+  geography: mergeVisualMaps(geographyVisuals, socialVisualsV102.geography, geographyVisualsV103, geographyVisualsV104),
+  civics: mergeVisualMaps(civicsVisuals, socialVisualsV102.civics, civicsVisualsV103, civicsVisualsV104),
+  extensions: mergeVisualMaps(extensionsVisuals, extensionsVisualsV102, extensionsVisualsV103, extensionsVisualsV104),
 };
 
 /** 去除 HTML／Markdown 標記後的觀念標題，用於比對 ConceptVisual.concept */

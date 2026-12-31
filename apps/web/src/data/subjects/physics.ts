@@ -809,7 +809,7 @@ export const physicsData: SubjectData = {
         },
         {
           "difficulty": "進階",
-          "question": "一載人電梯客廂質量 800 kg，配重塊 (Counterweight) 質量 1100 kg。當客廂載有 600 kg 乘客由 1 樓上升至 10 樓（總高度差 h = 36 m），且以等速度 v = 2 m/s 運行。(1) 電梯馬達需施加的淨拉力為多少 N？(2) 馬達运行的輸出電功率為多少 kW 及馬力 HP？(g = 9.8 m/s²)",
+          "question": "一載人電梯客廂質量 800 kg，配重塊 (Counterweight) 質量 1100 kg。當客廂載有 600 kg 乘客由 1 樓上升至 10 樓（總高度差 h = 36 m），且以等速度 v = 2 m/s 運行。(1) 電梯馬達需施加的淨拉力為多少 N？(2) 馬達運行的輸出電功率為多少 kW 及馬力 HP？(g = 9.8 m/s²)",
           "steps": [
             "計算客廂總質量 m_car = 800 + 600 = 1400 kg。",
             "配重塊質量 m_cw = 1100 kg。",

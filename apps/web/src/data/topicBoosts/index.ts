@@ -1,5 +1,5 @@
 import type { SubjectData } from '../types';
-import type { SubjectBoostMap, TopicBoost } from './types';
+import type { SubjectBoostMap } from './types';
 import { mechanicsBoosts } from './mechanics';
 import { materialsBoosts } from './materials';
 import { surveyingBoosts } from './surveying';
@@ -17,38 +17,53 @@ import { mathCV102 } from './v102/math-c';
 import { chineseV102, englishV102 } from './v102/language';
 import { extensionsV102 } from './v102/extensions';
 import { physicsV102, chemistryV102, historyV102, geographyV102, civicsV102 } from './v102/scienceSocial';
+import {
+  mechanicsQuizV104,
+  materialsQuizV104,
+  surveyingQuizV104,
+  draftingQuizV104,
+  mathCQuizV104,
+} from './v104/proQuiz';
+import {
+  chineseQuizV104,
+  englishQuizV104,
+  physicsQuizV104,
+  chemistryQuizV104,
+  historyQuizV104,
+  geographyQuizV104,
+  civicsQuizV104,
+  extensionsQuizV104,
+} from './v104/generalQuiz';
 
 export type { BoostConcept, BoostQuizItem, SubjectBoostMap, TopicBoost } from './types';
 
-function mergeBoostMaps(base: SubjectBoostMap, extra: SubjectBoostMap): SubjectBoostMap {
+function mergeBoostMaps(...maps: SubjectBoostMap[]): SubjectBoostMap {
   const out: SubjectBoostMap = {};
-  const slugs = new Set([...Object.keys(base), ...Object.keys(extra)]);
+  const slugs = new Set(maps.flatMap((m) => Object.keys(m)));
   for (const slug of slugs) {
-    const a: TopicBoost | undefined = base[slug];
-    const b: TopicBoost | undefined = extra[slug];
     out[slug] = {
-      concepts: [...(a?.concepts ?? []), ...(b?.concepts ?? [])],
-      quiz: [...(a?.quiz ?? []), ...(b?.quiz ?? [])],
+      concepts: maps.flatMap((m) => m[slug]?.concepts ?? []),
+      quiz: maps.flatMap((m) => m[slug]?.quiz ?? []),
     };
   }
   return out;
 }
 
-/** subjectSlug → topicSlug → 加值包（整合 V10.1 頂標加值與 V10.2 統測建築深耕包） */
+/** subjectSlug → topicSlug → 加值包（整合 V10.1 頂標加值、V10.2 深耕包與 V10.4 均衡高鑑別挑戰題庫） */
 export const topicBoostRegistry: Record<string, SubjectBoostMap> = {
-  mechanics: mergeBoostMaps(mechanicsBoosts, mechanicsV102),
-  materials: mergeBoostMaps(materialsBoosts, materialsV102),
-  surveying: mergeBoostMaps(surveyingBoosts, surveyingV102),
-  drafting: mergeBoostMaps(draftingBoosts, draftingV102),
-  'math-c': mergeBoostMaps(mathCBoosts, mathCV102),
-  physics: mergeBoostMaps(physicsBoosts, physicsV102),
-  chemistry: mergeBoostMaps(chemistryBoosts, chemistryV102),
-  chinese: mergeBoostMaps(chineseBoosts, chineseV102),
-  english: mergeBoostMaps(englishBoosts, englishV102),
-  history: mergeBoostMaps(historyBoosts, historyV102),
-  geography: mergeBoostMaps(geographyBoosts, geographyV102),
-  civics: mergeBoostMaps(civicsBoosts, civicsV102),
-  extensions: mergeBoostMaps(extensionsBoosts, extensionsV102),
+  mechanics: mergeBoostMaps(mechanicsBoosts, mechanicsV102, mechanicsQuizV104),
+  materials: mergeBoostMaps(materialsBoosts, materialsV102, materialsQuizV104),
+  surveying: mergeBoostMaps(surveyingBoosts, surveyingV102, surveyingQuizV104),
+  drafting: mergeBoostMaps(draftingBoosts, draftingV102, draftingQuizV104),
+  'math-c': mergeBoostMaps(mathCBoosts, mathCV102, mathCQuizV104),
+  physics: mergeBoostMaps(physicsBoosts, physicsV102, physicsQuizV104),
+  chemistry: mergeBoostMaps(chemistryBoosts, chemistryV102, chemistryQuizV104),
+  chinese: mergeBoostMaps(chineseBoosts, chineseV102, chineseQuizV104),
+  english: mergeBoostMaps(englishBoosts, englishV102, englishQuizV104),
+  history: mergeBoostMaps(historyBoosts, historyV102, historyQuizV104),
+  geography: mergeBoostMaps(geographyBoosts, geographyV102, geographyQuizV104),
+  civics: mergeBoostMaps(civicsBoosts, civicsV102, civicsQuizV104),
+  extensions: mergeBoostMaps(extensionsBoosts, extensionsV102, extensionsQuizV104),
 };
 
 /** 把加值包併入主題資料（就地修改，重複呼叫不會重複加入）。 */

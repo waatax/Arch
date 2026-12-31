@@ -1,4 +1,5 @@
 import { recallEvidenceV103 } from './evidenceV103';
+import { recallEvidenceV104 } from './evidenceV104';
 
 export interface RecallEvidence {
   title: string;
@@ -238,4 +239,5 @@ export const recallEvidence: Record<string, RecallEvidence> = {
     rows: [['舊路', '8／10', '50 秒'], ['新路', '9／10', '49 秒']],
   },
   ...recallEvidenceV103,
+  ...recallEvidenceV104,
 };
